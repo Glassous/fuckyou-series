@@ -1,0 +1,52 @@
+{
+  "name": "@fuckyou/template",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared review-handbook shell, styles and Markdown pipeline for the fuckyou series.",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "import": "./src/index.ts"
+    },
+    "./markdown": {
+      "types": "./src/markdown/index.ts",
+      "import": "./src/markdown/index.ts"
+    },
+    "./styles.css": "./src/styles.css",
+    "./markdown.css": "./src/markdown.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "docs"
+  ],
+  "scripts": {
+    "typecheck": "vue-tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@vscode/markdown-it-katex": "^1.1.2",
+    "highlight.js": "^11.13.0",
+    "katex": "0.16.47",
+    "lucide-vue-next": "^1.0.0",
+    "markdown-it": "^15.1.0",
+    "markdown-it-anchor": "^10.1.0",
+    "markdown-it-container": "^4.0.0",
+    "mermaid": "^12.4.1"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.0",
+    "vue-router": "^4.4.0 || ^5.0.0"
+  },
+  "devDependencies": {
+    "@types/markdown-it": "^14.2.0",
+    "@types/node": "^26.6.12",
+    "typescript": "^6.0.3",
+    "vitest": "^4.0.0",
+    "vue": "^3.5.47",
+    "vue-router": "^5.7.2",
+    "vue-tsc": "^3.4.2"
+  }
+}

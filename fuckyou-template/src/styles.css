@@ -1,0 +1,589 @@
+
+@source './';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ───────────── 设计令牌 ───────────── */
+:root {
+  --paper: #fbfaf7;
+  --surface: #ffffff;
+  --surface-2: #f4f2ec;
+  --ink: #1a1a18;
+  --ink-2: #3d3b37;
+  --muted: #6f6b63;
+  --line: #e4e0d6;
+  --accent: #0e7c6b;
+  --accent-ink: #0a5c4f;
+  --accent-soft: #e3f0ed;
+
+  --c-tip: #0e7c6b;
+  --c-tip-soft: #e6f2ef;
+  --c-key: #b45309;
+  --c-key-soft: #fdf3e3;
+  --c-warn: #b42318;
+  --c-warn-soft: #fdeceb;
+  --c-note: #3b5b8c;
+  --c-note-soft: #eaf0f8;
+  --c-exam: #6d3fb5;
+  --c-exam-soft: #f1ebfb;
+  --c-pta: #0e7490;
+  --c-pta-soft: #e4f5f8;
+  --c-answer: #2f6f3e;
+  --c-answer-soft: #e9f4eb;
+  --c-tpl: #57534e;
+  --c-tpl-soft: #f2f1ee;
+
+  --shadow-sm: 0 1px 2px rgb(20 20 18 / 0.05);
+  --shadow-md: 0 4px 16px -4px rgb(20 20 18 / 0.1), 0 2px 6px -2px rgb(20 20 18 / 0.06);
+  --shadow-lg: 0 16px 40px -12px rgb(20 20 18 / 0.22);
+}
+
+.dark {
+  --paper: #10100f;
+  --surface: #171716;
+  --surface-2: #1f1f1d;
+  --ink: #ece9e2;
+  --ink-2: #c9c5bc;
+  --muted: #8e8a80;
+  --line: #2b2a27;
+  --accent: #3fb8a5;
+  --accent-ink: #74d8c7;
+  --accent-soft: #14302b;
+
+  --c-tip: #3fb8a5;
+  --c-tip-soft: #132a26;
+  --c-key: #e0a04a;
+  --c-key-soft: #2b2013;
+  --c-warn: #f0766a;
+  --c-warn-soft: #2e1614;
+  --c-note: #7fa3dc;
+  --c-note-soft: #161d28;
+  --c-exam: #a98be6;
+  --c-exam-soft: #211a2e;
+  --c-pta: #5cc8dd;
+  --c-pta-soft: #10262c;
+  --c-answer: #6fbe82;
+  --c-answer-soft: #142318;
+  --c-tpl: #a8a29e;
+  --c-tpl-soft: #1f1e1c;
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3);
+  --shadow-md: 0 4px 16px -4px rgb(0 0 0 / 0.45), 0 2px 6px -2px rgb(0 0 0 / 0.3);
+  --shadow-lg: 0 16px 40px -12px rgb(0 0 0 / 0.6);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', 'Noto Sans SC', 'Source Han Sans SC', sans-serif;
+  --font-mono:
+    'JetBrains Mono', 'Cascadia Code', 'SF Mono', Consolas, 'Liberation Mono', 'Courier New',
+    monospace;
+}
+
+/* ───────────── 基础 ───────────── */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-feature-settings: 'kern' 1;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+/* 细滚动条 */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
+/* ───────────── 正文排版 ───────────── */
+.article {
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.85;
+  word-break: break-word;
+}
+
+.article > *:first-child {
+  margin-top: 0;
+}
+
+.article h2 {
+  margin: 3rem 0 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.article h3 {
+  margin: 2.25rem 0 0.75rem;
+  font-size: 1.15rem;
+  font-weight: 650;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.article h4 {
+  margin: 1.75rem 0 0.5rem;
+  font-size: 1rem;
+  font-weight: 650;
+  color: var(--ink-2);
+}
+
+.article h2 + h3,
+.article h3 + h4 {
+  margin-top: 1.25rem;
+}
+
+.article .heading-anchor {
+  margin-left: 0.35em;
+  color: var(--muted);
+  text-decoration: none;
+  opacity: 0;
+  font-weight: 400;
+  transition: opacity 0.15s;
+}
+.article h2:hover .heading-anchor,
+.article h3:hover .heading-anchor,
+.article .heading-anchor:focus {
+  opacity: 0.55;
+}
+
+.article p {
+  margin: 0.95rem 0;
+}
+
+.article strong {
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.article a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.article a:hover {
+  color: var(--accent-ink);
+}
+
+.article ul,
+.article ol {
+  margin: 0.95rem 0;
+  padding-left: 1.5rem;
+}
+.article ul {
+  list-style: disc;
+}
+.article ol {
+  list-style: decimal;
+}
+.article li {
+  margin: 0.4rem 0;
+}
+.article li::marker {
+  color: var(--muted);
+}
+.article li > ul,
+.article li > ol {
+  margin: 0.35rem 0;
+}
+
+.article blockquote {
+  margin: 1.25rem 0;
+  padding: 0.1rem 0 0.1rem 1rem;
+  border-left: 3px solid var(--line);
+  color: var(--ink-2);
+}
+
+.article hr {
+  margin: 2.5rem 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+/* 行内代码 */
+.article :not(pre) > code {
+  padding: 0.12em 0.38em;
+  border-radius: 0.3em;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.87em;
+  color: var(--ink);
+  white-space: break-spaces;
+}
+
+/* 代码块 */
+.article pre {
+  margin: 1.25rem 0;
+  padding: 1rem 1.1rem;
+  border-radius: 0.65rem;
+  background: #1d1d1b;
+  border: 1px solid var(--line);
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+.article pre code {
+  font-family: var(--font-mono);
+  color: #e6e3dc;
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: inherit;
+}
+
+/* 代码复制按钮（由 enhanceCodeBlocks 可选启用） */
+.code-block {
+  position: relative;
+  margin: 1.25rem 0;
+}
+.code-block pre {
+  margin: 0;
+  padding-top: 2.15rem;
+}
+.code-copy {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.6rem;
+  padding: 0.15rem 0.55rem;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  border-radius: 0.35rem;
+  background: rgb(255 255 255 / 0.06);
+  color: #c9c5bc;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.code-copy:hover {
+  background: rgb(255 255 255 / 0.14);
+  color: #fff;
+}
+.code-copy.is-done {
+  border-color: rgb(110 190 130 / 0.5);
+  color: #8fe0a2;
+}
+.callout-body .code-block {
+  margin: 0.85rem 0;
+}
+.callout-body .code-block pre {
+  margin: 0;
+}
+
+/* 表格 */
+.table-wrap {
+  margin: 1.25rem 0;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 0.65rem;
+  background: var(--surface);
+}
+.article table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+.article thead th {
+  background: var(--surface-2);
+  font-weight: 650;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.article th,
+.article td {
+  padding: 0.6rem 0.85rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.article tbody tr:last-child td {
+  border-bottom: 0;
+}
+.article tbody tr:hover {
+  background: color-mix(in oklab, var(--accent-soft) 45%, transparent);
+}
+.article td:first-child,
+.article th:first-child {
+  white-space: nowrap;
+}
+
+/* 数学公式 */
+.article .katex {
+  font-size: 1.04em;
+}
+.article .katex-display {
+  margin: 1.35rem 0;
+  padding: 0.35rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.article .katex-display > .katex {
+  font-size: 1.08em;
+}
+
+/* 模板 Markdown 分段：每个 HTML 段包在 .md-segment 中，保持首尾间距与直接子节点一致 */
+.article > .md-segment > :first-child {
+  margin-top: 0;
+}
+.article > .md-segment > :last-child {
+  margin-bottom: 0;
+}
+.formula-grid .katex-display,
+.formula-block .katex-display {
+  margin: 0.2rem 0;
+}
+
+/* Mermaid */
+.article pre.mermaid {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 1.25rem;
+  text-align: center;
+  color: var(--ink);
+}
+.article pre.mermaid svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ───────────── 语义标注块 ───────────── */
+.callout {
+  margin: 1.4rem 0;
+  border-radius: 0.65rem;
+  border: 1px solid var(--line);
+  border-left-width: 3px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.callout-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.95rem;
+  font-size: 0.85rem;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+}
+.callout-icon {
+  display: inline-flex;
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+}
+.callout-icon svg {
+  width: 100%;
+  height: 100%;
+}
+.callout-body {
+  padding: 0.1rem 0.95rem 0.85rem;
+  font-size: 0.95rem;
+}
+.callout-body > *:first-child {
+  margin-top: 0.35rem;
+}
+.callout-body > *:last-child {
+  margin-bottom: 0;
+}
+.callout-body .table-wrap,
+.callout-body pre {
+  margin: 0.85rem 0;
+}
+
+.callout-tip {
+  border-left-color: var(--c-tip);
+}
+.callout-tip .callout-title {
+  color: var(--c-tip);
+  background: var(--c-tip-soft);
+}
+
+.callout-key {
+  border-left-color: var(--c-key);
+}
+.callout-key .callout-title {
+  color: var(--c-key);
+  background: var(--c-key-soft);
+}
+
+.callout-warning {
+  border-left-color: var(--c-warn);
+}
+.callout-warning .callout-title {
+  color: var(--c-warn);
+  background: var(--c-warn-soft);
+}
+
+.callout-note {
+  border-left-color: var(--c-note);
+}
+.callout-note .callout-title {
+  color: var(--c-note);
+  background: var(--c-note-soft);
+}
+
+.callout-exam {
+  border-left-color: var(--c-exam);
+}
+.callout-exam .callout-title {
+  color: var(--c-exam);
+  background: var(--c-exam-soft);
+}
+
+.callout-pta {
+  border-left-color: var(--c-pta);
+}
+.callout-pta .callout-title {
+  color: var(--c-pta);
+  background: var(--c-pta-soft);
+}
+
+.callout-answer {
+  border-left-color: var(--c-answer);
+}
+.callout-answer .callout-title {
+  color: var(--c-answer);
+  background: var(--c-answer-soft);
+}
+
+.callout-template {
+  border-left-color: var(--c-tpl);
+}
+.callout-template .callout-title {
+  color: var(--c-tpl);
+  background: var(--c-tpl-soft);
+}
+
+/* ───────────── 折叠块 ───────────── */
+.fold {
+  margin: 1.4rem 0;
+  border: 1px solid var(--line);
+  border-radius: 0.65rem;
+  background: var(--surface);
+  overflow: hidden;
+}
+.fold > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 0.95rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  background: var(--surface-2);
+  user-select: none;
+  list-style: none;
+}
+.fold > summary::-webkit-details-marker {
+  display: none;
+}
+.fold > summary:hover {
+  color: var(--accent);
+}
+.fold-chevron {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 0.18s ease;
+  flex: none;
+  margin-left: 0.1rem;
+}
+.fold[open] > summary .fold-chevron {
+  transform: rotate(45deg);
+}
+.fold-body {
+  padding: 0.85rem 0.95rem;
+  font-size: 0.95rem;
+}
+.fold-body > *:first-child {
+  margin-top: 0;
+}
+.fold-body > *:last-child {
+  margin-bottom: 0;
+}
+
+/* ───────────── 通用工具类 ───────────── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+  box-shadow: var(--shadow-sm);
+}
+.card-hover {
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    border-color 0.18s ease;
+}
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: color-mix(in oklab, var(--accent) 45%, var(--line));
+}
+
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.18s ease;
+}
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .article {
+    font-size: 11pt;
+  }
+}

@@ -1,0 +1,10 @@
+<template>
+  <!-- O(n) 品牌标识：环形 O 中放入线性递增的柱形，与首页字标同源 -->
+  <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+    <rect width="32" height="32" rx="8" fill="var(--accent)" />
+    <circle cx="16" cy="16" r="9.2" fill="none" stroke="#fff" stroke-width="2.6" />
+    <rect x="11.6" y="18" width="2.3" height="3.1" rx="0.9" fill="#fff" opacity="0.55" />
+    <rect x="14.85" y="15.3" width="2.3" height="5.8" rx="0.9" fill="#fff" opacity="0.78" />
+    <rect x="18.1" y="12.6" width="2.3" height="8.5" rx="0.9" fill="#fff" />
+  </svg>
+</template>

@@ -1,0 +1,277 @@
+import {
+  computed,
+  inject,
+  provide,
+  ref,
+  type ComputedRef,
+  type InjectionKey,
+  type Ref,
+} from 'vue'
+import type {
+  BrandConfig,
+  Features,
+  NavItem,
+  NavigationConfig,
+  ReviewSiteConfig,
+  Theme,
+} from './types'
+import { createSearchState, type SearchState } from './search'
+import { resolveMaybe } from './value'
+
+export interface GroupProgress {
+  done: number
+  total: number
+  ratio: number
+}
+
+export interface ReviewSite {
+  config: ReviewSiteConfig
+  appId: string
+  brand: BrandConfig
+  navigation: ComputedRef<NavigationConfig>
+  features: Required<Features>
+  themeEnabled: boolean
+  progressEnabled: boolean
+  searchEnabled: boolean
+  /** Shared open state so pages (e.g. a home search button) can open the palette. */
+  searchOpen: Ref<boolean>
+  theme: {
+    theme: Ref<Theme>
+    toggle: () => void
+    setTheme: (value: Theme) => void
+  }
+  progress: {
+    readSet: Ref<Set<string>>
+    trackIds: ComputedRef<string[]>
+    isRead: (id: string) => boolean
+    toggle: (id: string) => void
+    markRead: (id: string) => void
+    unmarkRead: (id: string) => void
+    reset: () => void
+    overall: ComputedRef<GroupProgress>
+    groupProgress: (items: NavItem[]) => GroupProgress
+    markOnVisit: boolean
+  }
+  search: SearchState
+}
+
+function storageGet(key: string): string | null {
+  try {
+    return window.localStorage.getItem(key)
+  } catch {
+    return null
+  }
+}
+
+function storageSet(key: string, value: string) {
+  try {
+    window.localStorage.setItem(key, value)
+  } catch {
+    // Storage unavailable (private mode): keep state in this session only.
+  }
+}
+
+function applyTheme(value: Theme) {
+  if (typeof document === 'undefined') return
+  const root = document.documentElement
+  root.classList.toggle('dark', value === 'dark')
+  root.style.colorScheme = value
+}
+
+function readTheme(key: string, legacyKeys: string[]): { value: Theme; migrated: boolean } {
+  const candidates = [key, ...legacyKeys]
+  for (let i = 0; i < candidates.length; i++) {
+    const raw = storageGet(candidates[i]!)
+    if (raw === 'light' || raw === 'dark') return { value: raw, migrated: i > 0 }
+  }
+  if (typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    return { value: 'dark', migrated: false }
+  }
+  return { value: 'light', migrated: false }
+}
+
+function parseReadList(raw: string | null): string[] | null {
+  if (!raw) return null
+  try {
+    const parsed: unknown = JSON.parse(raw)
+    return Array.isArray(parsed) ? parsed.filter((item): item is string => typeof item === 'string') : null
+  } catch {
+    return null
+  }
+}
+
+function collectIds(nav: NavigationConfig): string[] {
+  const ids: string[] = []
+  for (const link of nav.links ?? []) {
+    if (link.progress !== false && !ids.includes(link.id)) ids.push(link.id)
+  }
+  for (const group of nav.groups) {
+    for (const item of group.items) {
+      if (item.progress !== false && !ids.includes(item.id)) ids.push(item.id)
+    }
+  }
+  return ids
+}
+
+export function createReviewSite(config: ReviewSiteConfig): ReviewSite {
+  const appId = config.appId
+  const themeKey = config.theme?.storageKey ?? `${appId}:theme`
+  const readKey = config.progress?.storageKey ?? `${appId}:read`
+  const resolvedFeatures: Features = {
+    theme: true,
+    progress: true,
+    search: true,
+    header: true,
+    sidebar: true,
+    ...config.features,
+  }
+  const features: Required<Features> = {
+    theme: resolvedFeatures.theme !== false,
+    progress: resolvedFeatures.progress !== false,
+    search: resolvedFeatures.search !== false,
+    header: resolvedFeatures.header !== false,
+    sidebar: resolvedFeatures.sidebar !== false,
+  }
+
+  const navigation = computed(() => resolveMaybe(config.navigation))
+
+  // ── Theme ──
+  const theme = ref<Theme>('light')
+  if (typeof window !== 'undefined' && features.theme) {
+    const initial = readTheme(themeKey, config.theme?.legacyKeys ?? [])
+    theme.value = initial.value
+    applyTheme(initial.value)
+    if (initial.migrated) storageSet(themeKey, initial.value)
+  }
+
+  function setTheme(value: Theme) {
+    theme.value = value
+    if (!features.theme) return
+    applyTheme(value)
+    storageSet(themeKey, value)
+  }
+
+  function toggleTheme() {
+    setTheme(theme.value === 'dark' ? 'light' : 'dark')
+  }
+
+  // ── Progress ──
+  const readSet = ref<Set<string>>(new Set())
+  if (typeof window !== 'undefined' && features.progress) {
+    let raw = storageGet(readKey)
+    let ids = parseReadList(raw)
+    if (ids === null) {
+      const legacy = config.progress?.legacy
+      if (legacy) {
+        for (const key of legacy.keys) {
+          const oldRaw = storageGet(key)
+          if (!oldRaw) continue
+          const parsed = legacy.parse ? legacy.parse(oldRaw) : parseReadList(oldRaw)
+          if (parsed && parsed.length) {
+            ids = parsed
+            raw = oldRaw
+            break
+          }
+        }
+      }
+    }
+    if (ids && ids.length) {
+      readSet.value = new Set(ids)
+      if (raw !== storageGet(readKey)) storageSet(readKey, JSON.stringify(ids))
+    }
+  }
+
+  const read = computed(() => readSet.value)
+
+  function persistRead(set: Set<string>) {
+    if (!features.progress) return
+    storageSet(readKey, JSON.stringify([...set]))
+  }
+
+  function isRead(id: string) {
+    return read.value.has(id)
+  }
+
+  function markRead(id: string) {
+    if (read.value.has(id)) return
+    const next = new Set(read.value)
+    next.add(id)
+    readSet.value = next
+    persistRead(next)
+  }
+
+  function unmarkRead(id: string) {
+    if (!read.value.has(id)) return
+    const next = new Set(read.value)
+    next.delete(id)
+    readSet.value = next
+    persistRead(next)
+  }
+
+  function toggleRead(id: string) {
+    if (isRead(id)) unmarkRead(id)
+    else markRead(id)
+  }
+
+  function reset() {
+    readSet.value = new Set()
+    persistRead(readSet.value)
+  }
+
+  const trackIds = computed(() => collectIds(navigation.value))
+
+  function groupProgress(items: NavItem[]): GroupProgress {
+    const list = items.filter((item) => item.progress !== false)
+    const done = list.filter((item) => read.value.has(item.id)).length
+    return { done, total: list.length, ratio: list.length ? done / list.length : 0 }
+  }
+
+  const overall = computed<GroupProgress>(() => {
+    const total = config.progress?.total ?? trackIds.value.length
+    const done = trackIds.value.filter((id) => read.value.has(id)).length
+    return { done, total, ratio: total ? done / total : 0 }
+  })
+
+  const search = createSearchState(config.search)
+  const searchEnabled = features.search && Boolean(config.search)
+  const searchOpen = ref(false)
+
+  return {
+    config,
+    appId,
+    brand: config.brand,
+    navigation,
+    features,
+    themeEnabled: features.theme,
+    progressEnabled: features.progress,
+    searchEnabled,
+    searchOpen,
+    theme: { theme, toggle: toggleTheme, setTheme },
+    progress: {
+      readSet,
+      trackIds,
+      isRead,
+      toggle: toggleRead,
+      markRead,
+      unmarkRead,
+      reset,
+      overall,
+      groupProgress,
+      markOnVisit: Boolean(config.progress?.markOnVisit),
+    },
+    search,
+  }
+}
+
+const siteKey: InjectionKey<ReviewSite> = Symbol('review-site')
+
+export function provideReviewSite(site: ReviewSite) {
+  provide(siteKey, site)
+  return site
+}
+
+export function useReviewSite(): ReviewSite {
+  const site = inject(siteKey)
+  if (!site) throw new Error('useReviewSite() must be called inside <ReviewSiteProvider>.')
+  return site
+}

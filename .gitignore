@@ -1,0 +1,5 @@
+# 顶层公共忽略（各子项目的忽略规则见各自目录下的 .gitignore）
+.DS_Store
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
