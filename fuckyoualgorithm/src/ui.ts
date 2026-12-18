@@ -28,6 +28,9 @@ export const site = createReviewSite({
         id: article.slug,
         title: article.title,
         to: `/${article.slug}`,
+        tag: article.tags.includes('超重要')
+          ? { text: '超重要', tone: 'super' as const }
+          : undefined,
       })),
     })),
   })),

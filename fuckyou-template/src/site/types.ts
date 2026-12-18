@@ -6,7 +6,7 @@ import type { Component } from 'vue'
  */
 export type MaybeGetter<T> = T | { readonly value: T } | (() => T)
 
-export type NavTagTone = 'accent' | 'danger' | 'key' | 'muted'
+export type NavTagTone = 'accent' | 'danger' | 'key' | 'muted' | 'super'
 
 export interface NavTag {
   text: string

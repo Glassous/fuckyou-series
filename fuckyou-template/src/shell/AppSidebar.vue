@@ -68,6 +68,7 @@ const tagClass: Record<NavTagTone, string> = {
   key: 'text-[var(--c-key)] bg-[var(--c-key-soft)]',
   accent: 'text-accent-ink bg-accent-soft',
   muted: 'text-muted bg-surface-2',
+  super: 'text-white bg-[var(--c-warn)] shadow-[0_0_0_1px_color-mix(in_oklab,var(--c-warn)_45%,transparent)]',
 }
 
 function isActive(item: NavItem | { to: string }) {
@@ -227,9 +228,19 @@ function close() {
                   :class="site.progress.isRead(item.id) ? 'bg-accent' : 'bg-line group-hover:bg-muted'"
                 />
                 <span class="min-w-0 flex-1">
-                  <span class="block">{{ item.title }}</span>
+                  <span class="flex items-start gap-1.5">
+                    <span
+                      v-if="tagOf(item.tag)?.tone === 'super'"
+                      class="mt-0.5 inline-flex flex-none text-[var(--c-warn)]"
+                      :title="tagOf(item.tag)?.text || '超重要'"
+                      :aria-label="tagOf(item.tag)?.text || '超重要'"
+                    >
+                      <AppIcon name="Flame" class="h-3.5 w-3.5" />
+                    </span>
+                    <span class="min-w-0 flex-1">{{ item.title }}</span>
+                  </span>
                   <span
-                    v-if="tagOf(item.tag)"
+                    v-if="tagOf(item.tag) && tagOf(item.tag)?.tone !== 'super'"
                     class="mt-0.5 inline-block rounded px-1 py-px text-[10px] font-semibold"
                     :class="tagClass[tagOf(item.tag)?.tone ?? 'muted']"
                   >

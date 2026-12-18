@@ -27,6 +27,7 @@ const slug = computed(() => {
 })
 
 const article = computed(() => getArticle(slug.value))
+const metaTags = computed(() => (article.value?.tags ?? []).filter((tag) => tag !== '超重要'))
 const chapter = computed(() => getChapter(slug.value.split('/')[0] ?? ''))
 const neighbors = computed(() => getNeighbors(slug.value))
 
@@ -103,6 +104,29 @@ watchEffect(() => {
           {{ chapter.label }} {{ chapter.title }}
         </RouterLink>
       </nav>
+    </template>
+
+    <template #title-prefix>
+      <span
+        v-if="article.tags.includes('超重要')"
+        class="inline-flex flex-none text-[var(--c-warn)]"
+        title="超重要"
+        aria-label="超重要"
+      >
+        <AppIcon name="Flame" class="h-5 w-5 sm:h-6 sm:w-6" />
+      </span>
+    </template>
+
+    <template #meta>
+      <div v-if="metaTags.length" class="mt-3 flex flex-wrap items-center gap-1.5">
+        <span
+          v-for="item in metaTags"
+          :key="item"
+          class="rounded-md border border-line bg-surface-2 px-2 py-0.5 text-[11px] font-medium text-muted"
+        >
+          {{ item }}
+        </span>
+      </div>
     </template>
 
     <MarkdownContent

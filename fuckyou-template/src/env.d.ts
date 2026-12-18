@@ -1,3 +1,8 @@
+declare module 'mermaid/dist/mermaid.esm.mjs' {
+  import mermaid from 'mermaid'
+  export default mermaid
+}
+
 declare module 'markdown-it-container' {
   import type { MarkdownIt, Renderer, Token } from 'markdown-it'
 

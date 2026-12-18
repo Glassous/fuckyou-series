@@ -111,8 +111,11 @@ function jump(id: string) {
             </p>
           </slot>
 
-          <h1 class="text-2xl font-bold tracking-tight text-ink sm:text-[28px] sm:leading-tight">
-            {{ props.title }}
+          <h1
+            class="flex items-center gap-2 text-2xl font-bold tracking-tight text-ink sm:text-[28px] sm:leading-tight"
+          >
+            <slot name="title-prefix" />
+            <span>{{ props.title }}</span>
           </h1>
 
           <slot name="summary">

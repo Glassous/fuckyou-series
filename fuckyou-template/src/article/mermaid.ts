@@ -7,7 +7,8 @@ export async function renderMermaid(root: HTMLElement | null | undefined, dark: 
   if (!nodes.length) return
   const current = ++token
   try {
-    const mermaid = (await import('mermaid')).default
+    // 使用自带 d3-selection / d3-transition 的完整 ESM 构建，避免 core 构建在打包时丢失 d3-transition 副作用
+    const mermaid = (await import('mermaid/dist/mermaid.esm.mjs')).default
     if (current !== token) return
     mermaid.initialize({
       startOnLoad: false,

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted } from 'vue'
 import { AppIcon, useReviewSite } from '@fuckyou/template'
-import { chapters, flatArticles, getFirstArticle, totalWords } from '@/content'
+import { chapters, flatArticles, getChapter, getFirstArticle, totalWords } from '@/content'
 import { WEIGHT_TEXT } from '@/content/chapters'
 
 const site = useReviewSite()
@@ -22,6 +22,8 @@ const stats = computed(() => [
   { label: '知识页', value: String(flatArticles.length) },
   { label: '总字数', value: `${(totalWords / 10000).toFixed(1)} 万` },
 ])
+
+const superArticles = computed(() => flatArticles.filter((a) => a.tags.includes('超重要')))
 
 const routes = [
   {
@@ -195,6 +197,55 @@ const weightClass: Record<number, string> = {
       </dl>
     </section>
 
+    <!-- ───────── 超重要独立模块 ───────── -->
+    <section v-if="superArticles.length" class="mt-12">
+      <div class="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+        <h2 class="flex items-center gap-2 text-lg font-bold text-ink">
+          <span
+            class="inline-flex flex-none text-[var(--c-warn)]"
+            title="超重要"
+            aria-label="超重要"
+          >
+            <AppIcon name="Flame" class="h-4 w-4" />
+          </span>
+          <span>独立专题 · 手算全解</span>
+        </h2>
+        <span class="text-xs text-muted">单独成页 · 优先吃透这 {{ superArticles.length }} 个模块</span>
+      </div>
+      <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <RouterLink
+          v-for="article in superArticles"
+          :key="article.slug"
+          :to="`/${article.slug}`"
+          class="card card-hover group flex flex-col border-[var(--c-warn)]/25 p-5"
+        >
+          <span class="font-mono text-xs text-muted">
+            {{ getChapter(article.chapterId)?.label }} · {{ getChapter(article.chapterId)?.title }}
+          </span>
+          <h3
+            class="mt-2 flex items-center gap-1.5 text-base font-semibold text-ink transition group-hover:text-accent"
+          >
+            <span
+              class="inline-flex flex-none text-[var(--c-warn)]"
+              title="超重要"
+              aria-label="超重要"
+            >
+              <AppIcon name="Flame" class="h-4 w-4" />
+            </span>
+            <span>{{ article.title }}</span>
+          </h3>
+          <p class="mt-2 flex-1 text-[13px] leading-relaxed text-muted">{{ article.desc }}</p>
+          <span class="mt-3 inline-flex items-center gap-1 text-xs font-medium text-accent">
+            <span>开始学习</span>
+            <AppIcon
+              name="ArrowRight"
+              class="h-3.5 w-3.5 transition group-hover:translate-x-0.5"
+            />
+          </span>
+        </RouterLink>
+      </div>
+    </section>
+
     <!-- ───────── 复习路线 ───────── -->
     <section class="mt-12">
       <div class="mb-4 flex items-baseline justify-between">
@@ -313,7 +364,19 @@ const weightClass: Record<number, string> = {
                   class="mt-1.5 h-1.5 w-1.5 flex-none rounded-full"
                   :class="isRead(article.slug) ? 'bg-accent' : 'bg-line'"
                 />
-                <span class="min-w-0 flex-1">{{ article.title }}</span>
+                <span class="min-w-0 flex-1">
+                  <span class="flex items-start gap-1.5">
+                    <span
+                      v-if="article.tags.includes('超重要')"
+                      class="mt-0.5 inline-flex flex-none text-[var(--c-warn)]"
+                      title="超重要"
+                      aria-label="超重要"
+                    >
+                      <AppIcon name="Flame" class="h-3.5 w-3.5" />
+                    </span>
+                    <span class="min-w-0 flex-1">{{ article.title }}</span>
+                  </span>
+                </span>
               </RouterLink>
             </li>
           </ul>
