@@ -180,3 +180,10 @@ jobs:
             "set -e; mkdir -p '${TARGET}'; find '${TARGET}' -mindepth 1 -maxdepth 1 -exec rm -rf {} +; tar -xzf '/tmp/deploy-${SITE}.tar.gz' -C '${TARGET}'; rm -f '/tmp/deploy-${SITE}.tar.gz'"
 
           echo "已部署 ${SITE} -> ${TARGET}" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 检查部署结果
+        run: |
+          set -euo pipefail
+          port="${SSH_PORT:-22}"
+          ssh -p "$port" -i ~/.ssh/deploy_key "${SSH_USER}@${SSH_HOST}" \
+            "echo '=== 目标目录 ==='; ls -la '${TARGET}' | head -25; test -f '${TARGET}/index.html' && echo 'index.html: OK' || echo 'index.html: MISSING'; echo '=== 站点目录 ==='; ls -la '/opt/1panel/www/sites/${SITE}.vodyanitsa.top/' 2>&1; echo '=== 站点 nginx 配置 ==='; grep -rn 'root' '/opt/1panel/www/sites/${SITE}.vodyanitsa.top/conf' 2>&1 | head -20; echo '=== openresty 配置 ==='; grep -rn 'root' /opt/1panel/apps/openresty/openresty/conf 2>/dev/null | grep '${SITE}' | head -20"
