@@ -1,0 +1,178 @@
+name: 构建并部署网站
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      target:
+        description: '选择部署目标'
+        required: true
+        default: all
+        type: choice
+        options:
+          - all
+          - fuckyoufubian
+          - fuckyoupython
+          - fuckyoualgorithm
+
+permissions:
+  contents: read
+
+# 同一分支的部署串行执行，避免两次推送同时覆盖服务器文件
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  # 判断本次需要构建部署哪些站点：
+  # - 只有某个站点目录下的文件变更 → 只部署该站点
+  # - 共享模板 fuckyou-template、工作流或仓库根目录文件变更 → 全量部署
+  # - 手动触发 → 按选择的目标部署
+  detect:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      any: ${{ steps.plan.outputs.any }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 计算部署计划
+        id: plan
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          TARGET: ${{ inputs.target }}
+          BEFORE: ${{ github.event.before }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+
+          fubian=false
+          python=false
+          algorithm=false
+          deploy_all=false
+
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            case "$TARGET" in
+              all) deploy_all=true ;;
+              fuckyoufubian) fubian=true ;;
+              fuckyoupython) python=true ;;
+              fuckyoualgorithm) algorithm=true ;;
+              *) echo "未知的部署目标: $TARGET" >&2; exit 1 ;;
+            esac
+          else
+            # 新分支、首次推送或强制推送导致无法比较时，全量部署
+            if [ -z "$BEFORE" ] || echo "$BEFORE" | grep -qE '^0+$' || ! git cat-file -e "${BEFORE}^{commit}" 2>/dev/null; then
+              deploy_all=true
+            else
+              mapfile -t changed < <(git diff --name-only "$BEFORE" "$SHA")
+              if [ "${#changed[@]}" -eq 0 ]; then
+                echo "没有检测到文件变更，跳过部署"
+              else
+                shared=false
+                for f in "${changed[@]}"; do
+                  case "$f" in
+                    fuckyoufubian/*) fubian=true ;;
+                    fuckyoupython/*) python=true ;;
+                    fuckyoualgorithm/*) algorithm=true ;;
+                    *) shared=true ;;
+                  esac
+                done
+                # 出现站点目录以外的改动（如共享模板），视为框架修改，全量部署
+                if [ "$shared" = true ]; then
+                  deploy_all=true
+                fi
+              fi
+            fi
+          fi
+
+          if [ "$deploy_all" = true ]; then
+            fubian=true
+            python=true
+            algorithm=true
+          fi
+
+          echo "部署计划: fuckyoufubian=$fubian fuckyoupython=$python fuckyoualgorithm=$algorithm"
+
+          entries=()
+          if [ "$fubian" = true ]; then
+            entries+=("{\"site\":\"fuckyoufubian\",\"dir\":\"fuckyoufubian\",\"target\":\"/opt/1panel/www/sites/fuckyoufubian.vodyanitsa.top/index\"}")
+          fi
+          if [ "$python" = true ]; then
+            entries+=("{\"site\":\"fuckyoupython\",\"dir\":\"fuckyoupython\",\"target\":\"/opt/1panel/www/sites/fuckyoupython.vodyanitsa.top/index\"}")
+          fi
+          if [ "$algorithm" = true ]; then
+            entries+=("{\"site\":\"fuckyoualgorithm\",\"dir\":\"fuckyoualgorithm\",\"target\":\"/opt/1panel/www/sites/fuckyoualgorithm.vodyanitsa.top/index\"}")
+          fi
+
+          joined=""
+          if [ "${#entries[@]}" -gt 0 ]; then
+            joined=$(IFS=,; echo "${entries[*]}")
+            echo "any=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "any=false" >> "$GITHUB_OUTPUT"
+          fi
+          echo "matrix={\"include\":[${joined}]}" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: detect
+    if: needs.detect.outputs.any == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.detect.outputs.matrix) }}
+    env:
+      SSH_HOST: ${{ secrets.SSH_HOST }}
+      SSH_PORT: ${{ secrets.SSH_PORT }}
+      SSH_USER: ${{ secrets.SSH_USER }}
+      SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+      SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+      SITE: ${{ matrix.site }}
+      TARGET: ${{ matrix.target }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: ${{ matrix.dir }}/package-lock.json
+
+      - name: 安装依赖并构建
+        working-directory: ${{ matrix.dir }}
+        run: |
+          set -euo pipefail
+          npm ci --no-audit --no-fund
+          npm run build
+          test -f dist/index.html
+
+      - name: 上传 dist 到服务器
+        run: |
+          set -euo pipefail
+          : "${SSH_HOST:?缺少 secret: SSH_HOST}"
+          : "${SSH_USER:?缺少 secret: SSH_USER}"
+          : "${SSH_PRIVATE_KEY:?缺少 secret: SSH_PRIVATE_KEY}"
+          port="${SSH_PORT:-22}"
+
+          mkdir -p ~/.ssh
+          if [ -n "${SSH_KNOWN_HOSTS:-}" ]; then
+            printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          else
+            ssh-keyscan -p "$port" -H "$SSH_HOST" > ~/.ssh/known_hosts
+          fi
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key ~/.ssh/known_hosts
+
+          archive="/tmp/deploy-${SITE}.tar.gz"
+          tar -czf "$archive" -C "${SITE}/dist" .
+
+          scp -P "$port" -i ~/.ssh/deploy_key "$archive" \
+            "${SSH_USER}@${SSH_HOST}:/tmp/deploy-${SITE}.tar.gz"
+
+          ssh -p "$port" -i ~/.ssh/deploy_key "${SSH_USER}@${SSH_HOST}" \
+            "set -e; mkdir -p '${TARGET}'; find '${TARGET}' -mindepth 1 -maxdepth 1 -exec rm -rf {} +; tar -xzf '/tmp/deploy-${SITE}.tar.gz' -C '${TARGET}'; rm -f '/tmp/deploy-${SITE}.tar.gz'"
+
+          echo "已部署 ${SITE} -> ${TARGET}" >> "$GITHUB_STEP_SUMMARY"
