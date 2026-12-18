@@ -185,5 +185,23 @@ jobs:
         run: |
           set -euo pipefail
           port="${SSH_PORT:-22}"
-          ssh -p "$port" -i ~/.ssh/deploy_key "${SSH_USER}@${SSH_HOST}" \
-            "echo '=== 目标目录 ==='; ls -la '${TARGET}' | head -25; test -f '${TARGET}/index.html' && echo 'index.html: OK' || echo 'index.html: MISSING'; echo '=== 站点目录 ==='; ls -la '/opt/1panel/www/sites/${SITE}.vodyanitsa.top/' 2>&1; echo '=== 站点 nginx 配置 ==='; grep -rn 'root' '/opt/1panel/www/sites/${SITE}.vodyanitsa.top/conf' 2>&1 | head -20; echo '=== openresty 配置 ==='; grep -rn 'root' /opt/1panel/apps/openresty/openresty/conf 2>/dev/null | grep '${SITE}' | head -20"
+          ssh -p "$port" -i ~/.ssh/deploy_key "${SSH_USER}@${SSH_HOST}" bash -s -- "$TARGET" "$SITE" <<'REMOTE'
+          set -u
+          TARGET="$1"
+          SITE="$2"
+          DOMAIN="${SITE}.vodyanitsa.top"
+          echo '=== 目标目录 ==='
+          ls -la "$TARGET" | head -25
+          test -f "$TARGET/index.html" && echo 'index.html: OK' || echo 'index.html: MISSING'
+          echo '=== 站点目录结构 ==='
+          find "/opt/1panel/www/sites/${DOMAIN}" -maxdepth 3 2>/dev/null | head -40
+          echo '=== nginx 配置搜索 ==='
+          grep -rIn "${DOMAIN}" "/opt/1panel/www/sites/${DOMAIN}" /opt/1panel/apps/openresty 2>/dev/null | head -30
+          echo '=== nginx root 配置 ==='
+          grep -rIn 'root ' /opt/1panel/apps/openresty 2>/dev/null | head -30
+          echo '=== 本机 Host 访问 ==='
+          curl -sk -o /dev/null -w 'https_code=%{http_code}\n' -H "Host: ${DOMAIN}" https://127.0.0.1/ || true
+          curl -s -o /dev/null -w 'http_code=%{http_code}\n' -H "Host: ${DOMAIN}" http://127.0.0.1/ || true
+          echo '=== DNS ==='
+          getent hosts "$DOMAIN" || true
+          REMOTE
