@@ -139,12 +139,16 @@ jobs:
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: ${{ matrix.dir }}/package-lock.json
+          cache-dependency-path: |
+            ${{ matrix.dir }}/package-lock.json
+            fuckyou-template/package-lock.json
 
       - name: 安装依赖并构建
         working-directory: ${{ matrix.dir }}
         run: |
           set -euo pipefail
+          # 共享模板的源码会被 vue-tsc 类型检查，它自身也需要可解析依赖
+          npm ci --prefix ../fuckyou-template --no-audit --no-fund
           npm ci --no-audit --no-fund
           npm run build
           test -f dist/index.html
