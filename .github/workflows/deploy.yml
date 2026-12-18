@@ -199,9 +199,19 @@ jobs:
           grep -rIn "${DOMAIN}" "/opt/1panel/www/sites/${DOMAIN}" /opt/1panel/apps/openresty 2>/dev/null | head -30
           echo '=== nginx root 配置 ==='
           grep -rIn 'root ' /opt/1panel/apps/openresty 2>/dev/null | head -30
-          echo '=== 本机 Host 访问 ==='
-          curl -sk -o /dev/null -w 'https_code=%{http_code}\n' -H "Host: ${DOMAIN}" https://127.0.0.1/ || true
-          curl -s -o /dev/null -w 'http_code=%{http_code}\n' -H "Host: ${DOMAIN}" http://127.0.0.1/ || true
-          echo '=== DNS ==='
-          getent hosts "$DOMAIN" || true
+          echo '=== 最近访问日志 ==='
+          tail -n 15 "/opt/1panel/www/sites/${DOMAIN}/log/access.log" || true
+          echo '=== 最近错误日志 ==='
+          tail -n 15 "/opt/1panel/www/sites/${DOMAIN}/log/error.log" || true
+          echo '=== openresty conf 目录 ==='
+          ls -la /opt/1panel/apps/openresty/openresty/conf /opt/1panel/apps/openresty/openresty/conf/conf.d 2>&1
+          echo '=== nginx.conf ==='
+          head -80 /opt/1panel/apps/openresty/openresty/conf/nginx.conf 2>&1
+          echo '=== 站点配置包含的 root ==='
+          grep -rIn "root" /opt/1panel/apps/openresty/openresty/conf/conf.d 2>&1 | head -30
+          echo '=== docker ==='
+          docker ps --format '{{.Names}} {{.Image}}' 2>&1 | head -10
+          echo '=== 本地 SNI 请求 ==='
+          curl -sk --resolve "${DOMAIN}:443:127.0.0.1" -o /dev/null -w 'https=%{http_code}\n' "https://${DOMAIN}/" || true
+          curl -s --resolve "${DOMAIN}:80:127.0.0.1" -o /dev/null -w 'http=%{http_code}\n' "http://${DOMAIN}/" || true
           REMOTE
