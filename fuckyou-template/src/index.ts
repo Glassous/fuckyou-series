@@ -17,6 +17,7 @@ export type {
   SearchOptions,
   Theme,
   ThemeOptions,
+  ThemePreference,
 } from './site/types'
 
 export { default as ReviewShell } from './shell/ReviewShell.vue'

@@ -3,6 +3,7 @@ import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import AppIcon from '../shell/AppIcon.vue'
 import { jumpToHeading } from './heading'
+import TocHeadingText from './TocHeadingText.vue'
 import type { TocHeading } from './types'
 
 const router = useRouter()
@@ -75,7 +76,7 @@ function jump(id: string) {
           ]"
           @click.prevent="jump(heading.id)"
         >
-          {{ heading.text }}
+          <TocHeadingText :text="heading.text" />
         </a>
       </li>
     </ul>

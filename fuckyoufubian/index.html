@@ -18,7 +18,9 @@
           var key = 'fufubian:theme'
           var legacy = 'fufubian.theme.v1'
           var saved = localStorage.getItem(key)
-          if (saved !== 'dark' && saved !== 'light') saved = localStorage.getItem(legacy)
+          if (saved !== 'dark' && saved !== 'light' && saved !== 'system') {
+            saved = localStorage.getItem(legacy)
+          }
           var dark =
             saved === 'dark' || saved === 'light'
               ? saved === 'dark'

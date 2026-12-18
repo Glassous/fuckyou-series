@@ -3,6 +3,7 @@ import {
   inject,
   provide,
   ref,
+  watch,
   type ComputedRef,
   type InjectionKey,
   type Ref,
@@ -14,6 +15,7 @@ import type {
   NavigationConfig,
   ReviewSiteConfig,
   Theme,
+  ThemePreference,
 } from './types'
 import { createSearchState, type SearchState } from './search'
 import { resolveMaybe } from './value'
@@ -36,9 +38,13 @@ export interface ReviewSite {
   /** Shared open state so pages (e.g. a home search button) can open the palette. */
   searchOpen: Ref<boolean>
   theme: {
-    theme: Ref<Theme>
+    /** Resolved theme actually applied to the document. */
+    theme: ComputedRef<Theme>
+    /** User preference: follow system, light, or dark. */
+    preference: Ref<ThemePreference>
     toggle: () => void
-    setTheme: (value: Theme) => void
+    cycle: () => void
+    setTheme: (value: ThemePreference) => void
   }
   progress: {
     readSet: Ref<Set<string>>
@@ -78,16 +84,18 @@ function applyTheme(value: Theme) {
   root.style.colorScheme = value
 }
 
-function readTheme(key: string, legacyKeys: string[]): { value: Theme; migrated: boolean } {
+function readTheme(
+  key: string,
+  legacyKeys: string[],
+): { value: ThemePreference; migrated: boolean } {
   const candidates = [key, ...legacyKeys]
   for (let i = 0; i < candidates.length; i++) {
     const raw = storageGet(candidates[i]!)
-    if (raw === 'light' || raw === 'dark') return { value: raw, migrated: i > 0 }
+    if (raw === 'light' || raw === 'dark' || raw === 'system') {
+      return { value: raw, migrated: i > 0 }
+    }
   }
-  if (typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-    return { value: 'dark', migrated: false }
-  }
-  return { value: 'light', migrated: false }
+  return { value: 'system', migrated: false }
 }
 
 function parseReadList(raw: string | null): string[] | null {
@@ -136,23 +144,49 @@ export function createReviewSite(config: ReviewSiteConfig): ReviewSite {
   const navigation = computed(() => resolveMaybe(config.navigation))
 
   // ── Theme ──
-  const theme = ref<Theme>('light')
+  const preference = ref<ThemePreference>('system')
   if (typeof window !== 'undefined' && features.theme) {
     const initial = readTheme(themeKey, config.theme?.legacyKeys ?? [])
-    theme.value = initial.value
-    applyTheme(initial.value)
+    preference.value = initial.value
     if (initial.migrated) storageSet(themeKey, initial.value)
   }
 
-  function setTheme(value: Theme) {
-    theme.value = value
+  const systemDark = ref(
+    typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      ? window.matchMedia('(prefers-color-scheme: dark)').matches
+      : false,
+  )
+  if (typeof window !== 'undefined' && features.theme && typeof window.matchMedia === 'function') {
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (event) => {
+      systemDark.value = event.matches
+    })
+  }
+
+  const theme = computed<Theme>(() =>
+    preference.value === 'system' ? (systemDark.value ? 'dark' : 'light') : preference.value,
+  )
+
+  if (features.theme) applyTheme(theme.value)
+  watch(theme, (value) => {
+    if (features.theme) applyTheme(value)
+  })
+
+  function setTheme(value: ThemePreference) {
+    preference.value = value
     if (!features.theme) return
-    applyTheme(value)
+    applyTheme(theme.value)
     storageSet(themeKey, value)
   }
 
   function toggleTheme() {
     setTheme(theme.value === 'dark' ? 'light' : 'dark')
+  }
+
+  const themeOrder: ThemePreference[] = ['system', 'light', 'dark']
+
+  function cycleTheme() {
+    const next = themeOrder[(themeOrder.indexOf(preference.value) + 1) % themeOrder.length]
+    setTheme(next ?? 'system')
   }
 
   // ── Progress ──
@@ -246,7 +280,7 @@ export function createReviewSite(config: ReviewSiteConfig): ReviewSite {
     progressEnabled: features.progress,
     searchEnabled,
     searchOpen,
-    theme: { theme, toggle: toggleTheme, setTheme },
+    theme: { theme, preference, toggle: toggleTheme, cycle: cycleTheme, setTheme },
     progress: {
       readSet,
       trackIds,

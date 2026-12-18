@@ -4,6 +4,7 @@ import { RouterLink, useRouter } from 'vue-router'
 import { useReviewSite } from '../site/createReviewSite'
 import AppIcon from '../shell/AppIcon.vue'
 import ArticleToc from './ArticleToc.vue'
+import TocHeadingText from './TocHeadingText.vue'
 import { isHashOnlyHref, jumpToHeading } from './heading'
 import type { PageLink, TocHeading } from './types'
 
@@ -147,7 +148,7 @@ function jump(id: string) {
                   :class="heading.level === 3 ? 'pl-4' : ''"
                   @click.prevent="jump(heading.id)"
                 >
-                  {{ heading.text }}
+                  <TocHeadingText :text="heading.text" />
                 </a>
               </li>
             </ul>

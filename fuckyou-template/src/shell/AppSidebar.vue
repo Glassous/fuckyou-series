@@ -6,7 +6,9 @@ import type { NavItem, NavTag, NavTagTone } from '../site/types'
 import AppIcon from './AppIcon.vue'
 import BrandMark from './BrandMark.vue'
 
-const props = defineProps<{ open: boolean }>()
+const props = withDefaults(defineProps<{ open: boolean; collapsed?: boolean }>(), {
+  collapsed: false,
+})
 const emit = defineEmits<{ (e: 'close'): void }>()
 
 const site = useReviewSite()
@@ -91,12 +93,15 @@ function close() {
   </Transition>
 
   <aside
-    class="no-print fixed top-16 z-50 flex h-[calc(100vh-4rem)] w-72 shrink-0 flex-col border-r border-line bg-paper transition-transform duration-200 lg:top-0 lg:z-20 lg:h-screen lg:translate-x-0"
-    :class="props.open ? 'translate-x-0' : '-translate-x-full'"
+    class="no-print fixed top-0 z-50 flex h-screen w-80 max-w-[85vw] shrink-0 flex-col border-r border-line bg-paper transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] lg:z-20 lg:w-72 lg:max-w-none"
+    :class="[
+      props.open ? 'translate-x-0' : '-translate-x-full',
+      props.collapsed ? 'lg:-translate-x-full' : 'lg:translate-x-0',
+    ]"
   >
     <RouterLink
       :to="homePath"
-      class="hidden h-16 flex-none items-center gap-2.5 border-b border-line px-5 lg:flex"
+      class="flex h-16 flex-none items-center gap-2.5 px-5"
       @click="close"
     >
       <BrandMark class="h-8 w-8 flex-none" />

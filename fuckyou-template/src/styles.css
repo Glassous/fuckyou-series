@@ -12,6 +12,7 @@
   --ink-2: #3d3b37;
   --muted: #6f6b63;
   --line: #e4e0d6;
+  --line-soft: color-mix(in oklab, var(--muted) 30%, transparent);
   --accent: #0e7c6b;
   --accent-ink: #0a5c4f;
   --accent-soft: #e3f0ed;
@@ -46,6 +47,7 @@
   --ink-2: #c9c5bc;
   --muted: #8e8a80;
   --line: #2b2a27;
+  --line-soft: color-mix(in oklab, var(--muted) 30%, transparent);
   --accent: #3fb8a5;
   --accent-ink: #74d8c7;
   --accent-soft: #14302b;
@@ -113,25 +115,49 @@ body {
   color: var(--accent-ink);
 }
 
-/* 细滚动条 */
-* {
-  scrollbar-width: thin;
-  scrollbar-color: var(--line) transparent;
+/* 细滚动条：向内收的细线，去掉上下微调按键 */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklab, var(--muted) 55%, transparent) transparent;
+  }
 }
 
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
 }
-::-webkit-scrollbar-track {
+*::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+*::-webkit-scrollbar-track {
   background: transparent;
 }
-::-webkit-scrollbar-thumb {
-  background: var(--line);
+*::-webkit-scrollbar-thumb {
+  background-color: color-mix(in oklab, var(--muted) 55%, transparent);
+  border: 1.5px solid transparent;
   border-radius: 999px;
+  background-clip: content-box;
 }
-::-webkit-scrollbar-thumb:hover {
-  background: var(--muted);
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--muted);
+}
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* 顶栏：完全不透明 + 底部羽化 */
+.app-header::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  height: 1.25rem;
+  pointer-events: none;
+  background: linear-gradient(to bottom, var(--paper), transparent);
 }
 
 /* ───────────── 正文排版 ───────────── */
@@ -316,42 +342,59 @@ body {
   margin: 0;
 }
 
-/* 表格 */
+/* 表格：全量细线分隔，清晰但不抢正文 */
 .table-wrap {
   margin: 1.25rem 0;
   overflow-x: auto;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-soft);
   border-radius: 0.65rem;
   background: var(--surface);
 }
-.article table {
+.table-wrap table {
   width: 100%;
   border-collapse: collapse;
   font-size: 0.92rem;
   line-height: 1.6;
 }
-.article thead th {
+.table-wrap thead th {
   background: var(--surface-2);
   font-weight: 650;
   color: var(--ink);
   white-space: nowrap;
 }
-.article th,
-.article td {
+.table-wrap th,
+.table-wrap td {
   padding: 0.6rem 0.85rem;
-  border-bottom: 1px solid var(--line);
+  border-right: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-soft);
   text-align: left;
   vertical-align: top;
 }
-.article tbody tr:last-child td {
+.table-wrap th:last-child,
+.table-wrap td:last-child {
+  border-right: 0;
+}
+.table-wrap tbody tr:last-child td {
   border-bottom: 0;
 }
-.article tbody tr:hover {
+.table-wrap tbody tr:hover {
   background: color-mix(in oklab, var(--accent-soft) 45%, transparent);
 }
-.article td:first-child,
-.article th:first-child {
+.table-wrap td:first-child,
+.table-wrap th:first-child {
   white-space: nowrap;
+}
+
+/* 本页目录中的行内公式与代码 */
+.toc-heading-text .katex {
+  font-size: 0.95em;
+}
+.toc-heading-text code {
+  padding: 0.05em 0.3em;
+  border-radius: 0.25em;
+  background: var(--surface-2);
+  font-family: var(--font-mono);
+  font-size: 0.88em;
 }
 
 /* 数学公式 */

@@ -9,6 +9,7 @@ import SearchPalette from './SearchPalette.vue'
 const site = useReviewSite()
 const route = useRoute()
 const sidebarOpen = ref(false)
+const sidebarCollapsed = ref(false)
 const searchOpen = site.searchOpen
 
 watch(
@@ -38,22 +39,31 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 
 <template>
   <div class="min-h-screen bg-paper text-ink">
-    <AppHeader
-      v-if="site.features.header"
-      @toggle-sidebar="sidebarOpen = !sidebarOpen"
-      @open-search="searchOpen = true"
-    />
     <AppSidebar
       v-if="site.features.sidebar"
       :open="sidebarOpen"
+      :collapsed="sidebarCollapsed"
       @close="sidebarOpen = false"
     />
 
-    <main :class="site.features.sidebar ? 'lg:pl-72' : ''">
-      <slot>
-        <RouterView />
-      </slot>
-    </main>
+    <div
+      class="min-h-screen transition-[padding-left] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+      :class="site.features.sidebar && !sidebarCollapsed ? 'lg:pl-72' : ''"
+    >
+      <AppHeader
+        v-if="site.features.header"
+        :sidebar-collapsed="sidebarCollapsed"
+        @toggle-sidebar="sidebarOpen = !sidebarOpen"
+        @toggle-collapsed="sidebarCollapsed = !sidebarCollapsed"
+        @open-search="searchOpen = true"
+      />
+
+      <main>
+        <slot>
+          <RouterView />
+        </slot>
+      </main>
+    </div>
 
     <SearchPalette
       v-if="site.searchEnabled"
