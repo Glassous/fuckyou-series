@@ -8,6 +8,7 @@ import {
   useReviewSite,
 } from '@fuckyou/template'
 import { MarkdownContent, type Heading } from '@fuckyou/template/markdown'
+import { algorithmMarkdown } from '@/lib/markdown'
 import {
   flatArticles,
   getArticle,
@@ -107,6 +108,7 @@ watchEffect(() => {
     <MarkdownContent
       :key="renderKey"
       :source="article.body"
+      :renderer="algorithmMarkdown"
       @headings="onHeadings"
     />
   </ArticlePage>

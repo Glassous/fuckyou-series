@@ -1,3 +1,39 @@
 @import 'tailwindcss';
 @import '@fuckyou/template/styles.css';
 @import '@fuckyou/template/markdown.css';
+
+/* 解空间树 */
+.solution-tree {
+  margin: 1.4rem 0;
+}
+.solution-tree-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 0;
+}
+.solution-tree-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.solution-tree-svg text {
+  font-family: var(--font-sans);
+  user-select: none;
+}
+.solution-tree-caption {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.9rem;
+  margin-top: 0.4rem;
+  font-size: 11px;
+  color: var(--muted);
+}
+.solution-tree-caption b {
+  font-weight: 600;
+}
+.solution-tree-caption span:first-child b {
+  color: var(--c-warn);
+}
+.solution-tree-caption span:last-child b {
+  color: var(--accent);
+}
