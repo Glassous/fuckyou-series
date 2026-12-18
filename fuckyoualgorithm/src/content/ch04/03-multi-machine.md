@@ -31,20 +31,35 @@ tags: [大题, 必考, 手算]
 这样安排的理由：让**最长的作业先开工**，避免最后剩一台机器被一个长作业拖住，从而在整体上获得尽可能短的总完成时间。
 :::
 
-## 2. 算法步骤（课件原文口径）
+## 2. 算法步骤与 Java 实现（课件原文口径）
 
-```text
-输入：作业集合 {1, 2, ..., n}，作业时间列表 time[1..n]，机器数 m
-输出：每台机器分配的作业列表 a[1..m]，以及总完成时间 makespan
+**算法步骤**：① 将作业按加工时间从大到小排序；② 依次取排序后的作业，分配给当前负载最小的机器（并列取编号最小者）；③ 累加该机器负载；④ 全部作业分配完后，最大负载即最短完成时间 `makespan`。
 
-1. 将 time[i] 按非递增顺序（从大到小）排序，得新的 time[1..n]
-2. 初始化：a[1..m] ← 空列表，last_time[1..m] ← [0, ..., 0]
-3. 对排序后的每个作业 i：
-   （1）取 last_time 最小的那台机器 k；若有多个 k 并列，取编号最小的 k
-   （2）把作业 i 加入 a[k]
-   （3）last_time[k] ← last_time[k] + time[i]
-4. makespan ← max last_time
-5. 输出 a[1..m] 与 makespan
+```java
+// LPT 贪心调度：先按加工时间降序排序，再依次分配给当前负载最小的机器
+static int multiMachine(int[] time, int m) {
+    int n = time.length;
+    Integer[] order = new Integer[n];
+    for (int i = 0; i < n; i++) order[i] = i;
+    Arrays.sort(order, (a, b) -> time[b] - time[a]);   // 1. 时间降序排序
+
+    List<List<Integer>> a = new ArrayList<>();         // 2. 每台机器分到的作业
+    for (int i = 0; i < m; i++) a.add(new ArrayList<>());
+    int[] lastTime = new int[m];                       // 各机器当前负载
+
+    for (int job : order) {                            // 3. 依次分配每个作业
+        int k = 0;
+        for (int j = 1; j < m; j++) {
+            if (lastTime[j] < lastTime[k]) k = j;      // 取负载最小的机器，并列取编号小
+        }
+        a.get(k).add(job + 1);                         // 作业编号从 1 开始
+        lastTime[k] += time[job];
+    }
+
+    int makespan = 0;                                  // 4. 总完成时间
+    for (int t : lastTime) makespan = Math.max(makespan, t);
+    return makespan;                                   // 5. a 即每台机器的作业列表
+}
 ```
 
 **复杂度**：排序 $O(n \log n)$；分配时若用线性扫描找最小负载机器为 $O(nm)$，用最小堆为 $O(n \log m)$。总复杂度 $O(n \log n)$ 量级。

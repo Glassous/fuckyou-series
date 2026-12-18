@@ -183,17 +183,26 @@ tags: [简答, 填空, 必考]
 其余两步完全一样。记住这个骨架，简答、实现题都能套：
 
 ```java
-BranchAndBound(问题 P):
-    活结点表 L ← {根结点}
-    while L 非空:
-        E ← 从 L 中取出下一个扩展结点     // ① 选点：队列取队首 / 堆取优先级最高
-        一次性生成 E 的全部儿子 s          // ② 生成
-        for 每个儿子 s:
-            if 不满足约束函数:  continue    // ③ 筛选：不可行 → 舍弃
-            if 不满足限界函数:  continue    //    不可能更优 → 舍弃
-            if s 是叶结点: 记录并更新最优值  //    优先队列式可在此直接终止
-            else L ← L ∪ {s}               //    其余加入活结点表
-    返回最优值
+// 分支限界法通用骨架：三种实现只在“选点”的活结点表不同
+static <S> int branchAndBound(Problem<S> p) {
+    Deque<Node<S>> live = new ArrayDeque<>();   // 优先队列式换成 PriorityQueue
+    live.add(p.root());                         // 活结点表初始只有根结点
+    int best = Integer.MIN_VALUE;               // 求最大值；求最小值改为 Integer.MAX_VALUE
+
+    while (!live.isEmpty()) {
+        Node<S> e = live.poll();                // ① 选点：队列取队首 / 堆取优先级最高
+        for (Node<S> s : e.children()) {        // ② 一次性生成 E 的全部儿子
+            if (!p.feasible(s)) continue;       // ③ 约束函数：不可行 → 舍弃
+            if (!p.bound(s, best)) continue;    //    限界函数：不可能更优 → 舍弃
+            if (s.isLeaf()) {
+                best = Math.max(best, s.value()); // 叶结点：记录并更新最优值
+            } else {
+                live.add(s);                    //    其余加入活结点表
+            }
+        }
+    }
+    return best;
+}
 ```
 
 ::: note 栈式分支限界法（教材分析题 6-1，了解）

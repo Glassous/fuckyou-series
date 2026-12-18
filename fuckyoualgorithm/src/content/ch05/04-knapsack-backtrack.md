@@ -98,8 +98,10 @@ public class Knap {
 
     static void backtrack(int i) {
         if (i > n) {                                // 叶结点：得到一个完整解
-            bestp = cv;
-            bestx = x.clone();                      // 记录解向量
+            if (cv > bestp) {                       // 只保留更优解
+                bestp = cv;
+                bestx = x.clone();                  // 记录解向量
+            }
             return;
         }
         if (cw + w[i] <= C) {                       // 约束函数：装得下 → 左子树

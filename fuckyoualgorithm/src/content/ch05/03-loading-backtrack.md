@@ -78,7 +78,9 @@ public class MaxLoading {
 
     static int maxLoading(int[] weight, int capacity) {
         n = weight.length;
-        w = weight; c = capacity;
+        w = new int[n + 1];                          // 改为 1 开始的下标，w[1..n]
+        for (int j = 1; j <= n; j++) w[j] = weight[j - 1];
+        c = capacity;
         x = new int[n + 1]; bestx = new int[n + 1];
         ew = 0; bestw = 0; r = 0;
         for (int j = 1; j <= n; j++) r += w[j];      // r 初值 = 全部集装箱总重
@@ -230,27 +232,55 @@ $6+3+2=11$ 也是最优解，解向量 $(0,1,1,1)$。复习题的标准答案里
 本例总重 $40+70+50+30=190=C_1+C_2$，所以必须恰好装满：第一艘船装 $\{70,30\}$（$=100$），第二艘船装 $\{40,50\}$（$=90$），两边都不超重。
 :::
 
-### 4.4 两艘船问题的完整算法（课件）
+### 4.4 两艘船问题的完整算法（Java 实现）
 
-课件把它写成一个**迭代式**回溯算法，思路与递归版一致，但用「剩余容量 $B$」代替「当前载重 `ew`」：
+回溯法求解两艘船问题，思路与递归版一致，但用「剩余容量 $B$」代替「当前载重 `ew`」：
 
-```text
-算法 Loading(W, c1)
-1. Sort(W)                       // 按重量降序排序
-2. B ← c1; best ← c1; i ← 1     // B 为第一艘船的剩余容量
-3. while i ≤ n do
-4.     if 装入 i 后重量不超过 c1
-5.     then B ← B − w[i]; x[i] ← 1; i ← i + 1
-6.     else x[i] ← 0; i ← i + 1
-7.     if B < best then 记录解; best ← B
-8.     Backtrack(i)              // 回溯：找最近一个 x[i]=1 的层改成 0
-9.     if i = 1 then return 最优解
-10.    else goto 3
+```java
+public class TwoShipLoading {
+    static int n;                     // 集装箱个数
+    static int[] w;                   // 重量（已按降序排好，下标 1..n）
+    static int[] x, bestX;            // 当前解 / 最优解
+    static int bestB;                 // 第一艘船的最小剩余容量
 
-子过程 Backtrack(i)
-1. while i > 1 and x[i] = 0 do i ← i − 1
-2. if x[i] = 1
-3. then x[i] ← 0; B ← B + w[i]; i ← i + 1
+    static int[] maxLoading(int[] weights, int c1, int c2) {
+        n = weights.length;
+        w = new int[n + 1];
+        Integer[] sorted = Arrays.stream(weights).boxed()
+                .sorted(Comparator.reverseOrder())
+                .toArray(Integer[]::new);
+        int total = 0;
+        for (int i = 1; i <= n; i++) {
+            w[i] = sorted[i - 1];
+            total += w[i];
+        }
+        x = new int[n + 1];
+        bestX = new int[n + 1];
+        bestB = Integer.MAX_VALUE;    // 最小剩余容量，初值为无穷大
+        dfs(1, c1);                   // B 为第一艘船当前剩余容量
+        int w1 = c1 - bestB;          // 第一艘船的最大装载量
+        return (total - w1 <= c2) ? bestX : null; // 第二艘船装得下才有解
+    }
+
+    static void dfs(int i, int B) {   // B：第一艘船的剩余容量
+        if (i > n) {                  // 到达叶结点
+            if (B < bestB) {
+                bestB = B;
+                bestX = x.clone();
+            }
+            return;
+        }
+        if (w[i] <= B) {              // 装入第 i 箱（不超载）
+            x[i] = 1;
+            dfs(i + 1, B - w[i]);
+            x[i] = 0;                 // 恢复现场
+        }
+        if (B < bestB) {              // 不装第 i 箱，剩余容量已不小于最优则剪枝
+            x[i] = 0;
+            dfs(i + 1, B);
+        }
+    }
+}
 ```
 
 **复杂度** $O(2^n)$。注意它记录的是「使剩余容量 $B=c_1-W_1$ 最小」的方案，即**第一艘船装得最多**的方案；求出 $W_1$ 后再判断 $\sum w_i - W_1 \le C_2$，成立则两艘船都能装下。

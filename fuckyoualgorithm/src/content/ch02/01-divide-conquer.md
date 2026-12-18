@@ -88,15 +88,21 @@ flowchart TD
 
 递归树高从 $\log n$ 变成 $n$，所以平衡划分是效率的保证。快排最坏情况之所以是 $O(n^2)$，正是因为基准选得不好导致划分极不对称。
 
-## 5. 通用框架（伪代码）
+## 5. 通用框架（Java 骨架）
 
-```text
-divide-and-conquer(P):
-    if |P| <= n0:  return adhoc(P)          // ① 规模足够小，直接用基本算法求解
-    将 P 分解为 P1, P2, ..., Pk               // ② 划分
-    for i = 1 to k:
-        yi = divide-and-conquer(Pi)         // ③ 递归求解各子问题
-    return merge(y1, y2, ..., yk)           // ④ 合并
+```java
+// 分治法通用框架：划分 → 递归求解 → 合并
+static Result divideAndConquer(Problem p) {
+    if (p.size() <= n0) {
+        return adhoc(p);                         // ① 规模足够小，直接求解
+    }
+    List<Problem> subs = split(p);               // ② 划分成 P1, P2, ..., Pk
+    List<Result> results = new ArrayList<>();
+    for (Problem sub : subs) {
+        results.add(divideAndConquer(sub));      // ③ 递归求解各子问题
+    }
+    return merge(results);                       // ④ 合并
+}
 ```
 
 时间复杂度递推式为

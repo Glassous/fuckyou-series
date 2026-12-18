@@ -101,24 +101,36 @@ A | cc=0
 
 **最优解**　首次最优路线为 **A → B → D → C → A**，费用为 $\boxed{14}$。第 4 行沿同一条环反向行走，费用也为 14。按访问顺序计有两个最优排列，按无向环计是同一条环。
 
-## 5. 回溯伪代码
+## 5. 回溯 Java 实现
 
-```text
-bestc ← +∞
-DFS(路径, 未访问集合, cc):
-    u ← 路径最后一座城市
-    若未访问集合为空:
-        total ← cc + d(u, A)
-        若 total < bestc:
-            bestc ← total
-            bestPath ← 当前路径的副本接上 A
-        返回
-    按字母顺序遍历未访问集合中的 v:
-        t ← cc + d(u, v)
-        若 t ≥ bestc，跳过 v
-        DFS(路径接上 v, 未访问集合去掉 v, t)
+```java
+static int n;                       // 城市数，0..n-1 分别对应 A..D
+static int[][] d;                   // 费用矩阵
+static boolean[] visited;           // 已访问标记
+static int[] path, bestPath;        // 当前路径 / 首次最优路径
+static int bestc = Integer.MAX_VALUE;
 
-DFS([A], {B, C, D}, 0)
+static void dfs(int level, int u, int cc) {
+    if (level == n) {               // 所有城市访问完，回到起点 0（A）
+        int total = cc + d[u][0];
+        if (total < bestc) {        // 严格小于才更新，保留首次最优路线
+            bestc = total;
+            bestPath = path.clone();
+        }
+        return;
+    }
+    for (int v = 0; v < n; v++) {   // 按字母顺序尝试未访问城市
+        if (visited[v]) continue;
+        int t = cc + d[u][v];
+        if (t >= bestc) continue;   // 剪枝：当前费用是最终费用的下界
+        visited[v] = true;
+        path[level] = v;
+        dfs(level + 1, v, t);
+        visited[v] = false;         // 回溯：撤销访问，恢复现场
+    }
+}
+
+// 调用：visited[0] = true; path[0] = 0; dfs(1, 0, 0);
 ```
 
 ::: note 时间与空间复杂度

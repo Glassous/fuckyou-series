@@ -70,31 +70,37 @@ $$
 教材 7.1 节的随机数类就是这个发生器：
 
 ```java
-const unsigned long maxshort = 65536L;        // 模数 m
-const unsigned long multiplier = 1194211693L; // 乘数 a
-const unsigned long adder = 12345L;           // 增量 c
+public class RandomNumber {
+    private static final long MAXSHORT = 65536L;        // 模数 m
+    private static final long MULTIPLIER = 1194211693L; // 乘数 a
+    private static final long ADDER = 12345L;           // 增量 c
 
-class RandomNumber {
-  private unsigned long randSeed;             // 当前种子 x_n
-  public:
-    RandomNumber(unsigned long s = 0) {       // s = 0 时用系统时间作种子
-      randSeed = (s == 0) ? (unsigned long)time(0) : s;
+    private long randSeed;                              // 当前种子 x_n
+
+    public RandomNumber(long s) {                       // s = 0 时用系统时间作种子
+        randSeed = (s == 0) ? System.currentTimeMillis() : s;
     }
-    unsigned short Random(unsigned long n) {  // 均匀产生 0..n-1
-      randSeed = multiplier * randSeed + adder;
-      return (unsigned short)((randSeed >> 16) % n);
+
+    public RandomNumber() {
+        this(0);
     }
-    double fRandom(void) {                    // 均匀产生 [0,1) 中的实数
-      return Random(maxshort) / double(maxshort);
+
+    public int random(int n) {                          // 均匀产生 0..n-1
+        randSeed = MULTIPLIER * randSeed + ADDER;
+        return (int) ((randSeed >>> 16) % n);           // 取高位，无符号右移
     }
-};
+
+    public double fRandom() {                           // 均匀产生 [0,1) 中的实数
+        return random((int) MAXSHORT) / (double) MAXSHORT;
+    }
+}
 ```
 
 ::: key 必背 使用要点
 - **种子不能取全 0**：乘同余法（$c=0$）时若 $x_0=0$，序列恒为 0，永远产生不出随机数；实现里 $x_0$ 通常取系统时间。
 - **取高位**：代码中的 `randSeed >> 16` 说明线性同余序列**低位随机性差、高位随机性好**，所以右移取高位再用。
 - **周期**：参数选得当时周期可达 $m$，周期越长越好。
-- `Random(n)` 产生 $0\sim n-1$ 的均匀整数，`fRandom()` 产生 $[0,1)$ 的均匀实数——**这两个接口是后面所有概率算法的基础**。
+- `random(n)` 产生 $0\sim n-1$ 的均匀整数，`fRandom()` 产生 $[0,1)$ 的均匀实数——**这两个接口是后面所有概率算法的基础**。
 :::
 
 ## 4. 填空怎么答

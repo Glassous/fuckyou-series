@@ -34,14 +34,15 @@ $$
 **主元素**：数组中出现次数**超过 $n/2$** 的元素（至多只有一个）。
 
 ```java
-boolean Majority(Type[] a, int n) {
-  RandomNumber rnd;
-  int i = rnd.Random(n) + 1;      // 随机抽一个下标 1..n
-  Type x = a[i];
-  int k = 0;
-  for (int j = 1; j <= n; j++)
-    if (a[j] == x) k++;           // 统计 x 的出现次数
-  return k > n / 2;
+static <T> boolean majority(T[] a, int n) {
+    RandomNumber rnd = new RandomNumber();
+    int i = rnd.random(n) + 1;       // 随机抽一个下标 1..n
+    T x = a[i];
+    int k = 0;
+    for (int j = 1; j <= n; j++) {
+        if (a[j].equals(x)) k++;     // 统计 x 的出现次数
+    }
+    return k > n / 2;
 }
 ```
 

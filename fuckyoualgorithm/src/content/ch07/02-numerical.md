@@ -137,15 +137,16 @@ $$
 反复在 $(-1,1)$ 中均匀抽取 $(s,t)$，直到 $s^2+t^2<1$（落入单位圆盘）为止，然后按题设公式输出 $u=sq$。伴随值 $v=tq$ 也是一个独立的标准正态数，可留作下次使用。
 
 ```java
-double Normal() {                        // 标准正态 N(0,1)
-  static RandomNumber rnd;
-  double s, t, p;
-  do {
-    s = 2 * rnd.fRandom() - 1;           // [-1,1) 上均匀
-    t = 2 * rnd.fRandom() - 1;
-    p = s * s + t * t;
-  } while (p >= 1.0 || p == 0.0);        // 拒绝圆外点与原点
-  return s * sqrt(-2.0 * log(p) / p);    // u = s*q；伴随值 v = t*q 留用
+private static final RandomNumber rnd = new RandomNumber();
+
+static double normal() {                 // 标准正态 N(0,1)
+    double s, t, p;
+    do {
+        s = 2 * rnd.fRandom() - 1;       // [-1,1) 上均匀
+        t = 2 * rnd.fRandom() - 1;
+        p = s * s + t * t;
+    } while (p >= 1.0 || p == 0.0);      // 拒绝圆外点与原点
+    return s * Math.sqrt(-2.0 * Math.log(p) / p); // u = s*q；伴随值 v = t*q 留用
 }
 ```
 
@@ -168,8 +169,8 @@ $$
 恰为题设密度。故只需作**线性变换** $x=a+\sigma u$：
 
 ```java
-double Normal2(double a, double sigma) {  // 一般正态 N(a, sigma^2)
-  return a + sigma * Normal();
+static double normal(double a, double sigma) { // 一般正态 N(a, sigma^2)
+    return a + sigma * normal();
 }
 ```
 

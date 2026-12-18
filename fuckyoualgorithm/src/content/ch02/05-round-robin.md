@@ -1,6 +1,6 @@
 ---
 title: 循环赛日程表 · 分治完整推演
-desc: n-1 天下界 · 对角复制合并 · 四人到八人手算 · 伪代码与正确性
+desc: n-1 天下界 · 对角复制合并 · 四人到八人手算 · Java 实现与正确性
 order: 5
 tags: [超重要, 分治, 手算]
 ---
@@ -138,21 +138,26 @@ $$
 
 ## 6. 算法与正确性
 
-下面的伪代码使用从 1 开始的下标，只递归生成一份子表，其余三块由复制得到。
+下面的 Java 实现使用从 0 开始的下标，选手编号从 1 开始，只递归生成一份子表，其余三块由复制得到。
 
-```text
-Schedule(n):
-    若 n = 2，返回 [[1, 2], [2, 1]]
-    m ← n / 2
-    P ← Schedule(m)
-    新建 n × n 的表 S
-    对 i = 1 到 m:
-        对 j = 1 到 m:
-            S[i, j]         ← P[i, j]
-            S[i+m, j]       ← P[i, j] + m
-            S[i, j+m]       ← P[i, j] + m
-            S[i+m, j+m]     ← P[i, j]
-    返回 S
+```java
+static int[][] schedule(int n) {
+    if (n == 2) {
+        return new int[][]{{1, 2}, {2, 1}};
+    }
+    int m = n / 2;
+    int[][] p = schedule(m);             // 只递归生成左上角一份子表
+    int[][] s = new int[n][n];
+    for (int i = 0; i < m; i++) {
+        for (int j = 0; j < m; j++) {
+            s[i][j] = p[i][j];           // 左上
+            s[i + m][j] = p[i][j] + m;   // 左下：编号加 m
+            s[i][j + m] = p[i][j] + m;   // 右上：复制左下
+            s[i + m][j + m] = p[i][j];   // 右下：复制左上
+        }
+    }
+    return s;
+}
 ```
 
 ### 6.1 正确性要点

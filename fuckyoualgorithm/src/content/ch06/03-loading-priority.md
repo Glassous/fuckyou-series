@@ -46,21 +46,54 @@ $W=\{8,6,3,2\}$ 时：第 0 层 $r=11$，第 1 层 $r=5$，第 2 层 $r=2$，第
 - **回溯法**：在搜索进程中**保存当前已构造出的部分解空间树**，确定了最优叶结点后，
   **从该叶结点开始向根结点回溯**，构造出相应的最优解。
 
-**伪代码骨架**（简答 / 实现题用）：
+**Java 实现骨架**（简答 / 实现题用，`w` 已按重量降序排列）：
 
 ```java
-MaxLoading(W[1..n], C):
-    按重量降序排序 W
-    PQ = 最大堆;  PQ.push(根结点, 优先级 = 0 + r)
-    while PQ 非空:
-        x = PQ.popMax()                 // 优先级最大的活结点成为扩展结点
-        if x 是叶结点:                   // r == 0
-            return x.Ew, x 的路径        // 叶结点出队即最优
+static class Node implements Comparable<Node> {
+    int ew;          // 当前已装重量
+    int r;           // 剩余未决策箱子的总重
+    int level;       // 当前决策到第几层（0..n）
+    Node parent;     // 父结点，用于还原解向量
+    boolean left;    // 是否为父结点的左孩子（装入）
+
+    Node(int ew, int r, int level, Node parent, boolean left) {
+        this.ew = ew;
+        this.r = r;
+        this.level = level;
+        this.parent = parent;
+        this.left = left;
+    }
+
+    @Override
+    public int compareTo(Node other) {          // 最大堆：上界 ew + r 大者优先
+        return Integer.compare(other.ew + other.r, this.ew + this.r);
+    }
+}
+
+static int maxLoading(int[] w, int c) {
+    int n = w.length;
+    int r = 0;
+    for (int x : w) r += x;                     // 根结点的 r = 全部箱子总重
+
+    PriorityQueue<Node> pq = new PriorityQueue<>();
+    pq.add(new Node(0, r, 0, null, false));
+
+    while (!pq.isEmpty()) {
+        Node x = pq.poll();                     // 优先级最大的活结点成为扩展结点
+        if (x.level == n) {                     // 叶结点出队即最优
+            // 沿 parent 指针回溯即可得到最优解向量
+            return x.ew;
+        }
+        r = x.r - w[x.level];
         // 左孩子：只做可行性检查
-        if x.Ew + w[k] <= C:
-            PQ.push(左孩子, 优先级 = x.Ew + w[k] + r')
+        if (x.ew + w[x.level] <= c) {
+            pq.add(new Node(x.ew + w[x.level], r, x.level + 1, x, true));
+        }
         // 右孩子：题目未要求上界函数时，一律入队
-        PQ.push(右孩子, 优先级 = x.Ew + r')
+        pq.add(new Node(x.ew, r, x.level + 1, x, false));
+    }
+    return 0;
+}
 ```
 
 ## 2. 优先队列式一般不用上界函数剪枝（最容易做错的地方）
