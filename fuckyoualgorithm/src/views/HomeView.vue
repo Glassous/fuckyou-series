@@ -28,51 +28,44 @@ const superArticles = computed(() => flatArticles.filter((a) => a.tags.includes(
 const routes = [
   {
     step: '01',
-    title: '先啃 3 道大题',
-    score: '50 分',
-    desc: '矩阵连乘填表、装载问题两种分支限界、多机调度甘特图。每类手算 3 遍，练到能默写。',
-    to: '/ch03/02-matrix-chain',
+    title: '先吃透 5 个独立专题',
+    score: '五大策略',
+    desc: '循环赛日程表、矩阵连乘、Agent 贪心反例、TSP 回溯、装载双队列。每页手算到能默写。',
+    to: '/guide/01-how-to-use',
     icon: 'Target',
   },
   {
     step: '02',
-    title: '再背简答题',
-    score: '30 分',
-    desc: '14 个标准答案的关键词：分治四特征、二分复杂度、DP 四步、DP vs 贪心、回溯 vs 分支限界。',
+    title: '再背 3 道简答模板',
+    score: '3 道简答',
+    desc: '渐进阶排序、分治与二分、DP vs 贪心、图论三大贪心、回溯 vs 分支限界、解空间树三型。',
     to: '/exam/06-short-answers',
     icon: 'PenLine',
   },
   {
     step: '03',
-    title: '最后刷填空',
-    score: '20 分',
-    desc: '名词定义、要素、数据结构、上界函数。原题重复率极高，15 分钟能背完一张速查表。',
-    to: '/exam/07-fill-blanks',
+    title: '补高频设计拓展',
+    score: '3 道设计',
+    desc: 'LCS、带权区间调度、多机调度、0-1 背包三解法、最大团、双船装载，按策略补齐题库。',
+    to: '/ch03/07-weighted-interval',
     icon: 'Flame',
   },
 ]
 
 const paperStructure = [
   {
-    type: '一、填空题',
-    count: '10 空',
-    score: '20 分',
-    focus: '名词定义、算法要素、数据结构、上界函数剪枝条件',
-    tip: '原题重复率极高，背速查表',
+    type: '一、简答题',
+    count: '3 题',
+    score: '以试卷为准',
+    focus: '渐进阶排序、分治与二分、DP vs 贪心、图论贪心、回溯 vs 分支限界、解空间树',
+    tip: '结论先行 + 分点编号 + 术语准确',
   },
   {
-    type: '二、简答题',
+    type: '二、算法设计题',
     count: '3 题',
-    score: '30 分',
-    focus: '渐进阶排序、二分搜索、DP 步骤、DP vs 贪心、回溯 vs 分支限界',
-    tip: '分点作答，按点给分',
-  },
-  {
-    type: '三、算法设计题',
-    count: '3 题',
-    score: '10 + 20 + 20',
-    focus: '多机调度、矩阵连乘、装载问题、0-1 背包、LCS、活动安排',
-    tip: '过程比结论值钱，表格必须画全',
+    score: '以试卷为准',
+    focus: '五大策略核心母题：矩阵连乘、循环赛日程表、贪心辨析与 0-1 背包、TSP、装载双队列',
+    tip: '过程比结论值钱，表格 / 树 / 队列必须写全',
   },
 ]
 
@@ -161,8 +154,8 @@ const weightClass: Record<number, string> = {
         </svg>
       </h1>
       <p class="mt-4 max-w-2xl text-[15px] leading-relaxed text-ink-2">
-        这门课考的不是「会不会写代码」，而是<strong>会不会手算过程 + 会不会背概念</strong>。
-        三道大题（50 分）几乎年年同型，把过程练到能默写，及格线就稳了。
+        2026 新题型：<strong>取消填空，改为 3 道简答题 + 3 道算法设计题</strong>。
+        复习先抓五个「超重要」独立专题——它们是课堂五道核心母题，正好覆盖分治、动态规划、贪心、回溯、分支限界五大策略。
       </p>
 
       <div class="mt-6 flex flex-wrap items-center gap-3">
@@ -208,9 +201,9 @@ const weightClass: Record<number, string> = {
           >
             <AppIcon name="Flame" class="h-4 w-4" />
           </span>
-          <span>独立专题 · 手算全解</span>
+          <span>五大核心专题 · 手算全解</span>
         </h2>
-        <span class="text-xs text-muted">单独成页 · 优先吃透这 {{ superArticles.length }} 个模块</span>
+        <span class="text-xs text-muted">今年课堂五道核心母题 · 优先吃透这 {{ superArticles.length }} 个模块</span>
       </div>
       <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         <RouterLink
@@ -281,8 +274,8 @@ const weightClass: Record<number, string> = {
     <!-- ───────── 试卷结构 ───────── -->
     <section class="mt-12">
       <div class="mb-4 flex items-baseline justify-between">
-        <h2 class="text-lg font-bold text-ink">试卷结构 · 100 分钟 / 100 分</h2>
-        <span class="text-xs text-muted">近三年题型完全同构</span>
+        <h2 class="text-lg font-bold text-ink">试卷结构 · 3 简答 + 3 设计（取消填空）</h2>
+        <span class="text-xs text-muted">2026 新题型 · 分值以正式试卷为准</span>
       </div>
       <div class="card overflow-hidden">
         <div class="table-wrap !m-0 !border-0 !rounded-none">
