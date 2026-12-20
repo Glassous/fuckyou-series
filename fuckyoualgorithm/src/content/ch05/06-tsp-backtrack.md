@@ -10,6 +10,15 @@ tags: [超重要, 回溯, 手算]
 会画这棵四城排列树，术语题的「TSP 解空间树是排列树」和简答题的「回溯法剪枝」都能直接用同一个例子作答。
 :::
 
+<div class="video-card">
+  <div class="video-head">
+    <span class="video-title">算法设计期末特训 04 · 旅行商问题</span>
+  </div>
+  <div class="video-frame">
+    <iframe src="https://player.bilibili.com/player.html?bvid=BV1BpURzdENZ&amp;page=1&amp;high_quality=1&amp;danmaku=1&amp;autoplay=0" title="算法设计期末特训 04 旅行商问题" scrolling="no" frameborder="0" allowfullscreen="true"></iframe>
+  </div>
+</div>
+
 ## 1. 题目与费用数据
 
 **题目**　旅行商从城市 A 出发，前往 B、C、D 三座城市访问客户。每座目的地恰好访问一次，最后返回 A。城市之间的费用是双向对称的。按 B、C、D 的字母顺序尝试尚未访问的城市，画出实际搜索的解空间树，记录最小回路费用 `bestc` 的变化，并给出首次找到的最优路线。

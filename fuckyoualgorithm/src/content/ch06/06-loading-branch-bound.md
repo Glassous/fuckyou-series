@@ -10,6 +10,15 @@ tags: [超重要, 分支限界, 手算]
 它和 20 分大题的评分点完全同构：每一步写队列状态、写 `bestw`、写剪枝原因。把小实例走通，大实例只是多几步。
 :::
 
+<div class="video-card">
+  <div class="video-head">
+    <span class="video-title">算法设计期末特训 05 · 集装箱装载问题</span>
+  </div>
+  <div class="video-frame">
+    <iframe src="https://player.bilibili.com/player.html?bvid=BV1n7URzFEnv&amp;page=1&amp;high_quality=1&amp;danmaku=1&amp;autoplay=0" title="算法设计期末特训 05 集装箱装载问题" scrolling="no" frameborder="0" allowfullscreen="true"></iframe>
+  </div>
+</div>
+
 ## 1. 题目与数学模型
 
 **题目**　一辆车的最大载重量为 $C=11$ 吨，有 3 个不可拆分的集装箱，重量如下。选择若干个集装箱装车，使总重不超过 11 吨且尽可能大。画出子集树，分别用先进先出队列和优先队列求解，写出每次取出结点后的队列和 `bestw`。

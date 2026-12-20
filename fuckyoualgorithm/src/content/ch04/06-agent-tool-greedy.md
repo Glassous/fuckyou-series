@@ -10,6 +10,15 @@ tags: [超重要, 贪心, 手算]
 它同时覆盖**贪心选择步骤、枚举最优性证明、0-1 背包反例**三个高频考点，是选择题、计算题和简答题都能出素材的万能例子。
 :::
 
+<div class="video-card">
+  <div class="video-head">
+    <span class="video-title">算法设计期末特训 03 · 贪心算法与 Agent 工具选择</span>
+  </div>
+  <div class="video-frame">
+    <iframe src="https://player.bilibili.com/player.html?bvid=BV17pURzdEnJ&amp;page=1&amp;high_quality=1&amp;danmaku=1&amp;autoplay=0" title="算法设计期末特训 03 贪心算法与 Agent 工具选择" scrolling="no" frameborder="0" allowfullscreen="true"></iframe>
+  </div>
+</div>
+
 ## 1. 题目与答案
 
 **题目**　某 Agent 可以调用 5 个工具完成任务。每个工具只能完整启用一次或不启用，不能拆分使用。总 Token 预算上限为 $C=15$，各工具的消耗和收益如下。按单位消耗收益从高到低选择工具，再求出真正的最优组合并比较。

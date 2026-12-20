@@ -10,6 +10,15 @@ tags: [超重要, 分治, 手算]
 **八人赛程的每一格都能由四人表逐块推出**，会推这张表，分治设计题的「合并步骤」就再也不会空着。
 :::
 
+<div class="video-card">
+  <div class="video-head">
+    <span class="video-title">算法设计期末特训 01 · 分治法设计 单循环赛日程表</span>
+  </div>
+  <div class="video-frame">
+    <iframe src="https://player.bilibili.com/player.html?bvid=BV1j8UszzEBG&amp;page=1&amp;high_quality=1&amp;danmaku=1&amp;autoplay=0" title="算法设计期末特训 01 分治法设计 单循环赛日程表" scrolling="no" frameborder="0" allowfullscreen="true"></iframe>
+  </div>
+</div>
+
 ## 1. 题目与结论
 
 **题目**　有 $n$ 名选手参加单循环赛，每两名选手之间恰好比赛一场，每名选手每天最多比赛一场。用分治法设计日程表，使比赛在 $n-1$ 天内完成，并写出 $n=4$ 时的安排。

@@ -10,6 +10,15 @@ tags: [超重要, 大题, 手算]
 把 3 个矩阵的每一步算式默写到不看资料，换成 4 个、5 个矩阵只是把同样的表格填大一点。
 :::
 
+<div class="video-card">
+  <div class="video-head">
+    <span class="video-title">算法设计期末特训 02 · 动态规划与矩阵连乘</span>
+  </div>
+  <div class="video-frame">
+    <iframe src="https://player.bilibili.com/player.html?bvid=BV17sURzsEF8&amp;page=1&amp;high_quality=1&amp;danmaku=1&amp;autoplay=0" title="算法设计期末特训 02 动态规划与矩阵连乘" scrolling="no" frameborder="0" allowfullscreen="true"></iframe>
+  </div>
+</div>
+
 ## 1. 题目与答案
 
 **题目**　矩阵连乘的顺序固定为 $A_1A_2A_3$。写出所有完全加括号方式，比较各自的标量乘法次数，再用动态规划求最优值并构造最优解。
