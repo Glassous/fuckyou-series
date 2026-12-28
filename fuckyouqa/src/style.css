@@ -1,0 +1,170 @@
+@import 'tailwindcss';
+@import '@fuckyou/template/styles.css';
+@import '@fuckyou/template/markdown.css';
+
+/* 黑板格式白盒覆盖表 */
+.bb-wrap {
+  margin: 1.4rem 0;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.bb-table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0 !important;
+}
+
+.bb-table th,
+.bb-table td {
+  padding: 0.52rem 0.65rem;
+  border-bottom: 1px solid var(--line);
+  border-right: 1px solid color-mix(in srgb, var(--line) 55%, transparent);
+  text-align: center;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.bb-table th:last-child,
+.bb-table td:last-child {
+  border-right: 0;
+}
+
+.bb-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.bb-table thead th {
+  background: var(--surface-2);
+  font-weight: 700;
+  color: var(--ink);
+  font-size: 12.5px;
+}
+
+.bb-table .bb-method {
+  font-weight: 700;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--surface-2) 60%, transparent);
+  text-align: left;
+}
+
+.bb-table .bb-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.bb-table .bb-out {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+}
+
+.bb-table .bb-path {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.bb-table .bb-t {
+  display: inline-block;
+  margin: 0 2px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+}
+
+.bb-table .bb-f {
+  display: inline-block;
+  margin: 0 2px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--c-warn);
+  background: var(--c-warn-soft);
+}
+
+.bb-table .bb-fill {
+  font-style: italic;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.bb-divider td {
+  border-top: 2px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+}
+
+/* 黑板风格 A→C / A→D 四路径交叉图（纯矢量 SVG，零图片） */
+.bb-diagram-card {
+  margin: 1.4rem 0;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.bb-diagram-title {
+  margin-bottom: 0.75rem;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+}
+
+.bb-diagram-svg {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.bb-diagram-svg text {
+  font-family: var(--font-mono);
+  fill: var(--ink);
+}
+
+.bb-diagram-svg .muted-text {
+  font-family: var(--font-sans);
+  fill: var(--muted);
+  font-size: 11px;
+}
+
+.bb-diagram-note {
+  margin-top: 0.6rem;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* 重点/超重要卡片小标记 */
+.qa-badge-super {
+  color: var(--c-warn);
+  background: var(--c-warn-soft);
+  border-color: color-mix(in srgb, var(--c-warn) 30%, transparent);
+}
+
+.qa-badge-key {
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.qa-badge-muted {
+  color: var(--muted);
+  background: var(--surface-2);
+  border-color: var(--line);
+}
