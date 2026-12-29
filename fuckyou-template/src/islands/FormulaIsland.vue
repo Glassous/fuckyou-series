@@ -14,10 +14,10 @@ const html = computed(() => renderTex(props.tex, true))
       v-if="props.label || props.number"
       class="mt-2.5 flex items-baseline gap-4 border-t border-line pt-1.5"
     >
-      <div v-if="props.label" class="min-w-0 text-[13px] leading-relaxed text-muted">
+      <div v-if="props.label" class="min-w-0 text-[calc(13px*var(--font-scale,1))] leading-relaxed text-muted">
         <MathText :text="props.label" />
       </div>
-      <span v-if="props.number" class="ml-auto shrink-0 font-mono text-[11px] text-muted">
+      <span v-if="props.number" class="ml-auto shrink-0 font-mono text-[calc(11px*var(--font-scale,1))] text-muted">
         ({{ props.number }})
       </span>
     </figcaption>

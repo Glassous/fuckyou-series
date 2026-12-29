@@ -100,10 +100,23 @@ export interface SearchOptions {
 
 export interface Features {
   theme?: boolean
+  fontSize?: boolean
   progress?: boolean
   search?: boolean
   header?: boolean
   sidebar?: boolean
+}
+
+export interface FontSizeOptions {
+  storageKey?: string
+  /** Minimum text scale factor. Defaults to 1 (100%). */
+  min?: number
+  /** Maximum text scale factor. Defaults to 2 (200%). */
+  max?: number
+  /** Step size for increment/decrement controls. Defaults to 0.1 (10%). */
+  step?: number
+  /** Initial text scale factor when none is stored. Defaults to 1 (100%). */
+  default?: number
 }
 
 export interface ThemeOptions {
@@ -128,6 +141,7 @@ export interface ReviewSiteConfig {
   navigation: MaybeGetter<NavigationConfig>
   features?: Features
   theme?: ThemeOptions
+  fontSize?: FontSizeOptions
   progress?: ProgressOptions
   search?: SearchOptions
 }

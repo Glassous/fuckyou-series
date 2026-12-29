@@ -105,21 +105,21 @@ function jump(id: string) {
           <slot name="eyebrow">
             <p
               v-if="props.eyebrow"
-              class="mb-2 font-mono text-[11px] font-medium tracking-wider text-accent uppercase"
+              class="mb-2 font-mono text-[calc(11px*var(--font-scale,1))] font-medium tracking-wider text-accent uppercase"
             >
               {{ props.eyebrow }}
             </p>
           </slot>
 
           <h1
-            class="flex items-center gap-2 text-2xl font-bold tracking-tight text-ink sm:text-[28px] sm:leading-tight"
+            class="flex items-center gap-2 text-2xl font-bold tracking-tight text-ink sm:text-[calc(28px*var(--font-scale,1))] sm:leading-tight"
           >
             <slot name="title-prefix" />
             <span>{{ props.title }}</span>
           </h1>
 
           <slot name="summary">
-            <p v-if="props.summary" class="mt-2 text-[15px] leading-relaxed text-muted">
+            <p v-if="props.summary" class="mt-2 text-[calc(15px*var(--font-scale,1))] leading-relaxed text-muted">
               {{ props.summary }}
             </p>
           </slot>
@@ -129,7 +129,7 @@ function jump(id: string) {
               <span
                 v-for="item in props.meta"
                 :key="item"
-                class="rounded-md border border-line bg-surface-2 px-2 py-0.5 text-[11px] font-medium text-muted"
+                class="rounded-md border border-line bg-surface-2 px-2 py-0.5 text-[calc(11px*var(--font-scale,1))] font-medium text-muted"
               >
                 {{ item }}
               </span>

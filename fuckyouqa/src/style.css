@@ -16,7 +16,7 @@
   width: 100%;
   min-width: 680px;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: calc(13px * var(--font-scale, 1));
   line-height: 1.5;
   margin: 0 !important;
 }
@@ -44,7 +44,7 @@
   background: var(--surface-2);
   font-weight: 700;
   color: var(--ink);
-  font-size: 12.5px;
+  font-size: calc(12.5px * var(--font-scale, 1));
 }
 
 .bb-table .bb-method {
@@ -68,7 +68,7 @@
 
 .bb-table .bb-path {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: calc(12px * var(--font-scale, 1));
   color: var(--ink-2);
 }
 
@@ -78,7 +78,7 @@
   padding: 1px 5px;
   border-radius: 4px;
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: calc(11.5px * var(--font-scale, 1));
   font-weight: 600;
   color: var(--accent-ink);
   background: var(--accent-soft);
@@ -90,7 +90,7 @@
   padding: 1px 5px;
   border-radius: 4px;
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: calc(11.5px * var(--font-scale, 1));
   font-weight: 600;
   color: var(--c-warn);
   background: var(--c-warn-soft);
@@ -99,7 +99,7 @@
 .bb-table .bb-fill {
   font-style: italic;
   color: var(--muted);
-  font-size: 11px;
+  font-size: calc(11px * var(--font-scale, 1));
 }
 
 .bb-divider td {
@@ -118,7 +118,7 @@
 
 .bb-diagram-title {
   margin-bottom: 0.75rem;
-  font-size: 12.5px;
+  font-size: calc(12.5px * var(--font-scale, 1));
   font-weight: 700;
   color: var(--ink);
   letter-spacing: 0.02em;
@@ -146,7 +146,7 @@
 .bb-diagram-note {
   margin-top: 0.6rem;
   text-align: center;
-  font-size: 12px;
+  font-size: calc(12px * var(--font-scale, 1));
   color: var(--muted);
 }
 
@@ -180,7 +180,7 @@
   border-radius: 6px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
   font-family: 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'SimSun', sans-serif;
-  font-size: 14px;
+  font-size: calc(14px * var(--font-scale, 1));
   line-height: 1.65;
 }
 
@@ -194,7 +194,7 @@
   margin: 0 0 0.75rem !important;
   padding: 0 0 0.45rem !important;
   border-bottom: 1.5px solid #111111 !important;
-  font-size: 15.5px !important;
+  font-size: calc(15.5px * var(--font-scale, 1)) !important;
   font-weight: 700 !important;
   line-height: 1.4 !important;
   background: transparent !important;
@@ -206,14 +206,14 @@
   padding: 0 0.45rem;
   border: 1px solid #111111 !important;
   background: #f2f2f2 !important;
-  font-size: 12px;
+  font-size: calc(12px * var(--font-scale, 1));
   font-weight: 700;
   vertical-align: 1px;
 }
 
 .article .exam-paper .ep-sec {
   margin: 0.9rem 0 0.4rem !important;
-  font-size: 14px !important;
+  font-size: calc(14px * var(--font-scale, 1)) !important;
   font-weight: 700 !important;
   color: #000000 !important;
 }
@@ -245,14 +245,14 @@
 .article .exam-paper code {
   padding: 0 0.28rem !important;
   border-radius: 2px !important;
-  font-size: 13px !important;
+  font-size: calc(13px * var(--font-scale, 1)) !important;
 }
 
 .article .exam-paper pre {
   margin: 0.5rem 0 !important;
   padding: 0.7rem 0.9rem !important;
   overflow-x: auto;
-  font-size: 13px !important;
+  font-size: calc(13px * var(--font-scale, 1)) !important;
   line-height: 1.5 !important;
   border-radius: 3px !important;
 }
@@ -275,7 +275,7 @@
   margin: 0 !important;
   background: #ffffff !important;
   border: 1px solid #222222 !important;
-  font-size: 13px !important;
+  font-size: calc(13px * var(--font-scale, 1)) !important;
   line-height: 1.45 !important;
 }
 
@@ -325,7 +325,7 @@
   background: #f2f2f2 !important;
   border-left: 4px solid #111111 !important;
   font-weight: 700 !important;
-  font-size: 14px !important;
+  font-size: calc(14px * var(--font-scale, 1)) !important;
 }
 
 .article .exam-paper .ep-svg-box {
@@ -356,13 +356,13 @@
 
 .article .exam-paper .ep-foot {
   margin-top: 0.5rem !important;
-  font-size: 12.5px !important;
+  font-size: calc(12.5px * var(--font-scale, 1)) !important;
   color: #333333 !important;
 }
 
 @media (max-width: 640px) {
   .article .exam-paper {
     padding: 0.9rem 0.85rem;
-    font-size: 13px;
+    font-size: calc(13px * var(--font-scale, 1));
   }
 }

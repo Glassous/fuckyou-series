@@ -33,6 +33,7 @@ export interface ReviewSite {
   navigation: ComputedRef<NavigationConfig>
   features: Required<Features>
   themeEnabled: boolean
+  fontSizeEnabled: boolean
   progressEnabled: boolean
   searchEnabled: boolean
   /** Shared open state so pages (e.g. a home search button) can open the palette. */
@@ -45,6 +46,19 @@ export interface ReviewSite {
     toggle: () => void
     cycle: () => void
     setTheme: (value: ThemePreference) => void
+  }
+  fontSize: {
+    /** Current text-only scale factor (1 = 100%, 2 = 200%). */
+    scale: Ref<number>
+    min: number
+    max: number
+    step: number
+    /** Rounded integer percentage (e.g. 100, 120, 200). */
+    percent: ComputedRef<number>
+    setScale: (value: number) => void
+    increase: () => void
+    decrease: () => void
+    reset: () => void
   }
   progress: {
     readSet: Ref<Set<string>>
@@ -82,6 +96,23 @@ function applyTheme(value: Theme) {
   const root = document.documentElement
   root.classList.toggle('dark', value === 'dark')
   root.style.colorScheme = value
+}
+
+function clampFontScale(value: number, min: number, max: number): number {
+  if (!Number.isFinite(value)) return min
+  return Math.round(Math.min(max, Math.max(min, value)) * 100) / 100
+}
+
+function applyFontSize(value: number) {
+  if (typeof document === 'undefined') return
+  document.documentElement.style.setProperty('--font-scale', String(value))
+}
+
+function readFontSize(key: string, min: number, max: number, fallback: number): number {
+  const raw = storageGet(key)
+  if (raw === null) return fallback
+  const parsed = Number.parseFloat(raw)
+  return Number.isFinite(parsed) ? clampFontScale(parsed, min, max) : fallback
 }
 
 function readTheme(
@@ -124,9 +155,11 @@ function collectIds(nav: NavigationConfig): string[] {
 export function createReviewSite(config: ReviewSiteConfig): ReviewSite {
   const appId = config.appId
   const themeKey = config.theme?.storageKey ?? `${appId}:theme`
+  const fontSizeKey = config.fontSize?.storageKey ?? `${appId}:font-size`
   const readKey = config.progress?.storageKey ?? `${appId}:read`
   const resolvedFeatures: Features = {
     theme: true,
+    fontSize: true,
     progress: true,
     search: true,
     header: true,
@@ -135,6 +168,7 @@ export function createReviewSite(config: ReviewSiteConfig): ReviewSite {
   }
   const features: Required<Features> = {
     theme: resolvedFeatures.theme !== false,
+    fontSize: resolvedFeatures.fontSize !== false,
     progress: resolvedFeatures.progress !== false,
     search: resolvedFeatures.search !== false,
     header: resolvedFeatures.header !== false,
@@ -187,6 +221,42 @@ export function createReviewSite(config: ReviewSiteConfig): ReviewSite {
   function cycleTheme() {
     const next = themeOrder[(themeOrder.indexOf(preference.value) + 1) % themeOrder.length]
     setTheme(next ?? 'system')
+  }
+
+  // ── Font size (text-only scaling via --font-scale) ──
+  const fontMin = config.fontSize?.min ?? 1
+  const fontMax = config.fontSize?.max ?? 2
+  const fontStep = config.fontSize?.step ?? 0.1
+  const fontDefault = clampFontScale(config.fontSize?.default ?? 1, fontMin, fontMax)
+  const fontScale = ref<number>(fontDefault)
+  if (typeof window !== 'undefined' && features.fontSize) {
+    fontScale.value = readFontSize(fontSizeKey, fontMin, fontMax, fontDefault)
+  }
+  if (features.fontSize) applyFontSize(fontScale.value)
+  watch(fontScale, (value) => {
+    if (features.fontSize) applyFontSize(value)
+  })
+
+  const fontPercent = computed(() => Math.round(fontScale.value * 100))
+
+  function setFontScale(value: number) {
+    const next = clampFontScale(value, fontMin, fontMax)
+    fontScale.value = next
+    if (!features.fontSize) return
+    applyFontSize(next)
+    storageSet(fontSizeKey, String(next))
+  }
+
+  function increaseFontScale() {
+    setFontScale(fontScale.value + fontStep)
+  }
+
+  function decreaseFontScale() {
+    setFontScale(fontScale.value - fontStep)
+  }
+
+  function resetFontScale() {
+    setFontScale(fontDefault)
   }
 
   // ── Progress ──
@@ -277,10 +347,22 @@ export function createReviewSite(config: ReviewSiteConfig): ReviewSite {
     navigation,
     features,
     themeEnabled: features.theme,
+    fontSizeEnabled: features.fontSize,
     progressEnabled: features.progress,
     searchEnabled,
     searchOpen,
     theme: { theme, preference, toggle: toggleTheme, cycle: cycleTheme, setTheme },
+    fontSize: {
+      scale: fontScale,
+      min: fontMin,
+      max: fontMax,
+      step: fontStep,
+      percent: fontPercent,
+      setScale: setFontScale,
+      increase: increaseFontScale,
+      decrease: decreaseFontScale,
+      reset: resetFontScale,
+    },
     progress: {
       readSet,
       trackIds,

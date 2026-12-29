@@ -4,6 +4,7 @@ export { default as ReviewSiteProvider } from './site/ReviewSiteProvider.vue'
 export type {
   BrandConfig,
   Features,
+  FontSizeOptions,
   NavGroup,
   NavItem,
   NavLink,
