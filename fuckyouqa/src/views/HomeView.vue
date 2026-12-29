@@ -185,11 +185,25 @@ const weightClass: Record<number, string> = {
           <span>从考前突击开始</span>
         </RouterLink>
         <RouterLink
-          to="/ch11/02-blackboard-example"
+          to="/blackbox/01-thinking"
+          class="inline-flex items-center gap-2 rounded-lg border border-line bg-surface-2 px-4 py-2.5 text-sm font-medium text-ink transition hover:border-accent/50"
+        >
+          <AppIcon name="Box" class="h-4 w-4" />
+          <span>黑盒测试专题</span>
+        </RouterLink>
+        <RouterLink
+          to="/whitebox/01-thinking"
           class="inline-flex items-center gap-2 rounded-lg border border-line bg-surface-2 px-4 py-2.5 text-sm font-medium text-ink transition hover:border-accent/50"
         >
           <AppIcon name="GitBranch" class="h-4 w-4" />
-          <span>白盒例题精解</span>
+          <span>白盒测试专题</span>
+        </RouterLink>
+        <RouterLink
+          to="/terms/01-terminology"
+          class="inline-flex items-center gap-2 rounded-lg border border-line bg-surface-2 px-4 py-2.5 text-sm font-medium text-ink transition hover:border-accent/50"
+        >
+          <AppIcon name="Library" class="h-4 w-4" />
+          <span>必备术语清单</span>
         </RouterLink>
         <RouterLink
           to="/ref/02-one-page"
