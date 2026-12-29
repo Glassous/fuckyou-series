@@ -186,6 +186,15 @@ export const CHAPTERS: ChapterMeta[] = [
     focus: '独立专题：逐字摘录教材第 1–15 章核心术语原文定义，可直接用于概念题与论述题',
   },
   {
+    id: 'predict',
+    label: '押题',
+    title: '题目预测与回答模板',
+    subtitle: '36道概念简答 · 34道分析论述 · 教材术语',
+    weight: 3,
+    icon: 'Target',
+    focus: '独立专题：结合考点、课件与教材原文，含 3 道指定必加题及 70 道高分回答模板',
+  },
+  {
     id: 'ref',
     label: '速查',
     title: '考前速查',
