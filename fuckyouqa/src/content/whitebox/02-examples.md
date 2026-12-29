@@ -186,7 +186,61 @@ if (a == 20 &amp;&amp; c &gt; 2)    // 判定 C
     c = c + 6;           // 语句 D
 cout &lt;&lt; c;               // 结束 Z（输出 c）</code></pre>
 <div class="ep-ans-head">【标准答案】</div>
+<p class="ep-sec">1. 流程图与路径交叉图</p>
+<div class="ep-svg-box"><svg viewBox="0 0 560 232" width="520" height="215" role="img" aria-label="例题3流程图与A到C四路径交叉图">
+<rect x="65" y="10" width="90" height="28" rx="14" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<text x="110" y="28" text-anchor="middle" font-size="12">S: 开始</text>
+<line x1="110" y1="38" x2="110" y2="54" stroke="#111111" stroke-width="1.3"/>
+<polygon points="110,58 106,50 114,50" fill="#111111"/>
+<polygon points="110,58 195,82 110,106 25,82" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<text x="110" y="86" text-anchor="middle" font-size="10.5">A: a&gt;18 &amp;&amp; b==5</text>
+<line x1="195" y1="82" x2="218" y2="82" stroke="#111111" stroke-width="1.3"/>
+<text x="205" y="76" font-size="10.5">T</text>
+<rect x="218" y="67" width="84" height="30" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<text x="260" y="86" text-anchor="middle" font-size="11">B: c = a/b</text>
+<path d="M 260 97 L 260 118 L 110 118" fill="none" stroke="#111111" stroke-width="1.3"/>
+<line x1="110" y1="106" x2="110" y2="128" stroke="#111111" stroke-width="1.3"/>
+<text x="98" y="118" font-size="10.5">F</text>
+<polygon points="110,128 195,152 110,176 25,152" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<text x="110" y="156" text-anchor="middle" font-size="10.5">C: a==20 &amp;&amp; c&gt;2</text>
+<line x1="195" y1="152" x2="218" y2="152" stroke="#111111" stroke-width="1.3"/>
+<text x="205" y="146" font-size="10.5">T</text>
+<rect x="218" y="137" width="84" height="30" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<text x="260" y="156" text-anchor="middle" font-size="11">D: c = c+6</text>
+<path d="M 260 167 L 260 198 L 160 198" fill="none" stroke="#111111" stroke-width="1.3"/>
+<line x1="110" y1="176" x2="110" y2="188" stroke="#111111" stroke-width="1.3"/>
+<text x="98" y="186" font-size="10.5">F</text>
+<rect x="58" y="188" width="104" height="28" rx="14" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<text x="110" y="206" text-anchor="middle" font-size="11.5">Z: 输出 c / 结束</text>
+<line x1="335" y1="18" x2="335" y2="220" stroke="#cccccc" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="448" y="28" text-anchor="middle" font-size="12" font-weight="700">A(T/F) → C(T/F) 四路径交叉图</text>
+<text x="405" y="54" text-anchor="middle" font-size="12" font-weight="700">T</text>
+<text x="495" y="54" text-anchor="middle" font-size="12" font-weight="700">F</text>
+<text x="364" y="76" text-anchor="middle" font-size="12" font-weight="700">A</text>
+<text x="364" y="176" text-anchor="middle" font-size="12" font-weight="700">C</text>
+<circle cx="405" cy="72" r="4.5" fill="#111111"/>
+<circle cx="495" cy="72" r="4.5" fill="#111111"/>
+<circle cx="405" cy="172" r="4.5" fill="#111111"/>
+<circle cx="495" cy="172" r="4.5" fill="#111111"/>
+<line x1="402" y1="76" x2="402" y2="163" stroke="#111111" stroke-width="1.8"/>
+<polygon points="402,168 398,160 406,160" fill="#111111"/>
+<line x1="498" y1="76" x2="498" y2="163" stroke="#111111" stroke-width="1.8"/>
+<polygon points="498,168 494,160 502,160" fill="#111111"/>
+<path d="M 408 76 C 408 118, 492 118, 492 163" fill="none" stroke="#111111" stroke-width="1.3" stroke-dasharray="4,3"/>
+<polygon points="492,168 488,160 496,160" fill="#111111"/>
+<path d="M 492 76 C 492 118, 408 118, 408 163" fill="none" stroke="#111111" stroke-width="1.3" stroke-dasharray="4,3"/>
+<polygon points="408,168 404,160 412,160" fill="#111111"/>
+<text x="394" y="124" text-anchor="end" font-size="10" font-weight="700">L1</text>
+<text x="506" y="124" text-anchor="start" font-size="10" font-weight="700">L4</text>
+<rect x="411" y="92" width="20" height="14" rx="2" fill="#ffffff"/>
+<text x="421" y="102" text-anchor="middle" font-size="9.5">L2</text>
+<rect x="469" y="92" width="20" height="14" rx="2" fill="#ffffff"/>
+<text x="479" y="102" text-anchor="middle" font-size="9.5">L3</text>
+<text x="448" y="200" text-anchor="middle" class="ep-sub" style="font-size:10px">实线：L1、L4（判定/条件/判定-条件）</text>
+<text x="448" y="216" text-anchor="middle" class="ep-sub" style="font-size:10px">虚线补全：L2、L3（共 4 条路径）</text>
+</svg></div>
 <p>条件记号：<code>T1/t1</code>：<code>a&gt;18</code>；<code>T2/t2</code>：<code>b==5</code>；<code>T3/t3</code>：<code>a==20</code>；<code>T4/t4</code>：<code>c&gt;2</code>（注意：若执行了 <code>B</code>，<code>C</code> 中使用更新后的 <code>c = a / b</code>）。</p>
+<p class="ep-sec">2. 黑板标准格式测试用例表</p>
 <div class="ep-table-wrap"><table>
 <thead><tr><th>覆盖方法</th><th>路径</th><th>a</th><th>b</th><th>c(初)</th><th>输出 c</th><th>A</th><th>C</th><th>条件真假</th></tr></thead>
 <tbody>
@@ -223,6 +277,61 @@ if (a &gt; 2)          // 判定 C
     x = x + 2;      // 语句 D
 cout &lt;&lt; x;          // 结束 Z（输出 x）</code></pre>
 <div class="ep-ans-head">【标准答案】</div>
+<p class="ep-sec">1. 流程图与可执行路径交叉图</p>
+<div class="ep-svg-box"><svg viewBox="0 0 560 232" width="520" height="215" role="img" aria-label="例题4流程图与含不可执行路径交叉图">
+<rect x="65" y="10" width="90" height="28" rx="14" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<text x="110" y="28" text-anchor="middle" font-size="12">S: 开始</text>
+<line x1="110" y1="38" x2="110" y2="54" stroke="#111111" stroke-width="1.3"/>
+<polygon points="110,58 106,50 114,50" fill="#111111"/>
+<polygon points="110,58 182,82 110,106 38,82" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<text x="110" y="86" text-anchor="middle" font-size="11.5">A: a &gt; 0</text>
+<line x1="182" y1="82" x2="218" y2="82" stroke="#111111" stroke-width="1.3"/>
+<text x="198" y="76" font-size="10.5">T</text>
+<rect x="218" y="67" width="84" height="30" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<text x="260" y="86" text-anchor="middle" font-size="11">B: x = a+1</text>
+<path d="M 260 97 L 260 118 L 110 118" fill="none" stroke="#111111" stroke-width="1.3"/>
+<line x1="110" y1="106" x2="110" y2="128" stroke="#111111" stroke-width="1.3"/>
+<text x="98" y="118" font-size="10.5">F</text>
+<polygon points="110,128 182,152 110,176 38,152" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<text x="110" y="156" text-anchor="middle" font-size="11.5">C: a &gt; 2</text>
+<line x1="182" y1="152" x2="218" y2="152" stroke="#111111" stroke-width="1.3"/>
+<text x="198" y="146" font-size="10.5">T</text>
+<rect x="218" y="137" width="84" height="30" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<text x="260" y="156" text-anchor="middle" font-size="11">D: x = x+2</text>
+<path d="M 260 167 L 260 198 L 160 198" fill="none" stroke="#111111" stroke-width="1.3"/>
+<line x1="110" y1="176" x2="110" y2="188" stroke="#111111" stroke-width="1.3"/>
+<text x="98" y="186" font-size="10.5">F</text>
+<rect x="58" y="188" width="104" height="28" rx="14" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<text x="110" y="206" text-anchor="middle" font-size="11.5">Z: 输出 x / 结束</text>
+<line x1="335" y1="18" x2="335" y2="220" stroke="#cccccc" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="448" y="28" text-anchor="middle" font-size="12" font-weight="700">A(T/F) → C(T/F) 可执行路径图</text>
+<text x="405" y="54" text-anchor="middle" font-size="12" font-weight="700">T</text>
+<text x="495" y="54" text-anchor="middle" font-size="12" font-weight="700">F</text>
+<text x="364" y="76" text-anchor="middle" font-size="12" font-weight="700">A</text>
+<text x="364" y="176" text-anchor="middle" font-size="12" font-weight="700">C</text>
+<circle cx="405" cy="72" r="4.5" fill="#111111"/>
+<circle cx="495" cy="72" r="4.5" fill="#111111"/>
+<circle cx="405" cy="172" r="4.5" fill="#111111"/>
+<circle cx="495" cy="172" r="4.5" fill="#111111"/>
+<line x1="402" y1="76" x2="402" y2="163" stroke="#111111" stroke-width="1.8"/>
+<polygon points="402,168 398,160 406,160" fill="#111111"/>
+<line x1="498" y1="76" x2="498" y2="163" stroke="#111111" stroke-width="1.8"/>
+<polygon points="498,168 494,160 502,160" fill="#111111"/>
+<path d="M 408 76 C 408 118, 492 118, 492 163" fill="none" stroke="#111111" stroke-width="1.3" stroke-dasharray="4,3"/>
+<polygon points="492,168 488,160 496,160" fill="#111111"/>
+<path d="M 492 76 C 492 118, 408 118, 408 163" fill="none" stroke="#666666" stroke-width="1.2" stroke-dasharray="2,3"/>
+<polygon points="408,168 404,160 412,160" fill="#666666"/>
+<text x="394" y="124" text-anchor="end" font-size="10" font-weight="700">L1</text>
+<text x="506" y="124" text-anchor="start" font-size="10" font-weight="700">L4</text>
+<rect x="411" y="92" width="20" height="14" rx="2" fill="#ffffff"/>
+<text x="421" y="102" text-anchor="middle" font-size="9.5">L2</text>
+<circle cx="479" cy="100" r="7.5" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
+<line x1="475.5" y1="96.5" x2="482.5" y2="103.5" stroke="#111111" stroke-width="1.5"/>
+<line x1="482.5" y1="96.5" x2="475.5" y2="103.5" stroke="#111111" stroke-width="1.5"/>
+<text x="448" y="200" text-anchor="middle" class="ep-sub" style="font-size:10px">实线：L1、L4（判定覆盖）　虚线：L2</text>
+<text x="448" y="216" text-anchor="middle" class="ep-sub" style="font-size:10px">带 × 虚线：L3（FA→TC 不可执行）</text>
+</svg></div>
+<p class="ep-sec">2. 路径分析与测试用例表</p>
 <p>理论组合共 <code>2 × 2 = 4</code> 条，但<strong><code>FA → TC</code>（<code>SACDZ</code>）不可执行</strong>：因为 <code>a &lt;= 0</code> 时不可能同时满足 <code>a &gt; 2</code>。因此实际可执行路径仅有 <strong>3 条</strong>。</p>
 <div class="ep-table-wrap"><table>
 <thead><tr><th>覆盖方法</th><th>路径</th><th>a</th><th>x(初)</th><th>输出 x</th><th>A</th><th>C</th><th>说明</th></tr></thead>
@@ -250,7 +359,60 @@ cout &lt;&lt; x;          // 结束 Z（输出 x）</code></pre>
 <div class="ep-title"><span class="ep-tag">例题 5</span>条件组合覆盖 —— 8 种单判定内部组合全覆盖</div>
 <p><strong>【题目】</strong>针对例题 1 程序 <code>if ((a&gt;1)&amp;&amp;(b==0)) x=x/a; if ((a==2)||(x&gt;1)) x=x+1;</code>，列出两个判定各自的全部条件真假组合（共 8 种），并设计满足<strong>条件组合覆盖</strong>的最少测试用例。</p>
 <div class="ep-ans-head">【标准答案】</div>
-<p class="ep-sec">1. 两个判定内部的 8 种条件组合</p>
+<p class="ep-sec">1. 流程图与条件组合覆盖对照图</p>
+<div class="ep-svg-box"><svg viewBox="0 0 560 232" width="520" height="215" role="img" aria-label="例题5流程图与条件组合覆盖对照图">
+<rect x="65" y="10" width="90" height="28" rx="14" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<text x="110" y="28" text-anchor="middle" font-size="12">S: 开始</text>
+<line x1="110" y1="38" x2="110" y2="54" stroke="#111111" stroke-width="1.3"/>
+<polygon points="110,58 106,50 114,50" fill="#111111"/>
+<polygon points="110,58 195,82 110,106 25,82" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<text x="110" y="86" text-anchor="middle" font-size="11">A: a&gt;1 &amp;&amp; b==0</text>
+<line x1="195" y1="82" x2="218" y2="82" stroke="#111111" stroke-width="1.3"/>
+<text x="205" y="76" font-size="10.5">T</text>
+<rect x="218" y="67" width="84" height="30" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<text x="260" y="86" text-anchor="middle" font-size="11">B: x = x/a</text>
+<path d="M 260 97 L 260 118 L 110 118" fill="none" stroke="#111111" stroke-width="1.3"/>
+<line x1="110" y1="106" x2="110" y2="128" stroke="#111111" stroke-width="1.3"/>
+<text x="98" y="118" font-size="10.5">F</text>
+<polygon points="110,128 195,152 110,176 25,152" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<text x="110" y="156" text-anchor="middle" font-size="11">C: a==2 || x&gt;1</text>
+<line x1="195" y1="152" x2="218" y2="152" stroke="#111111" stroke-width="1.3"/>
+<text x="205" y="146" font-size="10.5">T</text>
+<rect x="218" y="137" width="84" height="30" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<text x="260" y="156" text-anchor="middle" font-size="11">D: x = x+1</text>
+<path d="M 260 167 L 260 198 L 160 198" fill="none" stroke="#111111" stroke-width="1.3"/>
+<line x1="110" y1="176" x2="110" y2="188" stroke="#111111" stroke-width="1.3"/>
+<text x="98" y="186" font-size="10.5">F</text>
+<rect x="58" y="188" width="104" height="28" rx="14" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<text x="110" y="206" text-anchor="middle" font-size="11.5">Z: 输出 x / 结束</text>
+<line x1="335" y1="18" x2="335" y2="220" stroke="#cccccc" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="448" y="28" text-anchor="middle" font-size="12" font-weight="700">条件组合覆盖 → 路径对照图</text>
+<text x="405" y="54" text-anchor="middle" font-size="12" font-weight="700">T</text>
+<text x="495" y="54" text-anchor="middle" font-size="12" font-weight="700">F</text>
+<text x="364" y="76" text-anchor="middle" font-size="12" font-weight="700">A</text>
+<text x="364" y="176" text-anchor="middle" font-size="12" font-weight="700">C</text>
+<circle cx="405" cy="72" r="4.5" fill="#111111"/>
+<circle cx="495" cy="72" r="4.5" fill="#111111"/>
+<circle cx="405" cy="172" r="4.5" fill="#111111"/>
+<circle cx="495" cy="172" r="4.5" fill="#111111"/>
+<line x1="402" y1="76" x2="402" y2="163" stroke="#111111" stroke-width="1.8"/>
+<polygon points="402,168 398,160 406,160" fill="#111111"/>
+<line x1="498" y1="76" x2="498" y2="163" stroke="#111111" stroke-width="1.8"/>
+<polygon points="498,168 494,160 502,160" fill="#111111"/>
+<path d="M 408 76 C 408 118, 492 118, 492 163" fill="none" stroke="#111111" stroke-width="1.3" stroke-dasharray="4,3"/>
+<polygon points="492,168 488,160 496,160" fill="#111111"/>
+<path d="M 492 76 C 492 118, 408 118, 408 163" fill="none" stroke="#111111" stroke-width="1.8"/>
+<polygon points="408,168 404,160 412,160" fill="#111111"/>
+<text x="394" y="124" text-anchor="end" font-size="10" font-weight="700">C1</text>
+<text x="506" y="124" text-anchor="start" font-size="10" font-weight="700">C4</text>
+<rect x="411" y="92" width="20" height="14" rx="2" fill="#ffffff" stroke="#111111" stroke-width="0.9" stroke-dasharray="2,2"/>
+<text x="421" y="102" text-anchor="middle" font-size="9">缺</text>
+<rect x="464" y="92" width="26" height="14" rx="2" fill="#ffffff"/>
+<text x="477" y="102" text-anchor="middle" font-size="9" font-weight="700">C2,3</text>
+<text x="448" y="200" text-anchor="middle" class="ep-sub" style="font-size:10px">实线：CASE1–4 已覆盖（3 条路径）</text>
+<text x="448" y="216" text-anchor="middle" class="ep-sub" style="font-size:10px">虚线：TA→FC（SABCZ）未覆盖，需补用例</text>
+</svg></div>
+<p class="ep-sec">2. 两个判定内部的 8 种条件组合</p>
 <div class="ep-table-wrap"><table>
 <thead><tr><th>编号</th><th>判定 A 内部组合</th><th>记号</th><th>编号</th><th>判定 C 内部组合</th><th>记号</th></tr></thead>
 <tbody>
@@ -260,7 +422,7 @@ cout &lt;&lt; x;          // 结束 Z（输出 x）</code></pre>
 <tr><td class="ep-mono">④</td><td class="ep-mono">a &lt;= 1, b != 0</td><td class="ep-mono">t1, t2</td><td class="ep-mono">⑧</td><td class="ep-mono">a != 2, x &lt;= 1</td><td class="ep-mono">t3, t4</td></tr>
 </tbody>
 </table></div>
-<p class="ep-sec">2. 条件组合覆盖测试用例表（仅需 4 条）</p>
+<p class="ep-sec">3. 条件组合覆盖测试用例表（仅需 4 条）</p>
 <div class="ep-table-wrap"><table>
 <thead><tr><th>用例编号</th><th>路径</th><th>a</th><th>b</th><th>x(初)</th><th>输出 x</th><th>A</th><th>C</th><th>覆盖组合</th><th>条件真假</th></tr></thead>
 <tbody>

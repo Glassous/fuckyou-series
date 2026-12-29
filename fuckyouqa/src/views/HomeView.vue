@@ -173,7 +173,7 @@ const weightClass: Record<number, string> = {
         </svg>
       </h1>
       <p class="mt-4 max-w-2xl text-[15px] leading-relaxed text-ink-2">
-        覆盖教材《软件质量保证与测试（第 2 版）》全部 <strong>15 章</strong>内容，重点章节已标注「重点」标签；另设「考前突击」与「考前速查」，聚焦概念原则、场景分析论述及黑白盒测试用例设计规范。
+        覆盖教材《软件质量保证与测试（第 2 版）》全部 <strong>15 章</strong>内容，重点章节已标注「重点」标签；另设「考前突击」「黑盒测试专题」「白盒测试专题」「必备术语清单」「题目预测与回答模板」与「考前速查」六大专题。
       </p>
 
       <div class="mt-6 flex flex-wrap items-center gap-3">
@@ -204,6 +204,13 @@ const weightClass: Record<number, string> = {
         >
           <AppIcon name="Library" class="h-4 w-4" />
           <span>必备术语清单</span>
+        </RouterLink>
+        <RouterLink
+          to="/predict/01-concept-predictions"
+          class="inline-flex items-center gap-2 rounded-lg border border-line bg-surface-2 px-4 py-2.5 text-sm font-medium text-ink transition hover:border-accent/50"
+        >
+          <AppIcon name="Target" class="h-4 w-4" />
+          <span>题目预测与模板</span>
         </RouterLink>
         <RouterLink
           to="/ref/02-one-page"
@@ -338,7 +345,7 @@ const weightClass: Record<number, string> = {
     <!-- ───────── 总目录 ───────── -->
     <section id="toc" class="mt-12">
       <div class="mb-4 flex flex-wrap items-baseline justify-between gap-2">
-        <h2 class="text-lg font-bold text-ink">全 15 章总目录</h2>
+        <h2 class="text-lg font-bold text-ink">全 15 章与专题总目录</h2>
         <span class="text-xs text-muted">
           已读 {{ overallDone }} / {{ overallTotal }} 页
         </span>

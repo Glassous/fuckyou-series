@@ -52,7 +52,63 @@ tags:
 ### 3. 导出测试用例 5 步骤与示例（自动售货机）
 **步骤**：① 找原因与结果 → ② 画因果图 → ③ 标约束 → ④ 转判定表 → ⑤ 为判定表每一列设计用例。
 
-**自动售货机例题要点**（单价 1.5 元；投 1.5 元或 2 元，按可乐/雪碧/红茶）：原因 `c1`（1.5元）、`c2`（2元）互斥（`E`）；`c3`（可乐）、`c4`（雪碧）、`c5`（红茶）互斥（`E`）；组合导出 6 条有效用例（1.5元+3种饮料各送出；2元+3种饮料各找5角并送出）。
+<div class="bb-diagram-card">
+  <div class="bb-diagram-title">因果图 4 种基本关系与 5 种约束符号速记图</div>
+  <svg class="bb-diagram-svg" viewBox="0 0 600 185" role="img" aria-label="因果图4种基本关系与5种约束符号示意图">
+    <text x="150" y="22" text-anchor="middle" font-size="12" font-weight="700">4 种基本因果关系</text>
+    <text x="450" y="22" text-anchor="middle" font-size="12" font-weight="700">5 种约束符号</text>
+    <line x1="300" y1="14" x2="300" y2="174" stroke="var(--line)" stroke-width="1" stroke-dasharray="4,3"/>
+    <circle cx="38" cy="52" r="9" fill="none" stroke="var(--ink)" stroke-width="1.4"/>
+    <text x="38" y="56" text-anchor="middle" font-size="10">c</text>
+    <line x1="47" y1="52" x2="105" y2="52" stroke="var(--ink)" stroke-width="1.4"/>
+    <circle cx="114" cy="52" r="9" fill="none" stroke="var(--ink)" stroke-width="1.4"/>
+    <text x="114" y="56" text-anchor="middle" font-size="10">e</text>
+    <text x="76" y="74" text-anchor="middle" class="muted-text">恒等</text>
+    <circle cx="182" cy="52" r="9" fill="none" stroke="var(--ink)" stroke-width="1.4"/>
+    <text x="182" y="56" text-anchor="middle" font-size="10">c</text>
+    <line x1="191" y1="52" x2="249" y2="52" stroke="var(--ink)" stroke-width="1.4"/>
+    <text x="220" y="46" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--c-warn)">~</text>
+    <circle cx="258" cy="52" r="9" fill="none" stroke="var(--ink)" stroke-width="1.4"/>
+    <text x="258" y="56" text-anchor="middle" font-size="10">e</text>
+    <text x="220" y="74" text-anchor="middle" class="muted-text">非（~）</text>
+    <circle cx="38" cy="112" r="8" fill="none" stroke="var(--ink)" stroke-width="1.3"/>
+    <text x="38" y="115" text-anchor="middle" font-size="9">c1</text>
+    <circle cx="38" cy="142" r="8" fill="none" stroke="var(--ink)" stroke-width="1.3"/>
+    <text x="38" y="145" text-anchor="middle" font-size="9">c2</text>
+    <line x1="46" y1="112" x2="78" y2="124" stroke="var(--ink)" stroke-width="1.3"/>
+    <line x1="46" y1="142" x2="78" y2="130" stroke="var(--ink)" stroke-width="1.3"/>
+    <circle cx="88" cy="127" r="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3"/>
+    <text x="88" y="131" text-anchor="middle" font-size="11" style="fill:var(--accent-ink)">∨</text>
+    <line x1="98" y1="127" x2="114" y2="127" stroke="var(--ink)" stroke-width="1.3"/>
+    <circle cx="122" cy="127" r="8" fill="none" stroke="var(--ink)" stroke-width="1.3"/>
+    <text x="122" y="130" text-anchor="middle" font-size="9">e</text>
+    <text x="80" y="166" text-anchor="middle" class="muted-text">或（∨）</text>
+    <circle cx="182" cy="112" r="8" fill="none" stroke="var(--ink)" stroke-width="1.3"/>
+    <text x="182" y="115" text-anchor="middle" font-size="9">c1</text>
+    <circle cx="182" cy="142" r="8" fill="none" stroke="var(--ink)" stroke-width="1.3"/>
+    <text x="182" y="145" text-anchor="middle" font-size="9">c2</text>
+    <line x1="190" y1="112" x2="222" y2="124" stroke="var(--ink)" stroke-width="1.3"/>
+    <line x1="190" y1="142" x2="222" y2="130" stroke="var(--ink)" stroke-width="1.3"/>
+    <circle cx="232" cy="127" r="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3"/>
+    <text x="232" y="131" text-anchor="middle" font-size="11" style="fill:var(--accent-ink)">∧</text>
+    <line x1="242" y1="127" x2="258" y2="127" stroke="var(--ink)" stroke-width="1.3"/>
+    <circle cx="266" cy="127" r="8" fill="none" stroke="var(--ink)" stroke-width="1.3"/>
+    <text x="266" y="130" text-anchor="middle" font-size="9">e</text>
+    <text x="224" y="166" text-anchor="middle" class="muted-text">与（∧）</text>
+    <text x="342" y="54" font-size="12" font-weight="700" style="fill:var(--accent)">E 互斥</text>
+    <text x="415" y="54" class="muted-text">至多一个成立（输入）</text>
+    <text x="342" y="82" font-size="12" font-weight="700" style="fill:var(--accent)">I 包含</text>
+    <text x="415" y="82" class="muted-text">至少一个成立（输入）</text>
+    <text x="342" y="110" font-size="12" font-weight="700" style="fill:var(--accent)">O 唯一</text>
+    <text x="415" y="110" class="muted-text">有且仅有一个（输入）</text>
+    <text x="342" y="138" font-size="12" font-weight="700" style="fill:var(--accent)">R 要求</text>
+    <text x="415" y="138" class="muted-text">a 成立则 b 必成立（输入）</text>
+    <text x="342" y="166" font-size="12" font-weight="700" style="fill:var(--c-warn)">M 屏蔽</text>
+    <text x="415" y="166" class="muted-text">a=1 时 b 必为 0（输出）</text>
+  </svg>
+</div>
+
+**自动售货机例题要点**（单价 1.5 元；投 1.5 元或 2 元，按可乐/雪碧/红茶）：原因 `c1`（1.5元）、`c2`（2元）互斥（`E`）；`c3`（可乐）、`c4`（雪碧）、`c5`（红茶）互斥（`E`）；组合导出 6 条有效用例（1.5元+3种饮料各送出；2元+3种饮料各找5角并送出）。完整因果图、判定表与用例见 [黑盒测试专题例题 5](/blackbox/02-examples)。
 
 ## 三、功能图法（10.4）
 

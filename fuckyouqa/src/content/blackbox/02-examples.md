@@ -369,7 +369,43 @@ tags:
 <li><strong>结果：</strong><code>E1</code> 扣年终风险金 4%；<code>E2</code> 扣年终风险金 2%；<code>E3</code> 扣当月薪资 8%；<code>E4</code> 扣当月薪资 4%。</li>
 <li><strong>约束：</strong><code>c1</code> 与 <code>c2</code> 唯一（<strong>O</strong>，必为二者之一）；<code>c3</code> 与 <code>c4</code> 互斥（<strong>E</strong>，同一次考核只按一档定性）。</li>
 </ul>
-<p class="ep-sec">2. 判定表（剔除不可能组合，保留 4 有效列 + 2 无过失列）</p>
+<p class="ep-sec">2. 因果图</p>
+<div class="ep-svg-box"><svg viewBox="0 0 600 210" width="560" height="196" role="img" aria-label="例题7因果图">
+<text x="16" y="34" font-size="12">c1: 年薪制</text>
+<text x="16" y="72" font-size="12">c2: 非年薪制</text>
+<text x="16" y="136" font-size="12">c3: 严重过失</text>
+<text x="16" y="174" font-size="12">c4: 一般过失</text>
+<path d="M 102 30 Q 86 49 102 68" fill="none" stroke="#111111" stroke-width="1.2" stroke-dasharray="4,3"/>
+<text x="74" y="53" font-size="11" font-weight="700">O</text>
+<path d="M 102 132 Q 86 151 102 170" fill="none" stroke="#111111" stroke-width="1.2" stroke-dasharray="4,3"/>
+<text x="74" y="155" font-size="11" font-weight="700">E</text>
+<line x1="110" y1="30" x2="365" y2="30" stroke="#111111" stroke-width="1.2"/>
+<line x1="110" y1="132" x2="365" y2="38" stroke="#111111" stroke-width="1.2"/>
+<circle cx="378" cy="34" r="13" fill="#ffffff" stroke="#111111" stroke-width="1.3"/>
+<text x="378" y="38" text-anchor="middle" font-size="12">∧</text>
+<line x1="391" y1="34" x2="432" y2="34" stroke="#111111" stroke-width="1.3"/>
+<text x="438" y="38" font-size="12">E1: 扣年终风险金 4%</text>
+<line x1="110" y1="30" x2="365" y2="74" stroke="#111111" stroke-width="1.2"/>
+<line x1="110" y1="170" x2="365" y2="82" stroke="#111111" stroke-width="1.2"/>
+<circle cx="378" cy="78" r="13" fill="#ffffff" stroke="#111111" stroke-width="1.3"/>
+<text x="378" y="82" text-anchor="middle" font-size="12">∧</text>
+<line x1="391" y1="78" x2="432" y2="78" stroke="#111111" stroke-width="1.3"/>
+<text x="438" y="82" font-size="12">E2: 扣年终风险金 2%</text>
+<line x1="110" y1="68" x2="365" y2="122" stroke="#111111" stroke-width="1.2"/>
+<line x1="110" y1="132" x2="365" y2="130" stroke="#111111" stroke-width="1.2"/>
+<circle cx="378" cy="126" r="13" fill="#ffffff" stroke="#111111" stroke-width="1.3"/>
+<text x="378" y="130" text-anchor="middle" font-size="12">∧</text>
+<line x1="391" y1="126" x2="432" y2="126" stroke="#111111" stroke-width="1.3"/>
+<text x="438" y="130" font-size="12">E3: 扣当月薪资 8%</text>
+<line x1="110" y1="68" x2="365" y2="166" stroke="#111111" stroke-width="1.2"/>
+<line x1="110" y1="170" x2="365" y2="174" stroke="#111111" stroke-width="1.2"/>
+<circle cx="378" cy="170" r="13" fill="#ffffff" stroke="#111111" stroke-width="1.3"/>
+<text x="378" y="174" text-anchor="middle" font-size="12">∧</text>
+<line x1="391" y1="170" x2="432" y2="170" stroke="#111111" stroke-width="1.3"/>
+<text x="438" y="174" font-size="12">E4: 扣当月薪资 4%</text>
+<text x="300" y="200" text-anchor="middle" class="ep-sub" style="font-size:10.5px">约束：c1、c2 为唯一（O）；c3、c4 为互斥（E，允许均不发生即无过失）</text>
+</svg></div>
+<p class="ep-sec">3. 判定表（剔除不可能组合，保留 4 有效列 + 2 无过失列）</p>
 <div class="ep-table-wrap"><table>
 <thead><tr><th>分类</th><th>项目</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr></thead>
 <tbody>
@@ -383,7 +419,7 @@ tags:
 <tr><td class="ep-left"><code>E4</code> 扣当月薪资 4%</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
 </tbody>
 </table></div>
-<p class="ep-sec">3. 测试用例表</p>
+<p class="ep-sec">4. 测试用例表</p>
 <div class="ep-table-wrap"><table>
 <thead><tr><th>用例编号</th><th>对应列</th><th>员工类型</th><th>过失等级</th><th>预期输出</th></tr></thead>
 <tbody>
