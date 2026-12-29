@@ -189,10 +189,10 @@ export const CHAPTERS: ChapterMeta[] = [
     id: 'predict',
     label: '押题',
     title: '题目预测与回答模板',
-    subtitle: '36道概念简答 · 34道分析论述 · 教材术语',
+    subtitle: '36道概念 · 34道论述 · 24道实战场景题',
     weight: 3,
     icon: 'Target',
-    focus: '独立专题：结合考点、课件与教材原文，含 3 道指定必加题及 70 道高分回答模板',
+    focus: '独立专题：结合考点、课件与教材原文，含 3 道指定必加题、70 道预测模板及 24 道实际场景决策案例',
   },
   {
     id: 'ref',
