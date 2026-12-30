@@ -70,7 +70,15 @@ cout &lt;&lt; x;                  // 结束 Z（输出 x）</code></pre>
 <polygon points="408,168 404,160 412,160" fill="#111111"/>
 <text x="448" y="198" text-anchor="middle" class="ep-sub" style="font-size:10px">4 条路径：TA→TC / TA→FC / FA→TC / FA→FC</text>
 </svg></div>
-<p>条件记号：<code>T1/t1</code>：<code>a&gt;1</code>；<code>T2/t2</code>：<code>b==0</code>；<code>T3/t3</code>：<code>a==2</code>；<code>T4/t4</code>：<code>x&gt;1</code>。</p>
+<div class="ep-table-wrap"><table>
+<thead><tr><th>编号</th><th>原子条件</th><th>真（T）</th><th>假（t）</th></tr></thead>
+<tbody>
+<tr><td>1</td><td class="ep-mono">a &gt; 1</td><td class="ep-mono">T1：a &gt; 1</td><td class="ep-mono">t1：a ≤ 1</td></tr>
+<tr><td>2</td><td class="ep-mono">b == 0</td><td class="ep-mono">T2：b == 0</td><td class="ep-mono">t2：b ≠ 0</td></tr>
+<tr><td>3</td><td class="ep-mono">a == 2</td><td class="ep-mono">T3：a == 2</td><td class="ep-mono">t3：a ≠ 2</td></tr>
+<tr><td>4</td><td class="ep-mono">x &gt; 1</td><td class="ep-mono">T4：x &gt; 1</td><td class="ep-mono">t4：x ≤ 1</td></tr>
+</tbody>
+</table></div>
 <p class="ep-sec">2. 黑板标准格式测试用例表</p>
 <div class="ep-table-wrap"><table>
 <thead><tr><th>覆盖方法</th><th>路径</th><th>a</th><th>b</th><th>x(初)</th><th>输出 x</th><th>A</th><th>C</th><th>条件真假</th></tr></thead>
@@ -153,7 +161,15 @@ cout &lt;&lt; x;                  // 结束 Z（输出 x）</code></pre>
 <text x="450" y="228" text-anchor="middle" class="ep-sub">虚线补全：L2、L3（共 4 条路径）</text>
 </svg></div>
 <div class="ep-ans-head">【标准答案】</div>
-<p>条件记号：<code>T1/t1</code>：<code>a&gt;0</code>；<code>T2/t2</code>：<code>b&lt;0</code>；<code>T3/t3</code>：<code>c&gt;0</code>。设初始 <code>k = 0</code>，<code>K</code> 与 <code>k</code> 为同一累加变量。</p>
+<div class="ep-table-wrap"><table>
+<thead><tr><th>编号</th><th>原子条件</th><th>真（T）</th><th>假（t）</th></tr></thead>
+<tbody>
+<tr><td>1</td><td class="ep-mono">a &gt; 0</td><td class="ep-mono">T1：a &gt; 0</td><td class="ep-mono">t1：a ≤ 0</td></tr>
+<tr><td>2</td><td class="ep-mono">b &lt; 0</td><td class="ep-mono">T2：b &lt; 0</td><td class="ep-mono">t2：b ≥ 0</td></tr>
+<tr><td>3</td><td class="ep-mono">c &gt; 0</td><td class="ep-mono">T3：c &gt; 0</td><td class="ep-mono">t3：c ≤ 0</td></tr>
+</tbody>
+</table></div>
+<p>设初始 <code>k = 0</code>，<code>K</code> 与 <code>k</code> 为同一累加变量。</p>
 <div class="ep-table-wrap"><table>
 <thead><tr><th>覆盖方法</th><th>路径</th><th>a</th><th>b</th><th>c</th><th>k(初)</th><th>输出 K</th><th>A</th><th>D</th><th>条件真假</th></tr></thead>
 <tbody>
@@ -239,7 +255,16 @@ cout &lt;&lt; c;               // 结束 Z（输出 c）</code></pre>
 <text x="448" y="200" text-anchor="middle" class="ep-sub" style="font-size:10px">实线：L1、L4（判定/条件/判定-条件）</text>
 <text x="448" y="216" text-anchor="middle" class="ep-sub" style="font-size:10px">虚线补全：L2、L3（共 4 条路径）</text>
 </svg></div>
-<p>条件记号：<code>T1/t1</code>：<code>a&gt;18</code>；<code>T2/t2</code>：<code>b==5</code>；<code>T3/t3</code>：<code>a==20</code>；<code>T4/t4</code>：<code>c&gt;2</code>（注意：若执行了 <code>B</code>，<code>C</code> 中使用更新后的 <code>c = a / b</code>）。</p>
+<div class="ep-table-wrap"><table>
+<thead><tr><th>编号</th><th>原子条件</th><th>真（T）</th><th>假（t）</th></tr></thead>
+<tbody>
+<tr><td>1</td><td class="ep-mono">a &gt; 18</td><td class="ep-mono">T1：a &gt; 18</td><td class="ep-mono">t1：a ≤ 18</td></tr>
+<tr><td>2</td><td class="ep-mono">b == 5</td><td class="ep-mono">T2：b == 5</td><td class="ep-mono">t2：b ≠ 5</td></tr>
+<tr><td>3</td><td class="ep-mono">a == 20</td><td class="ep-mono">T3：a == 20</td><td class="ep-mono">t3：a ≠ 20</td></tr>
+<tr><td>4</td><td class="ep-mono">c &gt; 2</td><td class="ep-mono">T4：c &gt; 2</td><td class="ep-mono">t4：c ≤ 2</td></tr>
+</tbody>
+</table></div>
+<p>注意：若执行了 <code>B</code>，<code>C</code> 中使用更新后的 <code>c = a / b</code>。</p>
 <p class="ep-sec">2. 黑板标准格式测试用例表</p>
 <div class="ep-table-wrap"><table>
 <thead><tr><th>覆盖方法</th><th>路径</th><th>a</th><th>b</th><th>c(初)</th><th>输出 c</th><th>A</th><th>C</th><th>条件真假</th></tr></thead>
