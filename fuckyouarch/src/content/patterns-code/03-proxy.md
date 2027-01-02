@@ -38,17 +38,13 @@ tags: ["Java", "重点"]
 <div class="ep-ans-head">【标准答案（Java 完整实现）】</div>
 <p class="ep-file">1. PhoneSaler.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.proxy;
-
-public abstract class PhoneSaler {
+<pre class="ep-code"><code>public abstract class PhoneSaler {
     public abstract void salePhone();
 }</code></pre>
 
 <p class="ep-file">2. Saler.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.proxy;
-
-public class Saler extends PhoneSaler {
+<pre class="ep-code"><code>public class Saler extends PhoneSaler {
 
     public void salePhone() {
         System.out.println("真实销售商：完成手机销售并收款");
@@ -57,9 +53,7 @@ public class Saler extends PhoneSaler {
 
 <p class="ep-file">3. ProxySaler.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.proxy;
-
-public class ProxySaler extends PhoneSaler {
+<pre class="ep-code"><code>public class ProxySaler extends PhoneSaler {
 
     private Saler _realSaler = null;
 
@@ -78,9 +72,7 @@ public class ProxySaler extends PhoneSaler {
 
 <p class="ep-file">4. Client.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.proxy;
-
-public class Client {
+<pre class="ep-code"><code>public class Client {
 
     public static void main(String[] args) {
         PhoneSaler ps = new ProxySaler();

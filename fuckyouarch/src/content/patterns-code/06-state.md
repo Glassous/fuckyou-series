@@ -73,9 +73,7 @@ tags:
 <div class="ep-ans-head">【标准答案（Java 完整实现）】</div>
 <p class="ep-file">1. State.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.state;
-
-public interface State {
+<pre class="ep-code"><code>public interface State {
 
     void Handle();
 
@@ -83,9 +81,7 @@ public interface State {
 
 <p class="ep-file">2. ConcreteStateA.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.state;
-
-public class ConcreteStateA implements State {
+<pre class="ep-code"><code>public class ConcreteStateA implements State {
 
     public void Handle() {
         System.out.println("气喘吁吁");
@@ -95,9 +91,7 @@ public class ConcreteStateA implements State {
 
 <p class="ep-file">3. ConcreteStateB.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.state;
-
-public class ConcreteStateB implements State {
+<pre class="ep-code"><code>public class ConcreteStateB implements State {
 
     public void Handle() {
         System.out.println("气定神闲");
@@ -107,9 +101,7 @@ public class ConcreteStateB implements State {
 
 <p class="ep-file">4. Context.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.state;
-
-public class Context {
+<pre class="ep-code"><code>public class Context {
 
     private State _state;
 
@@ -125,9 +117,7 @@ public class Context {
 
 <p class="ep-file">5. Client.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.state;
-
-public class Client {
+<pre class="ep-code"><code>public class Client {
 
     public static void main(String[] args) {
         Context c = new Context();

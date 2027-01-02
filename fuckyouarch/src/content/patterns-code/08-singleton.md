@@ -40,9 +40,7 @@ tags:
 <div class="ep-ans-head">【标准答案（Java 完整实现）】</div>
 <p class="ep-file">1. Singleton.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.singleton;
-
-public class Singleton {
+<pre class="ep-code"><code>public class Singleton {
 
     private static Singleton _uniqueInstance = null;
 
@@ -60,9 +58,7 @@ public class Singleton {
 
 <p class="ep-file">2. RegSingleton.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.singleton;
-
-import java.util.HashMap;
+<pre class="ep-code"><code>import java.util.HashMap;
 
 public class RegSingleton {
 
@@ -90,25 +86,21 @@ public class RegSingleton {
 
 <p class="ep-file">3. RegSingletonChild.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.singleton;
-
-public class RegSingletonChild extends RegSingleton {
+<pre class="ep-code"><code>public class RegSingletonChild extends RegSingleton {
 
     public RegSingletonChild() {
         System.out.println("RegSingletonChild initialized");
     }
 
     static public RegSingletonChild getInstance() {
-        return (RegSingletonChild) RegSingleton.getInstance("com.niufish.pattern.singleton.RegSingletonChild");
+        return (RegSingletonChild) RegSingleton.getInstance("RegSingletonChild");
     }
 
 }</code></pre>
 
 <p class="ep-file">4. Client.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.singleton;
-
-public class Client {
+<pre class="ep-code"><code>public class Client {
 
     public static void main(String[] args) {
         Singleton s1 = Singleton.getInstance();

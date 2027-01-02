@@ -64,25 +64,19 @@ tags: ["超重要", "Java", "重点"]
 <div class="ep-ans-head">【标准答案（Java 完整实现）】</div>
 <p class="ep-file">1. ToolKit.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.abstractFactory;
-
-public interface ToolKit {
+<pre class="ep-code"><code>public interface ToolKit {
     String getInfo();
 }</code></pre>
 
 <p class="ep-file">2. DB.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.abstractFactory;
-
-public interface DB {
+<pre class="ep-code"><code>public interface DB {
     String getInfo();
 }</code></pre>
 
 <p class="ep-file">3. VisualStudio.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.abstractFactory;
-
-public class VisualStudio implements ToolKit {
+<pre class="ep-code"><code>public class VisualStudio implements ToolKit {
 
     public String getInfo() {
         return "Microsoft VisualStudio";
@@ -95,9 +89,7 @@ public class VisualStudio implements ToolKit {
 
 <p class="ep-file">4. WebSphereStudio.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.abstractFactory;
-
-public class WebSphereStudio implements ToolKit {
+<pre class="ep-code"><code>public class WebSphereStudio implements ToolKit {
 
     public String getInfo() {
         return "IBM WebSphereStudio";
@@ -110,9 +102,7 @@ public class WebSphereStudio implements ToolKit {
 
 <p class="ep-file">5. SQLServer.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.abstractFactory;
-
-public class SQLServer implements DB {
+<pre class="ep-code"><code>public class SQLServer implements DB {
 
     public String getInfo() {
         return "Microsoft SQLServer";
@@ -125,9 +115,7 @@ public class SQLServer implements DB {
 
 <p class="ep-file">6. DB2.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.abstractFactory;
-
-public class DB2 implements DB {
+<pre class="ep-code"><code>public class DB2 implements DB {
 
     public String getInfo() {
         return "IBM DB2";
@@ -140,18 +128,14 @@ public class DB2 implements DB {
 
 <p class="ep-file">7. Enterprise.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.abstractFactory;
-
-public interface Enterprise {
+<pre class="ep-code"><code>public interface Enterprise {
     ToolKit createToolKit();
     DB createDB();
 }</code></pre>
 
 <p class="ep-file">8. Microsoft.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.abstractFactory;
-
-public class Microsoft implements Enterprise {
+<pre class="ep-code"><code>public class Microsoft implements Enterprise {
 
     public ToolKit createToolKit() {
         return new VisualStudio();
@@ -164,9 +148,7 @@ public class Microsoft implements Enterprise {
 
 <p class="ep-file">9. IBM.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.abstractFactory;
-
-public class IBM implements Enterprise {
+<pre class="ep-code"><code>public class IBM implements Enterprise {
 
     public ToolKit createToolKit() {
         return new WebSphereStudio();
@@ -179,9 +161,7 @@ public class IBM implements Enterprise {
 
 <p class="ep-file">10. Client.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.abstractFactory;
-
-public class Client {
+<pre class="ep-code"><code>public class Client {
 
     public static void main(String[] args) {
         Enterprise factory = new Microsoft();
@@ -390,9 +370,7 @@ IBM WebSphereStudio + IBM DB2
 <div class="ep-ans-head">【标准答案（Java 完整实现）】</div>
 <p class="ep-file">1. JDeveloper.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.abstractFactory;
-
-public class JDeveloper implements ToolKit {
+<pre class="ep-code"><code>public class JDeveloper implements ToolKit {
 
     public String getInfo() {
         return "Oracle JDeveloper";
@@ -405,9 +383,7 @@ public class JDeveloper implements ToolKit {
 
 <p class="ep-file">2. OracleDB.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.abstractFactory;
-
-public class OracleDB implements DB {
+<pre class="ep-code"><code>public class OracleDB implements DB {
 
     public String getInfo() {
         return "Oracle Database";
@@ -420,9 +396,7 @@ public class OracleDB implements DB {
 
 <p class="ep-file">3. Oracle.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.abstractFactory;
-
-public class Oracle implements Enterprise {
+<pre class="ep-code"><code>public class Oracle implements Enterprise {
 
     public ToolKit createToolKit() {
         return new JDeveloper();
@@ -435,9 +409,7 @@ public class Oracle implements Enterprise {
 
 <p class="ep-file">4. Client.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.abstractFactory;
-
-public class Client {
+<pre class="ep-code"><code>public class Client {
 
     public static void main(String[] args) {
         Enterprise[] factories = new Enterprise[] {

@@ -68,18 +68,14 @@ tags:
 <div class="ep-ans-head">【标准答案（Java 完整实现）】</div>
 <p class="ep-file">1. Strategy.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.strategy;
-
-public interface Strategy {
+<pre class="ep-code"><code>public interface Strategy {
 
     void algorithmInterface();
 }</code></pre>
 
 <p class="ep-file">2. ConcreteStrategyA.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.strategy;
-
-public class ConcreteStrategyA implements Strategy {
+<pre class="ep-code"><code>public class ConcreteStrategyA implements Strategy {
 
     public void algorithmInterface() {
         System.out.println("ConcreteStrategyA");
@@ -89,9 +85,7 @@ public class ConcreteStrategyA implements Strategy {
 
 <p class="ep-file">3. ConcreteStrategyB.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.strategy;
-
-public class ConcreteStrategyB implements Strategy {
+<pre class="ep-code"><code>public class ConcreteStrategyB implements Strategy {
 
     public void algorithmInterface() {
         System.out.println("ConcreteStrategyB");
@@ -101,9 +95,7 @@ public class ConcreteStrategyB implements Strategy {
 
 <p class="ep-file">4. ConcreteStrategyC.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.strategy;
-
-public class ConcreteStrategyC implements Strategy {
+<pre class="ep-code"><code>public class ConcreteStrategyC implements Strategy {
 
     public void algorithmInterface() {
         System.out.println("ConcreteStrategyC");
@@ -113,9 +105,7 @@ public class ConcreteStrategyC implements Strategy {
 
 <p class="ep-file">5. Context.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.strategy;
-
-public class Context {
+<pre class="ep-code"><code>public class Context {
 
     private Strategy _strategy;
 
@@ -135,9 +125,7 @@ public class Context {
 
 <p class="ep-file">6. Client.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.strategy;
-
-public class Client {
+<pre class="ep-code"><code>public class Client {
 
     public static void main(String[] args) {
         ConcreteStrategyC csc = new ConcreteStrategyC();

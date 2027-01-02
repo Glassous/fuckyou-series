@@ -32,9 +32,7 @@ tags: ["Java", "重点"]
 <div class="ep-ans-head">【标准答案（Java 完整实现）】</div>
 <p class="ep-file">1. Template.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.templateMethod;
-
-public abstract class Template {
+<pre class="ep-code"><code>public abstract class Template {
 
     protected String _type;
 
@@ -56,9 +54,7 @@ public abstract class Template {
 
 <p class="ep-file">2. SonyCamera.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.templateMethod;
-
-public class SonyCamera extends Template {
+<pre class="ep-code"><code>public class SonyCamera extends Template {
 
     public SonyCamera(String type) {
         super(type);
@@ -71,9 +67,7 @@ public class SonyCamera extends Template {
 
 <p class="ep-file">3. NikonCamera.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.templateMethod;
-
-public class NikonCamera extends Template {
+<pre class="ep-code"><code>public class NikonCamera extends Template {
 
     public NikonCamera(String type) {
         super(type);
@@ -86,9 +80,7 @@ public class NikonCamera extends Template {
 
 <p class="ep-file">4. Client.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.templateMethod;
-
-public class Client {
+<pre class="ep-code"><code>public class Client {
 
     public static void main(String[] args) {
         Template sony = new SonyCamera("Sony A7M4");

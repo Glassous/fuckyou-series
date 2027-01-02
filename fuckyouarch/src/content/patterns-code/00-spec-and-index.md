@@ -16,7 +16,7 @@ tags: ["超重要", "Java", "重点"]
 | 规范项 | 统一要求 | 示例 |
 |---|---|---|
 | **1. 纯享试卷结构** | 题目 + 原书黑白 UML 图 + 零注释完整 Java 答案连成一体；解析统一置于下方 | 试卷内代码无 `/*`、`/**`、`//` 注释 |
-| **2. 包名命名** | 保留 `com.niufish.pattern.<patternName>`（小驼峰） | `package com.niufish.pattern.factoryMethod;` |
+| **2. 省略 package** | 试卷作答无需写 `package` 行（原案例包名仅在下方索引表备查） | 直接从 `public interface` / `public class` 开始 |
 | **3. 成员字段前缀** | 私有（`private`）与受保护（`protected`）成员字段统一加下划线前缀 `_` | `private Saler _realSaler = null;` |
 | **4. 独立类组织** | 类图中的每个接口、抽象类、具体类均独立成块，类名与方法签名严格对齐类图 | `Car.java`、`FordFactory.java` |
 | **5. 必含客户端入口** | 每道题、每个变体**必写完整 `Client.java`**，含 `public static void main(String[] args)` | `public class Client { ... }` |
@@ -29,17 +29,13 @@ tags: ["超重要", "Java", "重点"]
 <div class="ep-ans-head">【标准答案（零注释范例）】</div>
 <p class="ep-file">1. Product.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.demo;
-
-public interface Product {
+<pre class="ep-code"><code>public interface Product {
     void execute();
 }</code></pre>
 
 <p class="ep-file">2. ConcreteProduct.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.demo;
-
-public class ConcreteProduct implements Product {
+<pre class="ep-code"><code>public class ConcreteProduct implements Product {
 
     private String _name;
 
@@ -54,9 +50,7 @@ public class ConcreteProduct implements Product {
 
 <p class="ep-file">3. Client.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.demo;
-
-public class Client {
+<pre class="ep-code"><code>public class Client {
 
     public static void main(String[] args) {
         Product product = new ConcreteProduct("Demo");

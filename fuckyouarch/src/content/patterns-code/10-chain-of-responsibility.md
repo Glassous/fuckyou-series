@@ -49,9 +49,7 @@ tags:
 <div class="ep-ans-head">【标准答案（Java 完整实现）】</div>
 <p class="ep-file">1. Handler.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.chainOfResponsibility;
-
-public abstract class Handler {
+<pre class="ep-code"><code>public abstract class Handler {
 
     protected Handler _successor;
 
@@ -69,9 +67,7 @@ public abstract class Handler {
 
 <p class="ep-file">2. ConcreteHandler1.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.chainOfResponsibility;
-
-public class ConcreteHandler1 extends Handler {
+<pre class="ep-code"><code>public class ConcreteHandler1 extends Handler {
 
     public void handleRequest() {
         if (getSuccessor() != null) {
@@ -90,9 +86,7 @@ public class ConcreteHandler1 extends Handler {
 
 <p class="ep-file">3. ConcreteHandler2.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.chainOfResponsibility;
-
-public class ConcreteHandler2 extends Handler {
+<pre class="ep-code"><code>public class ConcreteHandler2 extends Handler {
 
     public void handleRequest() {
         if (getSuccessor() != null) {
@@ -110,9 +104,7 @@ public class ConcreteHandler2 extends Handler {
 
 <p class="ep-file">4. Client.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.chainOfResponsibility;
-
-public class Client {
+<pre class="ep-code"><code>public class Client {
 
     public static void main(String[] args) {
         Handler handler1 = new ConcreteHandler1();

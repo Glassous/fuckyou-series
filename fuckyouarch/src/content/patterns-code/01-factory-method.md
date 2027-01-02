@@ -63,25 +63,19 @@ tags: ["超重要", "Java", "重点"]
 <div class="ep-ans-head">【标准答案（Java 完整实现）】</div>
 <p class="ep-file">1. Car.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.factoryMethod;
-
-public interface Car {
+<pre class="ep-code"><code>public interface Car {
     void drive();
 }</code></pre>
 
 <p class="ep-file">2. CarFactory.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.factoryMethod;
-
-public interface CarFactory {
+<pre class="ep-code"><code>public interface CarFactory {
     Car factory();
 }</code></pre>
 
 <p class="ep-file">3. Ford.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.factoryMethod;
-
-public class Ford implements Car {
+<pre class="ep-code"><code>public class Ford implements Car {
 
     public Ford() {
         System.out.println("生产一辆 Ford 汽车");
@@ -94,9 +88,7 @@ public class Ford implements Car {
 
 <p class="ep-file">4. Benz.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.factoryMethod;
-
-public class Benz implements Car {
+<pre class="ep-code"><code>public class Benz implements Car {
 
     public Benz() {
         System.out.println("生产一辆 Benz 汽车");
@@ -109,9 +101,7 @@ public class Benz implements Car {
 
 <p class="ep-file">5. FordFactory.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.factoryMethod;
-
-public class FordFactory implements CarFactory {
+<pre class="ep-code"><code>public class FordFactory implements CarFactory {
 
     public Car factory() {
         return new Ford();
@@ -120,9 +110,7 @@ public class FordFactory implements CarFactory {
 
 <p class="ep-file">6. BenzFactory.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.factoryMethod;
-
-public class BenzFactory implements CarFactory {
+<pre class="ep-code"><code>public class BenzFactory implements CarFactory {
 
     public Car factory() {
         return new Benz();
@@ -131,9 +119,7 @@ public class BenzFactory implements CarFactory {
 
 <p class="ep-file">7. Client.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.factoryMethod;
-
-public class Client {
+<pre class="ep-code"><code>public class Client {
 
     public static void main(String[] args) {
         CarFactory fordFactory = new FordFactory();
@@ -317,9 +303,7 @@ public class Client {
 <div class="ep-ans-head">【标准答案（Java 完整实现）】</div>
 <p class="ep-file">1. BMW.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.factoryMethod;
-
-public class BMW implements Car {
+<pre class="ep-code"><code>public class BMW implements Car {
 
     public BMW() {
         System.out.println("生产一辆 BMW 汽车");
@@ -332,9 +316,7 @@ public class BMW implements Car {
 
 <p class="ep-file">2. BMWFactory.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.factoryMethod;
-
-public class BMWFactory implements CarFactory {
+<pre class="ep-code"><code>public class BMWFactory implements CarFactory {
 
     public Car factory() {
         return new BMW();
@@ -343,9 +325,7 @@ public class BMWFactory implements CarFactory {
 
 <p class="ep-file">3. Audi.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.factoryMethod;
-
-public class Audi implements Car {
+<pre class="ep-code"><code>public class Audi implements Car {
 
     public Audi() {
         System.out.println("生产一辆 Audi 汽车");
@@ -358,9 +338,7 @@ public class Audi implements Car {
 
 <p class="ep-file">4. AudiFactory.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.factoryMethod;
-
-public class AudiFactory implements CarFactory {
+<pre class="ep-code"><code>public class AudiFactory implements CarFactory {
 
     public Car factory() {
         return new Audi();
@@ -369,9 +347,7 @@ public class AudiFactory implements CarFactory {
 
 <p class="ep-file">5. Client.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.factoryMethod;
-
-public class Client {
+<pre class="ep-code"><code>public class Client {
 
     public static void main(String[] args) {
         CarFactory[] factories = new CarFactory[] {

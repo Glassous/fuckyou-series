@@ -42,9 +42,7 @@ tags:
 <div class="ep-ans-head">【标准答案（Java 完整实现）】</div>
 <p class="ep-file">1. Target.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.adapter.forClass;
-
-public interface Target {
+<pre class="ep-code"><code>public interface Target {
 
     void request();
 
@@ -52,9 +50,7 @@ public interface Target {
 
 <p class="ep-file">2. Adaptee.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.adapter.forClass;
-
-public class Adaptee {
+<pre class="ep-code"><code>public class Adaptee {
 
     public void specificRequest() {
         System.out.println("Adaptee work");
@@ -64,9 +60,7 @@ public class Adaptee {
 
 <p class="ep-file">3. Adapter.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.adapter.forClass;
-
-public class Adapter extends Adaptee implements Target {
+<pre class="ep-code"><code>public class Adapter extends Adaptee implements Target {
 
     public void request() {
         this.specificRequest();
@@ -76,9 +70,7 @@ public class Adapter extends Adaptee implements Target {
 
 <p class="ep-file">4. Client.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.adapter.forClass;
-
-public class Client {
+<pre class="ep-code"><code>public class Client {
 
     public static void main(String[] args) {
         Target t = new Adapter();
@@ -161,12 +153,7 @@ Adaptee work
 <div class="ep-ans-head">【标准答案（Java 完整实现）】</div>
 <p class="ep-file">1. Adapter.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.adapter.forObject;
-
-import com.niufish.pattern.adapter.forClass.Adaptee;
-import com.niufish.pattern.adapter.forClass.Target;
-
-public class Adapter implements Target {
+<pre class="ep-code"><code>public class Adapter implements Target {
 
     private Adaptee _adaptee;
 
@@ -182,12 +169,7 @@ public class Adapter implements Target {
 
 <p class="ep-file">2. Client.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.adapter.forObject;
-
-import com.niufish.pattern.adapter.forClass.Adaptee;
-import com.niufish.pattern.adapter.forClass.Target;
-
-public class Client {
+<pre class="ep-code"><code>public class Client {
 
     public static void main(String[] args) {
         Target t = new Adapter(new Adaptee());
@@ -195,7 +177,7 @@ public class Client {
     }
 }</code></pre>
 
-<p class="ep-foot">注：<code>Target</code> 与 <code>Adaptee</code> 直接 <code>import</code> 复用 <code>com.niufish.pattern.adapter.forClass</code> 包中的定义，因此本包仅需实现 <code>Adapter.java</code> 与 <code>Client.java</code>。</p>
+<p class="ep-foot">注：<code>Target</code> 与 <code>Adaptee</code> 复用上方例题 1 中的定义，此处仅展示 <code>Adapter.java</code> 与 <code>Client.java</code>。</p>
 </div>
 
 ### 解析（例题 2：对象适配器）

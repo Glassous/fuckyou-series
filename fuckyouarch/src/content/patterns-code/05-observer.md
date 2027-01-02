@@ -53,9 +53,7 @@ tags:
 <div class="ep-ans-head">【标准答案（Java 完整实现）】</div>
 <p class="ep-file">1. ConcreteSubject.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.observer;
-
-import java.util.Observable;
+<pre class="ep-code"><code>import java.util.Observable;
 
 public class ConcreteSubject extends Observable {
 
@@ -76,9 +74,7 @@ public class ConcreteSubject extends Observable {
 
 <p class="ep-file">2. ConcreteObserver.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.observer;
-
-import java.util.Observable;
+<pre class="ep-code"><code>import java.util.Observable;
 import java.util.Observer;
 
 public class ConcreteObserver implements Observer {
@@ -95,9 +91,7 @@ public class ConcreteObserver implements Observer {
 
 <p class="ep-file">3. Client.java</p>
 
-<pre class="ep-code"><code>package com.niufish.pattern.observer;
-
-public class Client {
+<pre class="ep-code"><code>public class Client {
 
     public static void main(String[] args) {
         ConcreteSubject cs = new ConcreteSubject();
