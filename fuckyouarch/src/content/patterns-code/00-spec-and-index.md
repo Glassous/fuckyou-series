@@ -90,8 +90,8 @@ tags: ["超重要", "Java", "重点"]
 | 序号 | 专题文档 | 对应包名 `com.niufish.pattern.*` | 核心案例 / 实际实现类 | 优先级 |
 |---|---|---|---|---|
 | 00 | [规范与总索引](/patterns-code/00-spec-and-index) | — | 纯享试卷规范 + 考情表 + 总索引 | 必读 |
-| 01 | [工厂方法模式](/patterns-code/01-factory-method) | `.factoryMethod` | 汽车工厂 `Car`/`CarFactory`/`Ford`/`Benz` + **4 工厂变体**（`BMW`/`Audi`） | **P0** |
-| 02 | [抽象工厂模式](/patterns-code/02-abstract-factory) | `.abstractFactory` | IT 企业产品族 `Enterprise`/`ToolKit`/`DB` + **3 工厂变体**（`Oracle`） | **P0** |
+| 01 | [工厂方法模式](/patterns-code/01-factory-method) | `.factoryMethod` | 汽车工厂 `Ford`/`Benz` + 4 工厂变体 + **20 道分级题（15 标准 + 5 变体）** | **P0** |
+| 02 | [抽象工厂模式](/patterns-code/02-abstract-factory) | `.abstractFactory` | IT 企业 `Enterprise`/`ToolKit`/`DB` + 3 工厂变体 + **20 道分级题（15 标准 + 5 变体）** | **P0** |
 | 03 | [代理模式](/patterns-code/03-proxy) | `.proxy` | 电话销售 `PhoneSaler`/`Saler`/`ProxySaler`/`Client` | **P1** |
 | 04 | [模板方法模式](/patterns-code/04-template-method) | `.templateMethod` | 相机拍照 `Template`/`SonyCamera`/`NikonCamera`/`Client` | **P1** |
 | 05 | [观察者模式](/patterns-code/05-observer) | `.observer` | JDK `Observable`/`Observer`：`ConcreteSubject`/`ConcreteObserver`/`Client`（附教务秘书对照） | P3（去年已考） |
