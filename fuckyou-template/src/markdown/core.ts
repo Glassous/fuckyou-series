@@ -166,18 +166,24 @@ export function createMarkdown(options: MarkdownOptions = {}): MarkdownRenderer 
     linkify: false,
     typographer: false,
     highlight: highlight
-      ? (code, lang) => {
-          if (lang === 'mermaid') {
+      ? (code, lang, langAttrs) => {
+          const normalizedLang = (lang || '').trim().toLowerCase()
+          if (normalizedLang === 'mermaid') {
             return `<pre class="mermaid">${escapeHtml(code)}</pre>`
           }
-          if (lang && hljs.getLanguage(lang)) {
+          const titleMatch = /(?:^|\s)title=(?:"([^"]+)"|'([^']+)'|(\S+))/.exec(langAttrs || '')
+          const title = titleMatch?.[1] ?? titleMatch?.[2] ?? titleMatch?.[3] ?? ''
+          const dataLang = normalizedLang ? ` data-lang="${escapeHtml(normalizedLang)}"` : ''
+          const dataTitle = title ? ` data-title="${escapeHtml(title)}"` : ''
+          if (normalizedLang && hljs.getLanguage(normalizedLang)) {
             const highlighted = hljs.highlight(code, {
-              language: lang,
+              language: normalizedLang,
               ignoreIllegals: true,
             }).value
-            return `<pre class="hljs"><code class="language-${lang}">${highlighted}</code></pre>`
+            return `<pre class="hljs"${dataLang}${dataTitle}><code class="language-${escapeHtml(normalizedLang)}">${highlighted}</code></pre>`
           }
-          return `<pre class="hljs"><code>${escapeHtml(code)}</code></pre>`
+          const cls = normalizedLang ? ` class="language-${escapeHtml(normalizedLang)}"` : ''
+          return `<pre class="hljs"${dataLang}${dataTitle}><code${cls}>${escapeHtml(code)}</code></pre>`
         }
       : undefined,
   })

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+dist-ssr/
+dist-verify/
+*.local
+.vite/
+.cache/
+*.tsbuildinfo
+*.log
+.screenshots/
+.DS_Store
+Thumbs.db

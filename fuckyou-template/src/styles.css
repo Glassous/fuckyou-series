@@ -360,38 +360,192 @@ main aside {
   font-size: inherit;
 }
 
-/* 代码复制按钮（由 enhanceCodeBlocks 可选启用） */
+/* 代码顶行工具栏与增强（由 enhanceCodeBlocks 启用） */
 .code-block {
   position: relative;
   margin: 1.25rem 0;
+  border: 1px solid var(--line);
+  border-radius: 0.7rem;
+  background: #1d1d1b;
+  overflow: hidden;
 }
-.code-block pre {
-  margin: 0;
-  padding-top: 2.15rem;
+.code-block.is-java {
+  border-color: rgb(248 152 32 / 0.34);
 }
-.code-copy {
-  position: absolute;
-  top: 0.5rem;
-  right: 0.6rem;
-  padding: 0.15rem 0.55rem;
-  border: 1px solid rgb(255 255 255 / 0.16);
+.code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.45rem 0.75rem;
+  background: #252522;
+  border-bottom: 1px solid rgb(255 255 255 / 0.08);
+  font-family: var(--font-sans);
+  min-height: 2.3rem;
+}
+.code-block.is-java .code-header {
+  background: linear-gradient(90deg, rgb(248 152 32 / 0.14), rgb(83 130 161 / 0.12) 48%, #252522 100%);
+  border-bottom-color: rgb(248 152 32 / 0.22);
+}
+.code-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+}
+.code-lang-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  color: #b8b3a8;
+  flex-shrink: 0;
+}
+.code-lang-icon svg,
+.code-lang-icon img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+.code-lang-icon.is-java {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+.code-lang-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1rem 0.45rem;
+  border-radius: 0.32rem;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  background: rgb(255 255 255 / 0.09);
+  color: #e6e3dc;
+  line-height: 1.4;
+}
+.code-lang-badge.is-java {
+  background: rgb(248 152 32 / 0.2);
+  border: 1px solid rgb(248 152 32 / 0.45);
+  color: #ffd08a;
+}
+.code-filename {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #c8c4bb;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.code-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex-shrink: 0;
+}
+.code-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid rgb(255 255 255 / 0.14);
   border-radius: 0.35rem;
-  background: rgb(255 255 255 / 0.06);
-  color: #c9c5bc;
+  background: rgb(255 255 255 / 0.05);
+  color: #d4d0c7;
   font-family: var(--font-sans);
   font-size: 11px;
-  line-height: 1.5;
+  line-height: 1.35;
   cursor: pointer;
-  transition: all 0.15s;
+  transition: all 0.15s ease;
+  white-space: nowrap;
 }
-.code-copy:hover {
+.code-action-btn svg {
+  width: 0.85rem;
+  height: 0.85rem;
+  flex-shrink: 0;
+}
+.code-action-btn:hover {
   background: rgb(255 255 255 / 0.14);
   color: #fff;
 }
-.code-copy.is-done {
-  border-color: rgb(110 190 130 / 0.5);
-  color: #8fe0a2;
+.code-action-btn.is-active {
+  border-color: rgb(248 152 32 / 0.55);
+  background: rgb(248 152 32 / 0.16);
+  color: #ffd08a;
 }
+.code-action-btn.is-done {
+  border-color: rgb(110 190 130 / 0.55);
+  background: rgb(110 190 130 / 0.14);
+  color: #9be8ad;
+}
+.code-block .code-collapse svg {
+  transition: transform 0.18s ease;
+}
+.code-block.is-collapsed .code-collapse svg {
+  transform: rotate(-90deg);
+}
+.code-block pre {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  padding: 0.9rem 1.05rem;
+}
+.code-block.is-wrap pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.code-block.is-wrap pre code {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.code-block.is-collapsed pre {
+  display: none;
+}
+
+/* Java 专用语法高亮配色 */
+.article pre code.language-java {
+  color: #e9e4db;
+}
+.article pre code.language-java .hljs-keyword {
+  color: #ff9e64;
+  font-weight: 600;
+}
+.article pre code.language-java .hljs-title,
+.article pre code.language-java .hljs-title.class_,
+.article pre code.language-java .hljs-title.class_.inherited__ {
+  color: #7dcfff;
+  font-weight: 600;
+}
+.article pre code.language-java .hljs-title.function_ {
+  color: #e5c07b;
+}
+.article pre code.language-java .hljs-type,
+.article pre code.language-java .hljs-built_in {
+  color: #8be9fd;
+}
+.article pre code.language-java .hljs-string {
+  color: #a9dc76;
+}
+.article pre code.language-java .hljs-number {
+  color: #d19a66;
+}
+.article pre code.language-java .hljs-comment {
+  color: #8c96a5;
+  font-style: italic;
+}
+.article pre code.language-java .hljs-doctag,
+.article pre code.language-java .hljs-meta {
+  color: #f6c177;
+}
+.article pre code.language-java .hljs-params {
+  color: #e9e4db;
+}
+.article pre code.language-java .hljs-literal,
+.article pre code.language-java .hljs-variable.language_ {
+  color: #ff7a93;
+}
+
 .callout-body .code-block {
   margin: 0.85rem 0;
 }

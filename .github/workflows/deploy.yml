@@ -16,6 +16,7 @@ on:
           - fuckyoupython
           - fuckyoualgorithm
           - fuckyouqa
+          - fuckyouarch
 
 permissions:
   contents: read
@@ -54,6 +55,7 @@ jobs:
           python=false
           algorithm=false
           qa=false
+          arch=false
           deploy_all=false
 
           if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
@@ -63,6 +65,7 @@ jobs:
               fuckyoupython) python=true ;;
               fuckyoualgorithm) algorithm=true ;;
               fuckyouqa) qa=true ;;
+              fuckyouarch) arch=true ;;
               *) echo "未知的部署目标: $TARGET" >&2; exit 1 ;;
             esac
           else
@@ -81,6 +84,7 @@ jobs:
                     fuckyoupython/*) python=true ;;
                     fuckyoualgorithm/*) algorithm=true ;;
                     fuckyouqa/*) qa=true ;;
+                    fuckyouarch/*) arch=true ;;
                     *) shared=true ;;
                   esac
                 done
@@ -97,9 +101,10 @@ jobs:
             python=true
             algorithm=true
             qa=true
+            arch=true
           fi
 
-          echo "部署计划: fuckyoufubian=$fubian fuckyoupython=$python fuckyoualgorithm=$algorithm fuckyouqa=$qa"
+          echo "部署计划: fuckyoufubian=$fubian fuckyoupython=$python fuckyoualgorithm=$algorithm fuckyouqa=$qa fuckyouarch=$arch"
 
           entries=()
           if [ "$fubian" = true ]; then
@@ -113,6 +118,9 @@ jobs:
           fi
           if [ "$qa" = true ]; then
             entries+=("{\"site\":\"fuckyouqa\",\"dir\":\"fuckyouqa\",\"target\":\"/opt/1panel/www/sites/fuckyouqa.vodyanitsa.top/index/dist\"}")
+          fi
+          if [ "$arch" = true ]; then
+            entries+=("{\"site\":\"fuckyouarch\",\"dir\":\"fuckyouarch\",\"target\":\"/opt/1panel/www/sites/fuckyouarch.vodyanitsa.top/index/dist\"}")
           fi
 
           joined=""
