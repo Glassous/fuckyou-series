@@ -40,19 +40,19 @@ tags:
 <text x="320" y="246" text-anchor="middle" font-size="12" fill="#111111">类适配器模式 UML 类图（继承 Adaptee + 实现 Target）</text>
 </svg></div>
 <div class="ep-ans-head">【标准答案（Java 完整实现）】</div>
+<p class="ep-file">1. Target.java</p>
 
-```java title=Target.java
-package com.niufish.pattern.adapter.forClass;
+<pre class="ep-code"><code>package com.niufish.pattern.adapter.forClass;
 
 public interface Target {
 
     void request();
 
-}
-```
+}</code></pre>
 
-```java title=Adaptee.java
-package com.niufish.pattern.adapter.forClass;
+<p class="ep-file">2. Adaptee.java</p>
+
+<pre class="ep-code"><code>package com.niufish.pattern.adapter.forClass;
 
 public class Adaptee {
 
@@ -60,11 +60,11 @@ public class Adaptee {
         System.out.println("Adaptee work");
     }
 
-}
-```
+}</code></pre>
 
-```java title=Adapter.java
-package com.niufish.pattern.adapter.forClass;
+<p class="ep-file">3. Adapter.java</p>
+
+<pre class="ep-code"><code>package com.niufish.pattern.adapter.forClass;
 
 public class Adapter extends Adaptee implements Target {
 
@@ -72,11 +72,11 @@ public class Adapter extends Adaptee implements Target {
         this.specificRequest();
     }
 
-}
-```
+}</code></pre>
 
-```java title=Client.java
-package com.niufish.pattern.adapter.forClass;
+<p class="ep-file">4. Client.java</p>
+
+<pre class="ep-code"><code>package com.niufish.pattern.adapter.forClass;
 
 public class Client {
 
@@ -84,8 +84,7 @@ public class Client {
         Target t = new Adapter();
         t.request();
     }
-}
-```
+}</code></pre>
 
 </div>
 
@@ -160,9 +159,9 @@ Adaptee work
 <text x="340" y="311" text-anchor="middle" font-size="12" fill="#111111">图 8-17 适配器设计模式 —— 对象适配器（教材 P204）</text>
 </svg></div>
 <div class="ep-ans-head">【标准答案（Java 完整实现）】</div>
+<p class="ep-file">1. Adapter.java</p>
 
-```java title=Adapter.java
-package com.niufish.pattern.adapter.forObject;
+<pre class="ep-code"><code>package com.niufish.pattern.adapter.forObject;
 
 import com.niufish.pattern.adapter.forClass.Adaptee;
 import com.niufish.pattern.adapter.forClass.Target;
@@ -179,11 +178,11 @@ public class Adapter implements Target {
         _adaptee.specificRequest();
     }
 
-}
-```
+}</code></pre>
 
-```java title=Client.java
-package com.niufish.pattern.adapter.forObject;
+<p class="ep-file">2. Client.java</p>
+
+<pre class="ep-code"><code>package com.niufish.pattern.adapter.forObject;
 
 import com.niufish.pattern.adapter.forClass.Adaptee;
 import com.niufish.pattern.adapter.forClass.Target;
@@ -194,8 +193,7 @@ public class Client {
         Target t = new Adapter(new Adaptee());
         t.request();
     }
-}
-```
+}</code></pre>
 
 <p class="ep-foot">注：<code>Target</code> 与 <code>Adaptee</code> 直接 <code>import</code> 复用 <code>com.niufish.pattern.adapter.forClass</code> 包中的定义，因此本包仅需实现 <code>Adapter.java</code> 与 <code>Client.java</code>。</p>
 </div>

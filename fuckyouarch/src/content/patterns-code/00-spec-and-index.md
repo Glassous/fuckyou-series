@@ -27,17 +27,17 @@ tags: ["超重要", "Java", "重点"]
 <div class="exam-paper">
 <div class="ep-title"><span class="ep-tag">格式范例</span>纯享版零注释 Java 作答模板（抽象接口 + 实现类 + Client）</div>
 <div class="ep-ans-head">【标准答案（零注释范例）】</div>
+<p class="ep-file">1. Product.java</p>
 
-```java title=Product.java
-package com.niufish.pattern.demo;
+<pre class="ep-code"><code>package com.niufish.pattern.demo;
 
 public interface Product {
     void execute();
-}
-```
+}</code></pre>
 
-```java title=ConcreteProduct.java
-package com.niufish.pattern.demo;
+<p class="ep-file">2. ConcreteProduct.java</p>
+
+<pre class="ep-code"><code>package com.niufish.pattern.demo;
 
 public class ConcreteProduct implements Product {
 
@@ -50,11 +50,11 @@ public class ConcreteProduct implements Product {
     public void execute() {
         System.out.println("执行产品：" + _name);
     }
-}
-```
+}</code></pre>
 
-```java title=Client.java
-package com.niufish.pattern.demo;
+<p class="ep-file">3. Client.java</p>
+
+<pre class="ep-code"><code>package com.niufish.pattern.demo;
 
 public class Client {
 
@@ -62,8 +62,7 @@ public class Client {
         Product product = new ConcreteProduct("Demo");
         product.execute();
     }
-}
-```
+}</code></pre>
 
 </div>
 

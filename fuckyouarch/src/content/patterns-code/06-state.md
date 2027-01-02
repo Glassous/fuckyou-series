@@ -71,19 +71,19 @@ tags:
 <text x="340" y="196" text-anchor="middle" font-size="12" fill="#111111">图 8-22 状态设计模式案例 —— 地铁进出站验票门状态图（教材 P215）</text>
 </svg></div>
 <div class="ep-ans-head">【标准答案（Java 完整实现）】</div>
+<p class="ep-file">1. State.java</p>
 
-```java title=State.java
-package com.niufish.pattern.state;
+<pre class="ep-code"><code>package com.niufish.pattern.state;
 
 public interface State {
 
     void Handle();
 
-}
-```
+}</code></pre>
 
-```java title=ConcreteStateA.java
-package com.niufish.pattern.state;
+<p class="ep-file">2. ConcreteStateA.java</p>
+
+<pre class="ep-code"><code>package com.niufish.pattern.state;
 
 public class ConcreteStateA implements State {
 
@@ -91,11 +91,11 @@ public class ConcreteStateA implements State {
         System.out.println("气喘吁吁");
     }
 
-}
-```
+}</code></pre>
 
-```java title=ConcreteStateB.java
-package com.niufish.pattern.state;
+<p class="ep-file">3. ConcreteStateB.java</p>
+
+<pre class="ep-code"><code>package com.niufish.pattern.state;
 
 public class ConcreteStateB implements State {
 
@@ -103,11 +103,11 @@ public class ConcreteStateB implements State {
         System.out.println("气定神闲");
     }
 
-}
-```
+}</code></pre>
 
-```java title=Context.java
-package com.niufish.pattern.state;
+<p class="ep-file">4. Context.java</p>
+
+<pre class="ep-code"><code>package com.niufish.pattern.state;
 
 public class Context {
 
@@ -121,11 +121,11 @@ public class Context {
         _state = state;
     }
 
-}
-```
+}</code></pre>
 
-```java title=Client.java
-package com.niufish.pattern.state;
+<p class="ep-file">5. Client.java</p>
+
+<pre class="ep-code"><code>package com.niufish.pattern.state;
 
 public class Client {
 
@@ -136,8 +136,7 @@ public class Client {
         c.setState(new ConcreteStateB());
         c.request();
     }
-}
-```
+}</code></pre>
 
 </div>
 

@@ -66,18 +66,18 @@ tags:
 <text x="360" y="421" text-anchor="middle" font-size="12" fill="#111111">图 8-5 采用委托机制的设计方案（教材 P184）</text>
 </svg></div>
 <div class="ep-ans-head">【标准答案（Java 完整实现）】</div>
+<p class="ep-file">1. Strategy.java</p>
 
-```java title=Strategy.java
-package com.niufish.pattern.strategy;
+<pre class="ep-code"><code>package com.niufish.pattern.strategy;
 
 public interface Strategy {
 
     void algorithmInterface();
-}
-```
+}</code></pre>
 
-```java title=ConcreteStrategyA.java
-package com.niufish.pattern.strategy;
+<p class="ep-file">2. ConcreteStrategyA.java</p>
+
+<pre class="ep-code"><code>package com.niufish.pattern.strategy;
 
 public class ConcreteStrategyA implements Strategy {
 
@@ -85,11 +85,11 @@ public class ConcreteStrategyA implements Strategy {
         System.out.println("ConcreteStrategyA");
     }
 
-}
-```
+}</code></pre>
 
-```java title=ConcreteStrategyB.java
-package com.niufish.pattern.strategy;
+<p class="ep-file">3. ConcreteStrategyB.java</p>
+
+<pre class="ep-code"><code>package com.niufish.pattern.strategy;
 
 public class ConcreteStrategyB implements Strategy {
 
@@ -97,11 +97,11 @@ public class ConcreteStrategyB implements Strategy {
         System.out.println("ConcreteStrategyB");
     }
 
-}
-```
+}</code></pre>
 
-```java title=ConcreteStrategyC.java
-package com.niufish.pattern.strategy;
+<p class="ep-file">4. ConcreteStrategyC.java</p>
+
+<pre class="ep-code"><code>package com.niufish.pattern.strategy;
 
 public class ConcreteStrategyC implements Strategy {
 
@@ -109,11 +109,11 @@ public class ConcreteStrategyC implements Strategy {
         System.out.println("ConcreteStrategyC");
     }
 
-}
-```
+}</code></pre>
 
-```java title=Context.java
-package com.niufish.pattern.strategy;
+<p class="ep-file">5. Context.java</p>
+
+<pre class="ep-code"><code>package com.niufish.pattern.strategy;
 
 public class Context {
 
@@ -131,11 +131,11 @@ public class Context {
         _strategy.algorithmInterface();
     }
 
-}
-```
+}</code></pre>
 
-```java title=Client.java
-package com.niufish.pattern.strategy;
+<p class="ep-file">6. Client.java</p>
+
+<pre class="ep-code"><code>package com.niufish.pattern.strategy;
 
 public class Client {
 
@@ -148,8 +148,7 @@ public class Client {
         c.setStrategy(new ConcreteStrategyA());
         c.contextInterface();
     }
-}
-```
+}</code></pre>
 
 </div>
 

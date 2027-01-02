@@ -36,28 +36,28 @@ tags: ["Java", "重点"]
 <text x="142" y="250" font-size="11.5" font-weight="600" fill="#111111">-realSubject</text>
 </svg></div>
 <div class="ep-ans-head">【标准答案（Java 完整实现）】</div>
+<p class="ep-file">1. PhoneSaler.java</p>
 
-```java title=PhoneSaler.java
-package com.niufish.pattern.proxy;
+<pre class="ep-code"><code>package com.niufish.pattern.proxy;
 
 public abstract class PhoneSaler {
     public abstract void salePhone();
-}
-```
+}</code></pre>
 
-```java title=Saler.java
-package com.niufish.pattern.proxy;
+<p class="ep-file">2. Saler.java</p>
+
+<pre class="ep-code"><code>package com.niufish.pattern.proxy;
 
 public class Saler extends PhoneSaler {
 
     public void salePhone() {
         System.out.println("真实销售商：完成手机销售并收款");
     }
-}
-```
+}</code></pre>
 
-```java title=ProxySaler.java
-package com.niufish.pattern.proxy;
+<p class="ep-file">3. ProxySaler.java</p>
+
+<pre class="ep-code"><code>package com.niufish.pattern.proxy;
 
 public class ProxySaler extends PhoneSaler {
 
@@ -74,11 +74,11 @@ public class ProxySaler extends PhoneSaler {
         }
         _realSaler.salePhone();
     }
-}
-```
+}</code></pre>
 
-```java title=Client.java
-package com.niufish.pattern.proxy;
+<p class="ep-file">4. Client.java</p>
+
+<pre class="ep-code"><code>package com.niufish.pattern.proxy;
 
 public class Client {
 
@@ -86,8 +86,7 @@ public class Client {
         PhoneSaler ps = new ProxySaler();
         ps.salePhone();
     }
-}
-```
+}</code></pre>
 
 </div>
 

@@ -47,9 +47,9 @@ tags:
 <text x="340" y="320" text-anchor="middle" font-size="12" fill="#111111">图 8-20 责任链设计模式（教材 P213）</text>
 </svg></div>
 <div class="ep-ans-head">【标准答案（Java 完整实现）】</div>
+<p class="ep-file">1. Handler.java</p>
 
-```java title=Handler.java
-package com.niufish.pattern.chainOfResponsibility;
+<pre class="ep-code"><code>package com.niufish.pattern.chainOfResponsibility;
 
 public abstract class Handler {
 
@@ -65,11 +65,11 @@ public abstract class Handler {
         return _successor;
     }
 
-}
-```
+}</code></pre>
 
-```java title=ConcreteHandler1.java
-package com.niufish.pattern.chainOfResponsibility;
+<p class="ep-file">2. ConcreteHandler1.java</p>
+
+<pre class="ep-code"><code>package com.niufish.pattern.chainOfResponsibility;
 
 public class ConcreteHandler1 extends Handler {
 
@@ -86,11 +86,11 @@ public class ConcreteHandler1 extends Handler {
         return "ConcreteHandler1";
     }
 
-}
-```
+}</code></pre>
 
-```java title=ConcreteHandler2.java
-package com.niufish.pattern.chainOfResponsibility;
+<p class="ep-file">3. ConcreteHandler2.java</p>
+
+<pre class="ep-code"><code>package com.niufish.pattern.chainOfResponsibility;
 
 public class ConcreteHandler2 extends Handler {
 
@@ -106,11 +106,11 @@ public class ConcreteHandler2 extends Handler {
     public String toString() {
         return "ConcreteHandler2";
     }
-}
-```
+}</code></pre>
 
-```java title=Client.java
-package com.niufish.pattern.chainOfResponsibility;
+<p class="ep-file">4. Client.java</p>
+
+<pre class="ep-code"><code>package com.niufish.pattern.chainOfResponsibility;
 
 public class Client {
 
@@ -120,8 +120,7 @@ public class Client {
         handler1.setSuccessor(handler2);
         handler1.handleRequest();
     }
-}
-```
+}</code></pre>
 
 </div>
 

@@ -61,25 +61,25 @@ tags: ["超重要", "Java", "重点"]
 <polyline points="662,273 662,324 84,324 84,270" fill="none" stroke="#111111" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#fm10-arrow)"/>
 </svg></div>
 <div class="ep-ans-head">【标准答案（Java 完整实现）】</div>
+<p class="ep-file">1. Car.java</p>
 
-```java title=Car.java
-package com.niufish.pattern.factoryMethod;
+<pre class="ep-code"><code>package com.niufish.pattern.factoryMethod;
 
 public interface Car {
     void drive();
-}
-```
+}</code></pre>
 
-```java title=CarFactory.java
-package com.niufish.pattern.factoryMethod;
+<p class="ep-file">2. CarFactory.java</p>
+
+<pre class="ep-code"><code>package com.niufish.pattern.factoryMethod;
 
 public interface CarFactory {
     Car factory();
-}
-```
+}</code></pre>
 
-```java title=Ford.java
-package com.niufish.pattern.factoryMethod;
+<p class="ep-file">3. Ford.java</p>
+
+<pre class="ep-code"><code>package com.niufish.pattern.factoryMethod;
 
 public class Ford implements Car {
 
@@ -90,11 +90,11 @@ public class Ford implements Car {
     public void drive() {
         System.out.println("驾驶 Ford 汽车行驶中...");
     }
-}
-```
+}</code></pre>
 
-```java title=Benz.java
-package com.niufish.pattern.factoryMethod;
+<p class="ep-file">4. Benz.java</p>
+
+<pre class="ep-code"><code>package com.niufish.pattern.factoryMethod;
 
 public class Benz implements Car {
 
@@ -105,33 +105,33 @@ public class Benz implements Car {
     public void drive() {
         System.out.println("驾驶 Benz 汽车行驶中...");
     }
-}
-```
+}</code></pre>
 
-```java title=FordFactory.java
-package com.niufish.pattern.factoryMethod;
+<p class="ep-file">5. FordFactory.java</p>
+
+<pre class="ep-code"><code>package com.niufish.pattern.factoryMethod;
 
 public class FordFactory implements CarFactory {
 
     public Car factory() {
         return new Ford();
     }
-}
-```
+}</code></pre>
 
-```java title=BenzFactory.java
-package com.niufish.pattern.factoryMethod;
+<p class="ep-file">6. BenzFactory.java</p>
+
+<pre class="ep-code"><code>package com.niufish.pattern.factoryMethod;
 
 public class BenzFactory implements CarFactory {
 
     public Car factory() {
         return new Benz();
     }
-}
-```
+}</code></pre>
 
-```java title=Client.java
-package com.niufish.pattern.factoryMethod;
+<p class="ep-file">7. Client.java</p>
+
+<pre class="ep-code"><code>package com.niufish.pattern.factoryMethod;
 
 public class Client {
 
@@ -144,8 +144,7 @@ public class Client {
         Car benz = benzFactory.factory();
         benz.drive();
     }
-}
-```
+}</code></pre>
 
 </div>
 
@@ -316,9 +315,9 @@ public class Client {
 <text x="410" y="370" text-anchor="middle" class="ep-sub">新增 BMW/BMWFactory 与 Audi/AudiFactory 成对扩展，原有 6 个类零修改</text>
 </svg></div>
 <div class="ep-ans-head">【标准答案（Java 完整实现）】</div>
+<p class="ep-file">1. BMW.java</p>
 
-```java title=BMW.java
-package com.niufish.pattern.factoryMethod;
+<pre class="ep-code"><code>package com.niufish.pattern.factoryMethod;
 
 public class BMW implements Car {
 
@@ -329,22 +328,22 @@ public class BMW implements Car {
     public void drive() {
         System.out.println("驾驶 BMW 汽车行驶中...");
     }
-}
-```
+}</code></pre>
 
-```java title=BMWFactory.java
-package com.niufish.pattern.factoryMethod;
+<p class="ep-file">2. BMWFactory.java</p>
+
+<pre class="ep-code"><code>package com.niufish.pattern.factoryMethod;
 
 public class BMWFactory implements CarFactory {
 
     public Car factory() {
         return new BMW();
     }
-}
-```
+}</code></pre>
 
-```java title=Audi.java
-package com.niufish.pattern.factoryMethod;
+<p class="ep-file">3. Audi.java</p>
+
+<pre class="ep-code"><code>package com.niufish.pattern.factoryMethod;
 
 public class Audi implements Car {
 
@@ -355,22 +354,22 @@ public class Audi implements Car {
     public void drive() {
         System.out.println("驾驶 Audi 汽车行驶中...");
     }
-}
-```
+}</code></pre>
 
-```java title=AudiFactory.java
-package com.niufish.pattern.factoryMethod;
+<p class="ep-file">4. AudiFactory.java</p>
+
+<pre class="ep-code"><code>package com.niufish.pattern.factoryMethod;
 
 public class AudiFactory implements CarFactory {
 
     public Car factory() {
         return new Audi();
     }
-}
-```
+}</code></pre>
 
-```java title=Client.java
-package com.niufish.pattern.factoryMethod;
+<p class="ep-file">5. Client.java</p>
+
+<pre class="ep-code"><code>package com.niufish.pattern.factoryMethod;
 
 public class Client {
 
@@ -382,13 +381,12 @@ public class Client {
             new AudiFactory()
         };
 
-        for (int i = 0; i < factories.length; i++) {
+        for (int i = 0; i &lt; factories.length; i++) {
             Car car = factories[i].factory();
             car.drive();
         }
     }
-}
-```
+}</code></pre>
 
 <p class="ep-foot">注：本变体直接复用例题 1 的 <code>Car.java</code>、<code>CarFactory.java</code>、<code>Ford.java</code>、<code>Benz.java</code>、<code>FordFactory.java</code>、<code>BenzFactory.java</code>，原有类一行无需修改。</p>
 </div>

@@ -38,9 +38,9 @@ tags:
 <text x="592" y="210" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111111">creates</text>
 </svg></div>
 <div class="ep-ans-head">【标准答案（Java 完整实现）】</div>
+<p class="ep-file">1. Singleton.java</p>
 
-```java title=Singleton.java
-package com.niufish.pattern.singleton;
+<pre class="ep-code"><code>package com.niufish.pattern.singleton;
 
 public class Singleton {
 
@@ -56,11 +56,11 @@ public class Singleton {
         }
         return _uniqueInstance;
     }
-}
-```
+}</code></pre>
 
-```java title=RegSingleton.java
-package com.niufish.pattern.singleton;
+<p class="ep-file">2. RegSingleton.java</p>
+
+<pre class="ep-code"><code>package com.niufish.pattern.singleton;
 
 import java.util.HashMap;
 
@@ -86,11 +86,11 @@ public class RegSingleton {
         return (RegSingleton) _registry.get(name);
     }
 
-}
-```
+}</code></pre>
 
-```java title=RegSingletonChild.java
-package com.niufish.pattern.singleton;
+<p class="ep-file">3. RegSingletonChild.java</p>
+
+<pre class="ep-code"><code>package com.niufish.pattern.singleton;
 
 public class RegSingletonChild extends RegSingleton {
 
@@ -102,11 +102,11 @@ public class RegSingletonChild extends RegSingleton {
         return (RegSingletonChild) RegSingleton.getInstance("com.niufish.pattern.singleton.RegSingletonChild");
     }
 
-}
-```
+}</code></pre>
 
-```java title=Client.java
-package com.niufish.pattern.singleton;
+<p class="ep-file">4. Client.java</p>
+
+<pre class="ep-code"><code>package com.niufish.pattern.singleton;
 
 public class Client {
 
@@ -124,8 +124,7 @@ public class Client {
     private static void line() {
         System.out.println("-------------------");
     }
-}
-```
+}</code></pre>
 
 </div>
 

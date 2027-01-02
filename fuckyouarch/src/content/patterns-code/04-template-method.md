@@ -30,9 +30,9 @@ tags: ["Java", "重点"]
 <line x1="230" y1="172" x2="230" y2="126" stroke="#111111" stroke-width="1.5" marker-end="url(#tm18-ext)"/>
 </svg></div>
 <div class="ep-ans-head">【标准答案（Java 完整实现）】</div>
+<p class="ep-file">1. Template.java</p>
 
-```java title=Template.java
-package com.niufish.pattern.templateMethod;
+<pre class="ep-code"><code>package com.niufish.pattern.templateMethod;
 
 public abstract class Template {
 
@@ -52,11 +52,11 @@ public abstract class Template {
         useCamera(_type);
         finishPhoto(_type);
     }
-}
-```
+}</code></pre>
 
-```java title=SonyCamera.java
-package com.niufish.pattern.templateMethod;
+<p class="ep-file">2. SonyCamera.java</p>
+
+<pre class="ep-code"><code>package com.niufish.pattern.templateMethod;
 
 public class SonyCamera extends Template {
 
@@ -67,11 +67,11 @@ public class SonyCamera extends Template {
     protected void useCamera(String type) {
         System.out.println("Sony 相机 [" + type + "] 正在高速对焦并按下快门...");
     }
-}
-```
+}</code></pre>
 
-```java title=NikonCamera.java
-package com.niufish.pattern.templateMethod;
+<p class="ep-file">3. NikonCamera.java</p>
+
+<pre class="ep-code"><code>package com.niufish.pattern.templateMethod;
 
 public class NikonCamera extends Template {
 
@@ -82,11 +82,11 @@ public class NikonCamera extends Template {
     protected void useCamera(String type) {
         System.out.println("Nikon 相机 [" + type + "] 正在光学取景并按下快门...");
     }
-}
-```
+}</code></pre>
 
-```java title=Client.java
-package com.niufish.pattern.templateMethod;
+<p class="ep-file">4. Client.java</p>
+
+<pre class="ep-code"><code>package com.niufish.pattern.templateMethod;
 
 public class Client {
 
@@ -97,8 +97,7 @@ public class Client {
         Template nikon = new NikonCamera("Nikon Z8");
         nikon.photo();
     }
-}
-```
+}</code></pre>
 
 </div>
 

@@ -51,9 +51,9 @@ tags:
 <text x="350" y="342" text-anchor="middle" font-size="12" fill="#111111">图 8-19 观察者设计模式（教材 P209）</text>
 </svg></div>
 <div class="ep-ans-head">【标准答案（Java 完整实现）】</div>
+<p class="ep-file">1. ConcreteSubject.java</p>
 
-```java title=ConcreteSubject.java
-package com.niufish.pattern.observer;
+<pre class="ep-code"><code>package com.niufish.pattern.observer;
 
 import java.util.Observable;
 
@@ -72,11 +72,11 @@ public class ConcreteSubject extends Observable {
         }
         notifyObservers();
     }
-}
-```
+}</code></pre>
 
-```java title=ConcreteObserver.java
-package com.niufish.pattern.observer;
+<p class="ep-file">2. ConcreteObserver.java</p>
+
+<pre class="ep-code"><code>package com.niufish.pattern.observer;
 
 import java.util.Observable;
 import java.util.Observer;
@@ -91,11 +91,11 @@ public class ConcreteObserver implements Observer {
         System.out.println("Data has been changed to:" + ((ConcreteSubject) o).getData());
     }
 
-}
-```
+}</code></pre>
 
-```java title=Client.java
-package com.niufish.pattern.observer;
+<p class="ep-file">3. Client.java</p>
+
+<pre class="ep-code"><code>package com.niufish.pattern.observer;
 
 public class Client {
 
@@ -104,8 +104,7 @@ public class Client {
         ConcreteObserver co = new ConcreteObserver(cs);
         cs.setData("hello");
     }
-}
-```
+}</code></pre>
 
 </div>
 

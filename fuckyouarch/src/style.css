@@ -233,129 +233,37 @@
   color: #333333 !important;
 }
 
-/* 试卷内的代码块：与题目连成一体的白底黑字 + 官方 Java 顶栏 + 亮色 Java 语法高亮 */
-.article .exam-paper .code-block,
-.article .exam-paper .code-block.is-java {
-  margin: 0.6rem 0 !important;
-  border: 1px solid #333333 !important;
-  border-radius: 4px !important;
-  background: #ffffff !important;
-  overflow: hidden;
-}
-
-.article .exam-paper .code-block .code-header,
-.article .exam-paper .code-block.is-java .code-header {
-  background: #f4f4f4 !important;
-  background-image: none !important;
-  border-bottom: 1px solid #cccccc !important;
-  padding: 0.32rem 0.65rem !important;
-  min-height: 2rem;
-}
-
-.article .exam-paper .code-block .code-lang-icon {
-  color: #111111 !important;
-}
-
-.article .exam-paper .code-block .code-lang-icon.is-java {
-  width: 1.25rem;
-  height: 1.25rem;
-}
-
-.article .exam-paper .code-block .code-lang-badge,
-.article .exam-paper .code-block .code-lang-badge.is-java {
-  background: #ffffff !important;
-  border: 1px solid #333333 !important;
-  color: #111111 !important;
-  font-weight: 700;
-}
-
-.article .exam-paper .code-block .code-filename {
-  color: #111111 !important;
-  font-weight: 650;
-}
-
-.article .exam-paper .code-block .code-action-btn {
-  background: #ffffff !important;
-  border: 1px solid #777777 !important;
-  color: #111111 !important;
-}
-
-.article .exam-paper .code-block .code-action-btn:hover {
-  background: #e8e8e8 !important;
+/* 试卷内的纯文本答案代码：无代码块外壳、无顶栏、无图标、无高亮，纯白底黑字 */
+.article .exam-paper .ep-file {
+  margin: 0.8rem 0 0.15rem !important;
+  font-family: var(--font-mono) !important;
+  font-size: calc(13px * var(--font-scale, 1)) !important;
+  font-weight: 700 !important;
   color: #000000 !important;
 }
 
-.article .exam-paper .code-block .code-action-btn.is-active {
-  background: #e5e5e5 !important;
-  border-color: #111111 !important;
-  color: #000000 !important;
-}
-
-.article .exam-paper .code-block .code-action-btn.is-done {
-  background: #f0fdf4 !important;
-  border-color: #15803d !important;
-  color: #15803d !important;
-}
-
-.article .exam-paper pre {
-  margin: 0 !important;
-  padding: 0.65rem 0.9rem !important;
-  background: #ffffff !important;
+.article .exam-paper pre,
+.article .exam-paper pre.ep-code {
+  margin: 0 0 0.5rem !important;
+  padding: 0.1rem 0 0.15rem 1.1rem !important;
+  background: transparent !important;
   color: #111111 !important;
   border: 0 !important;
   border-radius: 0 !important;
   font-family: var(--font-mono) !important;
   font-size: calc(13px * var(--font-scale, 1)) !important;
   line-height: 1.55 !important;
+  overflow-x: auto;
 }
 
 .article .exam-paper pre code,
-.article .exam-paper pre code.language-java {
+.article .exam-paper pre.ep-code code {
   background: transparent !important;
   color: #111111 !important;
   border: 0 !important;
   padding: 0 !important;
-  font-family: var(--font-mono) !important;
-}
-
-/* 白底试卷专用的高对比亮色 Java 语法高亮 */
-.article .exam-paper pre code.language-java .hljs-keyword {
-  color: #0033b3 !important;
-  font-weight: 700;
-}
-.article .exam-paper pre code.language-java .hljs-title,
-.article .exam-paper pre code.language-java .hljs-title.class_,
-.article .exam-paper pre code.language-java .hljs-title.class_.inherited__ {
-  color: #111111 !important;
-  font-weight: 700;
-}
-.article .exam-paper pre code.language-java .hljs-title.function_ {
-  color: #4c1d95 !important;
-}
-.article .exam-paper pre code.language-java .hljs-type,
-.article .exam-paper pre code.language-java .hljs-built_in {
-  color: #0f4c81 !important;
-}
-.article .exam-paper pre code.language-java .hljs-string {
-  color: #067d17 !important;
-}
-.article .exam-paper pre code.language-java .hljs-number {
-  color: #1750eb !important;
-}
-.article .exam-paper pre code.language-java .hljs-literal,
-.article .exam-paper pre code.language-java .hljs-variable.language_ {
-  color: #9f1239 !important;
-  font-weight: 600;
-}
-.article .exam-paper pre code.language-java .hljs-meta,
-.article .exam-paper pre code.language-java .hljs-doctag {
-  color: #9a3412 !important;
-}
-.article .exam-paper pre code.language-java .hljs-params {
-  color: #111111 !important;
-}
-.article .exam-paper pre code.language-java .hljs-comment {
-  color: #555555 !important;
+  font-family: inherit !important;
+  font-size: inherit !important;
 }
 
 .article .exam-paper .ep-table-wrap {

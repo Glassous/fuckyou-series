@@ -62,25 +62,25 @@ tags: ["超重要", "Java", "重点"]
 <polyline points="402,368 402,142 384,142" fill="none" stroke="#111111" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#af12-dep)"/>
 </svg></div>
 <div class="ep-ans-head">【标准答案（Java 完整实现）】</div>
+<p class="ep-file">1. ToolKit.java</p>
 
-```java title=ToolKit.java
-package com.niufish.pattern.abstractFactory;
+<pre class="ep-code"><code>package com.niufish.pattern.abstractFactory;
 
 public interface ToolKit {
     String getInfo();
-}
-```
+}</code></pre>
 
-```java title=DB.java
-package com.niufish.pattern.abstractFactory;
+<p class="ep-file">2. DB.java</p>
+
+<pre class="ep-code"><code>package com.niufish.pattern.abstractFactory;
 
 public interface DB {
     String getInfo();
-}
-```
+}</code></pre>
 
-```java title=VisualStudio.java
-package com.niufish.pattern.abstractFactory;
+<p class="ep-file">3. VisualStudio.java</p>
+
+<pre class="ep-code"><code>package com.niufish.pattern.abstractFactory;
 
 public class VisualStudio implements ToolKit {
 
@@ -91,11 +91,11 @@ public class VisualStudio implements ToolKit {
     public String toString() {
         return "VisualStudio";
     }
-}
-```
+}</code></pre>
 
-```java title=WebSphereStudio.java
-package com.niufish.pattern.abstractFactory;
+<p class="ep-file">4. WebSphereStudio.java</p>
+
+<pre class="ep-code"><code>package com.niufish.pattern.abstractFactory;
 
 public class WebSphereStudio implements ToolKit {
 
@@ -106,11 +106,11 @@ public class WebSphereStudio implements ToolKit {
     public String toString() {
         return "WebSphereStudio";
     }
-}
-```
+}</code></pre>
 
-```java title=SQLServer.java
-package com.niufish.pattern.abstractFactory;
+<p class="ep-file">5. SQLServer.java</p>
+
+<pre class="ep-code"><code>package com.niufish.pattern.abstractFactory;
 
 public class SQLServer implements DB {
 
@@ -121,11 +121,11 @@ public class SQLServer implements DB {
     public String toString() {
         return "SQLServer";
     }
-}
-```
+}</code></pre>
 
-```java title=DB2.java
-package com.niufish.pattern.abstractFactory;
+<p class="ep-file">6. DB2.java</p>
+
+<pre class="ep-code"><code>package com.niufish.pattern.abstractFactory;
 
 public class DB2 implements DB {
 
@@ -136,20 +136,20 @@ public class DB2 implements DB {
     public String toString() {
         return "DB2";
     }
-}
-```
+}</code></pre>
 
-```java title=Enterprise.java
-package com.niufish.pattern.abstractFactory;
+<p class="ep-file">7. Enterprise.java</p>
+
+<pre class="ep-code"><code>package com.niufish.pattern.abstractFactory;
 
 public interface Enterprise {
     ToolKit createToolKit();
     DB createDB();
-}
-```
+}</code></pre>
 
-```java title=Microsoft.java
-package com.niufish.pattern.abstractFactory;
+<p class="ep-file">8. Microsoft.java</p>
+
+<pre class="ep-code"><code>package com.niufish.pattern.abstractFactory;
 
 public class Microsoft implements Enterprise {
 
@@ -160,11 +160,11 @@ public class Microsoft implements Enterprise {
     public DB createDB() {
         return new SQLServer();
     }
-}
-```
+}</code></pre>
 
-```java title=IBM.java
-package com.niufish.pattern.abstractFactory;
+<p class="ep-file">9. IBM.java</p>
+
+<pre class="ep-code"><code>package com.niufish.pattern.abstractFactory;
 
 public class IBM implements Enterprise {
 
@@ -175,11 +175,11 @@ public class IBM implements Enterprise {
     public DB createDB() {
         return new DB2();
     }
-}
-```
+}</code></pre>
 
-```java title=Client.java
-package com.niufish.pattern.abstractFactory;
+<p class="ep-file">10. Client.java</p>
+
+<pre class="ep-code"><code>package com.niufish.pattern.abstractFactory;
 
 public class Client {
 
@@ -194,8 +194,7 @@ public class Client {
         DB db2 = factory.createDB();
         System.out.println(tk2.getInfo() + " + " + db2.getInfo());
     }
-}
-```
+}</code></pre>
 
 </div>
 
@@ -389,9 +388,9 @@ IBM WebSphereStudio + IBM DB2
 <text x="453" y="417" text-anchor="middle" class="ep-sub">Microsoft→VisualStudio+SQLServer；Oracle(新增)→JDeveloper+OracleDB；IBM→WebSphereStudio+DB2</text>
 </svg></div>
 <div class="ep-ans-head">【标准答案（Java 完整实现）】</div>
+<p class="ep-file">1. JDeveloper.java</p>
 
-```java title=JDeveloper.java
-package com.niufish.pattern.abstractFactory;
+<pre class="ep-code"><code>package com.niufish.pattern.abstractFactory;
 
 public class JDeveloper implements ToolKit {
 
@@ -402,11 +401,11 @@ public class JDeveloper implements ToolKit {
     public String toString() {
         return "JDeveloper";
     }
-}
-```
+}</code></pre>
 
-```java title=OracleDB.java
-package com.niufish.pattern.abstractFactory;
+<p class="ep-file">2. OracleDB.java</p>
+
+<pre class="ep-code"><code>package com.niufish.pattern.abstractFactory;
 
 public class OracleDB implements DB {
 
@@ -417,11 +416,11 @@ public class OracleDB implements DB {
     public String toString() {
         return "OracleDB";
     }
-}
-```
+}</code></pre>
 
-```java title=Oracle.java
-package com.niufish.pattern.abstractFactory;
+<p class="ep-file">3. Oracle.java</p>
+
+<pre class="ep-code"><code>package com.niufish.pattern.abstractFactory;
 
 public class Oracle implements Enterprise {
 
@@ -432,11 +431,11 @@ public class Oracle implements Enterprise {
     public DB createDB() {
         return new OracleDB();
     }
-}
-```
+}</code></pre>
 
-```java title=Client.java
-package com.niufish.pattern.abstractFactory;
+<p class="ep-file">4. Client.java</p>
+
+<pre class="ep-code"><code>package com.niufish.pattern.abstractFactory;
 
 public class Client {
 
@@ -447,14 +446,13 @@ public class Client {
             new Oracle()
         };
 
-        for (int i = 0; i < factories.length; i++) {
+        for (int i = 0; i &lt; factories.length; i++) {
             ToolKit toolKit = factories[i].createToolKit();
             DB db = factories[i].createDB();
             System.out.println("产品族 " + (i + 1) + ": " + toolKit.getInfo() + " + " + db.getInfo());
         }
     }
-}
-```
+}</code></pre>
 
 <p class="ep-foot">注：本变体直接复用例题 1 的 <code>ToolKit.java</code>、<code>DB.java</code>、<code>VisualStudio.java</code>、<code>WebSphereStudio.java</code>、<code>SQLServer.java</code>、<code>DB2.java</code>、<code>Enterprise.java</code>、<code>Microsoft.java</code>、<code>IBM.java</code>，原有代码无需修改。</p>
 </div>
