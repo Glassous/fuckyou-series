@@ -114,3 +114,290 @@
   color: var(--ink-2);
   line-height: 1.5;
 }
+
+/* ───────────── 纯享版白底黑字答题纸（完全不接入项目主题 / 暗色模式） ───────────── */
+.article .exam-paper {
+  color-scheme: light !important;
+  margin: 1.4rem 0 1.25rem;
+  padding: 1.25rem 1.4rem;
+  background: #ffffff !important;
+  color: #111111 !important;
+  border: 1.5px solid #222222 !important;
+  border-radius: 6px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  font-family: 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'SimSun', sans-serif;
+  font-size: calc(14px * var(--font-scale, 1));
+  line-height: 1.65;
+}
+
+.article .exam-paper .ep-title {
+  margin: 0 0 0.75rem !important;
+  padding: 0 0 0.45rem !important;
+  border-bottom: 1.5px solid #111111 !important;
+  font-size: calc(15.5px * var(--font-scale, 1)) !important;
+  font-weight: 700 !important;
+  line-height: 1.4 !important;
+  color: #000000 !important;
+  background: transparent !important;
+}
+
+.article .exam-paper .ep-tag {
+  display: inline-block;
+  margin-right: 0.45rem;
+  padding: 0 0.45rem;
+  border: 1px solid #111111 !important;
+  background: #f2f2f2 !important;
+  color: #111111 !important;
+  font-size: calc(12px * var(--font-scale, 1));
+  font-weight: 700;
+  vertical-align: 1px;
+}
+
+.article .exam-paper .ep-sec {
+  margin: 0.85rem 0 0.35rem !important;
+  font-size: calc(14px * var(--font-scale, 1)) !important;
+  font-weight: 700 !important;
+  color: #000000 !important;
+}
+
+.article .exam-paper p {
+  margin: 0.4rem 0 !important;
+  color: #111111 !important;
+}
+
+.article .exam-paper strong {
+  color: #000000 !important;
+}
+
+.article .exam-paper ul,
+.article .exam-paper ol {
+  margin: 0.35rem 0 0.65rem 1.35rem !important;
+  padding: 0 !important;
+}
+
+.article .exam-paper li {
+  margin: 0.2rem 0 !important;
+  color: #111111 !important;
+}
+
+.article .exam-paper :not(pre) > code {
+  padding: 0 0.28rem !important;
+  border-radius: 2px !important;
+  background: #f5f5f5 !important;
+  color: #111111 !important;
+  border: 1px solid #cccccc !important;
+  font-family: var(--font-mono) !important;
+  font-size: calc(13px * var(--font-scale, 1)) !important;
+}
+
+.article .exam-paper .ep-ans-head {
+  margin: 0.95rem 0 0.55rem !important;
+  padding: 0.28rem 0.65rem !important;
+  background: #f2f2f2 !important;
+  color: #000000 !important;
+  border-left: 4px solid #111111 !important;
+  font-weight: 700 !important;
+  font-size: calc(14px * var(--font-scale, 1)) !important;
+}
+
+.article .exam-paper .ep-svg-box {
+  margin: 0.65rem 0;
+  padding: 0.65rem;
+  border: 1px solid #888888 !important;
+  background: #ffffff !important;
+  text-align: center;
+  overflow-x: auto;
+}
+
+.article .exam-paper .ep-svg-box svg {
+  display: inline-block;
+  max-width: 100%;
+  height: auto;
+  background: #ffffff !important;
+  border: 0 !important;
+}
+
+.article .exam-paper .ep-svg-box svg text {
+  fill: #111111 !important;
+  font-family: 'Consolas', 'Microsoft YaHei', sans-serif !important;
+}
+
+.article .exam-paper .ep-svg-box svg .ep-sub {
+  fill: #444444 !important;
+  font-size: 11px;
+}
+
+.article .exam-paper .ep-foot {
+  margin-top: 0.55rem !important;
+  font-size: calc(12.5px * var(--font-scale, 1)) !important;
+  color: #333333 !important;
+}
+
+/* 试卷内的代码块：与题目连成一体的白底黑字 + 官方 Java 顶栏 + 亮色 Java 语法高亮 */
+.article .exam-paper .code-block,
+.article .exam-paper .code-block.is-java {
+  margin: 0.6rem 0 !important;
+  border: 1px solid #333333 !important;
+  border-radius: 4px !important;
+  background: #ffffff !important;
+  overflow: hidden;
+}
+
+.article .exam-paper .code-block .code-header,
+.article .exam-paper .code-block.is-java .code-header {
+  background: #f4f4f4 !important;
+  background-image: none !important;
+  border-bottom: 1px solid #cccccc !important;
+  padding: 0.32rem 0.65rem !important;
+  min-height: 2rem;
+}
+
+.article .exam-paper .code-block .code-lang-icon {
+  color: #111111 !important;
+}
+
+.article .exam-paper .code-block .code-lang-icon.is-java {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.article .exam-paper .code-block .code-lang-badge,
+.article .exam-paper .code-block .code-lang-badge.is-java {
+  background: #ffffff !important;
+  border: 1px solid #333333 !important;
+  color: #111111 !important;
+  font-weight: 700;
+}
+
+.article .exam-paper .code-block .code-filename {
+  color: #111111 !important;
+  font-weight: 650;
+}
+
+.article .exam-paper .code-block .code-action-btn {
+  background: #ffffff !important;
+  border: 1px solid #777777 !important;
+  color: #111111 !important;
+}
+
+.article .exam-paper .code-block .code-action-btn:hover {
+  background: #e8e8e8 !important;
+  color: #000000 !important;
+}
+
+.article .exam-paper .code-block .code-action-btn.is-active {
+  background: #e5e5e5 !important;
+  border-color: #111111 !important;
+  color: #000000 !important;
+}
+
+.article .exam-paper .code-block .code-action-btn.is-done {
+  background: #f0fdf4 !important;
+  border-color: #15803d !important;
+  color: #15803d !important;
+}
+
+.article .exam-paper pre {
+  margin: 0 !important;
+  padding: 0.65rem 0.9rem !important;
+  background: #ffffff !important;
+  color: #111111 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  font-family: var(--font-mono) !important;
+  font-size: calc(13px * var(--font-scale, 1)) !important;
+  line-height: 1.55 !important;
+}
+
+.article .exam-paper pre code,
+.article .exam-paper pre code.language-java {
+  background: transparent !important;
+  color: #111111 !important;
+  border: 0 !important;
+  padding: 0 !important;
+  font-family: var(--font-mono) !important;
+}
+
+/* 白底试卷专用的高对比亮色 Java 语法高亮 */
+.article .exam-paper pre code.language-java .hljs-keyword {
+  color: #0033b3 !important;
+  font-weight: 700;
+}
+.article .exam-paper pre code.language-java .hljs-title,
+.article .exam-paper pre code.language-java .hljs-title.class_,
+.article .exam-paper pre code.language-java .hljs-title.class_.inherited__ {
+  color: #111111 !important;
+  font-weight: 700;
+}
+.article .exam-paper pre code.language-java .hljs-title.function_ {
+  color: #4c1d95 !important;
+}
+.article .exam-paper pre code.language-java .hljs-type,
+.article .exam-paper pre code.language-java .hljs-built_in {
+  color: #0f4c81 !important;
+}
+.article .exam-paper pre code.language-java .hljs-string {
+  color: #067d17 !important;
+}
+.article .exam-paper pre code.language-java .hljs-number {
+  color: #1750eb !important;
+}
+.article .exam-paper pre code.language-java .hljs-literal,
+.article .exam-paper pre code.language-java .hljs-variable.language_ {
+  color: #9f1239 !important;
+  font-weight: 600;
+}
+.article .exam-paper pre code.language-java .hljs-meta,
+.article .exam-paper pre code.language-java .hljs-doctag {
+  color: #9a3412 !important;
+}
+.article .exam-paper pre code.language-java .hljs-params {
+  color: #111111 !important;
+}
+.article .exam-paper pre code.language-java .hljs-comment {
+  color: #555555 !important;
+}
+
+.article .exam-paper .ep-table-wrap {
+  margin: 0.55rem 0 0.75rem;
+  overflow-x: auto;
+  background: #ffffff !important;
+}
+
+.article .exam-paper table {
+  width: 100%;
+  border-collapse: collapse !important;
+  margin: 0 !important;
+  background: #ffffff !important;
+  border: 1px solid #222222 !important;
+  font-size: calc(13px * var(--font-scale, 1)) !important;
+  line-height: 1.45 !important;
+}
+
+.article .exam-paper thead th,
+.article .exam-paper tbody th {
+  background: #efefef !important;
+  color: #000000 !important;
+  font-weight: 700 !important;
+  border: 1px solid #333333 !important;
+  padding: 0.42rem 0.55rem !important;
+  text-align: center !important;
+  vertical-align: middle !important;
+}
+
+.article .exam-paper td {
+  background: #ffffff !important;
+  color: #111111 !important;
+  border: 1px solid #555555 !important;
+  padding: 0.38rem 0.55rem !important;
+  text-align: left;
+  vertical-align: middle;
+}
+
+@media (max-width: 640px) {
+  .article .exam-paper {
+    padding: 0.9rem 0.85rem;
+    font-size: calc(13px * var(--font-scale, 1));
+  }
+}
+

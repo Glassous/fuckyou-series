@@ -1,231 +1,92 @@
 ---
 title: 01 · 工厂方法模式（Factory Method）
-desc: 头号压轴必考：原书图 8-9/8-10 汽车工厂标准版 + 4 工厂变体实战 + 完整 Client.java 与 5 个采分点拆解
+desc: 头号压轴必考：纯享版白底黑字试卷（原书图 8-10 汽车工厂标准版 + 4 工厂变体完整零注释 Java 实现）与下方通用结构图 8-9 / 采分点解析
 order: 1
 tags: ["超重要", "Java", "重点"]
 ---
 
-> **考情定位**：创建型模式 · **P0 头号压轴重点**（教材 P195–P197，图 8-9 / 图 8-10）。
-> **核心定义**：定义一个用于创建对象的接口或者抽象类，让实现该接口的类或者抽象类的子类具体决定实例化哪一个产品类。针对**一个产品等级结构**。
+## 例题 1：汽车工厂标准版（教材图 8-10 · 2 工厂）
 
----
-
-## 一、原书标准结构图与示例图（严格还原教材）
-
-<div class="arch-diagram-card">
-  <div class="arch-diagram-title">
-    <span>图 8-9 工厂方法设计模式（标准结构图，P195）</span>
-    <span class="arch-badge-super" style="padding:2px 8px;border-radius:999px;font-size:11px;border:1px solid;">必背结构</span>
-  </div>
-  <div class="arch-diagram-svg-wrap">
-    <svg viewBox="0 0 600 280" width="560" height="260" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, sans-serif">
-      <defs>
-        <marker id="fm-impl" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto">
-          <polygon points="0,1 11,6 0,11" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
-        </marker>
-        <marker id="fm-dep" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
-          <polyline points="1,1 9,5 1,9" fill="none" stroke="#1e293b" stroke-width="1.4"/>
-        </marker>
-      </defs>
-      <!-- Product interface -->
-      <rect x="60" y="30" width="160" height="72" fill="#f8fafc" stroke="#1e293b" stroke-width="1.5"/>
-      <line x1="60" y1="68" x2="220" y2="68" stroke="#1e293b" stroke-width="1.2"/>
-      <line x1="60" y1="84" x2="220" y2="84" stroke="#1e293b" stroke-width="1.2"/>
-      <text x="140" y="47" text-anchor="middle" font-size="11" fill="#475569">&laquo;接口&raquo;</text>
-      <text x="140" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Product</text>
-      <!-- Creator interface -->
-      <rect x="350" y="30" width="190" height="82" fill="#f8fafc" stroke="#1e293b" stroke-width="1.5"/>
-      <line x1="350" y1="68" x2="540" y2="68" stroke="#1e293b" stroke-width="1.2"/>
-      <line x1="350" y1="82" x2="540" y2="82" stroke="#1e293b" stroke-width="1.2"/>
-      <text x="445" y="47" text-anchor="middle" font-size="11" fill="#475569">&laquo;接口&raquo;</text>
-      <text x="445" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Creator</text>
-      <text x="362" y="100" font-size="12" fill="#0f172a">+FactoryMethod()</text>
-      <!-- ConcreteProduct -->
-      <rect x="60" y="185" width="160" height="62" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
-      <line x1="60" y1="213" x2="220" y2="213" stroke="#1e293b" stroke-width="1.2"/>
-      <line x1="60" y1="229" x2="220" y2="229" stroke="#1e293b" stroke-width="1.2"/>
-      <text x="140" y="204" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">ConcreteProduct</text>
-      <!-- ConcreteCreator -->
-      <rect x="350" y="180" width="190" height="72" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
-      <line x1="350" y1="208" x2="540" y2="208" stroke="#1e293b" stroke-width="1.2"/>
-      <line x1="350" y1="222" x2="540" y2="222" stroke="#1e293b" stroke-width="1.2"/>
-      <text x="445" y="199" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">ConcreteCreator</text>
-      <text x="362" y="240" font-size="12" fill="#0f172a">+FactoryMethod()</text>
-      <!-- Implements lines -->
-      <line x1="140" y1="185" x2="140" y2="103" stroke="#1e293b" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#fm-impl)"/>
-      <line x1="445" y1="180" x2="445" y2="113" stroke="#1e293b" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#fm-impl)"/>
-      <!-- Dependency line -->
-      <line x1="350" y1="216" x2="222" y2="216" stroke="#1e293b" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#fm-dep)"/>
-    </svg>
-  </div>
-  <div class="arch-diagram-note">2×2 网格布局：虚线空心三角表示<strong>实现</strong>接口，虚线开口箭头表示<strong>依赖（创建）</strong>具体产品</div>
-</div>
-
-<div class="arch-diagram-card">
-  <div class="arch-diagram-title">
-    <span>图 8-10 工厂方法设计模式示例（汽车工厂，P196）</span>
-    <span class="arch-badge-key" style="padding:2px 8px;border-radius:999px;font-size:11px;border:1px solid;">原书示例</span>
-  </div>
-  <div class="arch-diagram-svg-wrap">
-    <svg viewBox="0 0 760 350" width="720" height="330" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, sans-serif">
-      <defs>
-        <marker id="fm2-impl" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto">
-          <polygon points="0,1 11,6 0,11" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
-        </marker>
-        <marker id="fm2-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
-          <polyline points="1,1 9,5 1,9" fill="none" stroke="#1e293b" stroke-width="1.4"/>
-        </marker>
-      </defs>
-      <!-- Top row: Car -->
-      <rect x="40" y="34" width="140" height="72" fill="#f8fafc" stroke="#1e293b" stroke-width="1.5"/>
-      <line x1="40" y1="70" x2="180" y2="70" stroke="#1e293b" stroke-width="1.2"/>
-      <line x1="40" y1="86" x2="180" y2="86" stroke="#1e293b" stroke-width="1.2"/>
-      <text x="110" y="50" text-anchor="middle" font-size="11" fill="#475569">&laquo;接口&raquo;</text>
-      <text x="110" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Car</text>
-      <!-- Top row: Client -->
-      <rect x="260" y="20" width="230" height="118" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
-      <line x1="260" y1="48" x2="490" y2="48" stroke="#d97706" stroke-width="1.2"/>
-      <line x1="260" y1="112" x2="490" y2="112" stroke="#d97706" stroke-width="1.2"/>
-      <text x="375" y="39" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Client</text>
-      <text x="272" y="65" font-size="11.5" fill="#1e293b">-ford : Car</text>
-      <text x="272" y="80" font-size="11.5" fill="#1e293b">-benz : Car</text>
-      <text x="272" y="95" font-size="11.5" fill="#1e293b">-fordFactory : CarFactory</text>
-      <text x="272" y="108" font-size="11.5" fill="#1e293b">-benzFactory : CarFactory</text>
-      <text x="272" y="129" font-size="11.5" fill="#0f172a">+main() : void</text>
-      <!-- Top row: CarFactory -->
-      <rect x="560" y="30" width="165" height="82" fill="#f8fafc" stroke="#1e293b" stroke-width="1.5"/>
-      <line x1="560" y1="68" x2="725" y2="68" stroke="#1e293b" stroke-width="1.2"/>
-      <line x1="560" y1="82" x2="725" y2="82" stroke="#1e293b" stroke-width="1.2"/>
-      <text x="642" y="47" text-anchor="middle" font-size="11" fill="#475569">&laquo;接口&raquo;</text>
-      <text x="642" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">CarFactory</text>
-      <text x="572" y="100" font-size="12" fill="#0f172a">+Factory() : Car</text>
-      <!-- Associations from Client -->
-      <line x1="260" y1="70" x2="182" y2="70" stroke="#1e293b" stroke-width="1.4" marker-end="url(#fm2-arrow)"/>
-      <line x1="490" y1="70" x2="558" y2="70" stroke="#1e293b" stroke-width="1.4" marker-end="url(#fm2-arrow)"/>
-      <!-- Bottom row: Benz, Ford, FordFactory, BenzFactory -->
-      <rect x="24" y="210" width="120" height="58" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
-      <line x1="24" y1="238" x2="144" y2="238" stroke="#1e293b" stroke-width="1.2"/>
-      <text x="84" y="229" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Benz</text>
-      <rect x="176" y="210" width="120" height="58" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
-      <line x1="176" y1="238" x2="296" y2="238" stroke="#1e293b" stroke-width="1.2"/>
-      <text x="236" y="229" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Ford</text>
-      <rect x="415" y="205" width="145" height="68" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
-      <line x1="415" y1="232" x2="560" y2="232" stroke="#1e293b" stroke-width="1.2"/>
-      <line x1="415" y1="245" x2="560" y2="245" stroke="#1e293b" stroke-width="1.2"/>
-      <text x="487" y="223" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">FordFactory</text>
-      <text x="427" y="263" font-size="11.5" fill="#0f172a">+Factory() : Car</text>
-      <rect x="590" y="205" width="145" height="68" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
-      <line x1="590" y1="232" x2="735" y2="232" stroke="#1e293b" stroke-width="1.2"/>
-      <line x1="590" y1="245" x2="735" y2="245" stroke="#1e293b" stroke-width="1.2"/>
-      <text x="662" y="223" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">BenzFactory</text>
-      <text x="602" y="263" font-size="11.5" fill="#0f172a">+Factory() : Car</text>
-      <!-- Realization lines -->
-      <polyline points="84,210 84,158 110,158 110,108" fill="none" stroke="#1e293b" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#fm2-impl)"/>
-      <polyline points="236,210 236,158 110,158 110,108" fill="none" stroke="#1e293b" stroke-width="1.4" stroke-dasharray="6,4"/>
-      <polyline points="487,205 487,158 642,158 642,114" fill="none" stroke="#1e293b" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#fm2-impl)"/>
-      <polyline points="662,205 662,158 642,158 642,114" fill="none" stroke="#1e293b" stroke-width="1.4" stroke-dasharray="6,4"/>
-      <!-- Dependency polylines at bottom -->
-      <polyline points="487,273 487,298 236,298 236,270" fill="none" stroke="#1e293b" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#fm2-arrow)"/>
-      <polyline points="662,273 662,324 84,324 84,270" fill="none" stroke="#1e293b" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#fm2-arrow)"/>
-    </svg>
-  </div>
-  <div class="arch-diagram-note">注：教材图 8-10 中工厂方法写作大写 <code>+Factory() : Car</code>，P196 代码中写作小写 <code>factory()</code>，答题时接口与实现类保持大小写一致即可。</div>
-</div>
-
----
-
-## 二、原书案例题干
-
-> 某汽车制造系统需要生产不同品牌的汽车（如福特 `Ford`、奔驰 `Benz`）。请使用**工厂方法模式**设计该系统，使得新增汽车品牌时无需修改原有工厂代码和客户端核心调度逻辑，只需扩展对应的具体产品类与具体工厂类，符合开闭原则（OCP）。请画出 UML 类图并给出包含 `Client` 客户端类的完整 Java 实现。
-
----
-
-## 三、完整标准版 Java 实现（2 个工厂：`Ford` / `Benz`）
-
-严格遵循 `com.niufish.pattern.factoryMethod` 编码规范，每个角色独立一个类文件：
+<div class="exam-paper">
+<div class="ep-title"><span class="ep-tag">例题 1</span>工厂方法模式 —— 汽车工厂标准版（教材图 8-10，P196）</div>
+<p><strong>【题目】</strong>某汽车制造系统需要生产不同品牌的汽车（如福特 <code>Ford</code>、奔驰 <code>Benz</code>）。请使用<strong>工厂方法模式</strong>设计该系统，使得新增汽车品牌时无需修改原有工厂代码和客户端核心调度逻辑，只需扩展对应的具体产品类与具体工厂类，符合开闭原则（OCP）。请画出 UML 类图并给出包含 <code>Client</code> 客户端类的完整 Java 实现。</p>
+<div class="ep-svg-box"><svg viewBox="0 0 760 350" width="720" height="330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="图 8-10 工厂方法设计模式示例（汽车工厂）">
+<defs>
+<marker id="fm10-impl" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto"><polygon points="0,1 11,6 0,11" fill="#ffffff" stroke="#111111" stroke-width="1.4"/></marker>
+<marker id="fm10-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><polyline points="1,1 9,5 1,9" fill="none" stroke="#111111" stroke-width="1.4"/></marker>
+</defs>
+<rect x="40" y="34" width="140" height="72" fill="#f5f5f5" stroke="#111111" stroke-width="1.5"/>
+<line x1="40" y1="70" x2="180" y2="70" stroke="#111111" stroke-width="1.2"/>
+<line x1="40" y1="86" x2="180" y2="86" stroke="#111111" stroke-width="1.2"/>
+<text x="110" y="50" text-anchor="middle" font-size="11" fill="#111111">&laquo;接口&raquo;</text>
+<text x="110" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#111111">Car</text>
+<rect x="260" y="20" width="230" height="118" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<line x1="260" y1="48" x2="490" y2="48" stroke="#111111" stroke-width="1.2"/>
+<line x1="260" y1="112" x2="490" y2="112" stroke="#111111" stroke-width="1.2"/>
+<text x="375" y="39" text-anchor="middle" font-size="13" font-weight="700" fill="#111111">Client</text>
+<text x="272" y="65" font-size="11.5" fill="#111111">-ford : Car</text>
+<text x="272" y="80" font-size="11.5" fill="#111111">-benz : Car</text>
+<text x="272" y="95" font-size="11.5" fill="#111111">-fordFactory : CarFactory</text>
+<text x="272" y="108" font-size="11.5" fill="#111111">-benzFactory : CarFactory</text>
+<text x="272" y="129" font-size="11.5" fill="#111111">+main() : void</text>
+<rect x="560" y="30" width="165" height="82" fill="#f5f5f5" stroke="#111111" stroke-width="1.5"/>
+<line x1="560" y1="68" x2="725" y2="68" stroke="#111111" stroke-width="1.2"/>
+<line x1="560" y1="82" x2="725" y2="82" stroke="#111111" stroke-width="1.2"/>
+<text x="642" y="47" text-anchor="middle" font-size="11" fill="#111111">&laquo;接口&raquo;</text>
+<text x="642" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#111111">CarFactory</text>
+<text x="572" y="100" font-size="12" fill="#111111">+Factory() : Car</text>
+<line x1="260" y1="70" x2="182" y2="70" stroke="#111111" stroke-width="1.4" marker-end="url(#fm10-arrow)"/>
+<line x1="490" y1="70" x2="558" y2="70" stroke="#111111" stroke-width="1.4" marker-end="url(#fm10-arrow)"/>
+<rect x="24" y="210" width="120" height="58" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<line x1="24" y1="238" x2="144" y2="238" stroke="#111111" stroke-width="1.2"/>
+<text x="84" y="229" text-anchor="middle" font-size="13" font-weight="700" fill="#111111">Benz</text>
+<rect x="176" y="210" width="120" height="58" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<line x1="176" y1="238" x2="296" y2="238" stroke="#111111" stroke-width="1.2"/>
+<text x="236" y="229" text-anchor="middle" font-size="13" font-weight="700" fill="#111111">Ford</text>
+<rect x="415" y="205" width="145" height="68" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<line x1="415" y1="232" x2="560" y2="232" stroke="#111111" stroke-width="1.2"/>
+<line x1="415" y1="245" x2="560" y2="245" stroke="#111111" stroke-width="1.2"/>
+<text x="487" y="223" text-anchor="middle" font-size="13" font-weight="700" fill="#111111">FordFactory</text>
+<text x="427" y="263" font-size="11.5" fill="#111111">+Factory() : Car</text>
+<rect x="590" y="205" width="145" height="68" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<line x1="590" y1="232" x2="735" y2="232" stroke="#111111" stroke-width="1.2"/>
+<line x1="590" y1="245" x2="735" y2="245" stroke="#111111" stroke-width="1.2"/>
+<text x="662" y="223" text-anchor="middle" font-size="13" font-weight="700" fill="#111111">BenzFactory</text>
+<text x="602" y="263" font-size="11.5" fill="#111111">+Factory() : Car</text>
+<polyline points="84,210 84,158 110,158 110,108" fill="none" stroke="#111111" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#fm10-impl)"/>
+<polyline points="236,210 236,158 110,158 110,108" fill="none" stroke="#111111" stroke-width="1.4" stroke-dasharray="6,4"/>
+<polyline points="487,205 487,158 642,158 642,114" fill="none" stroke="#111111" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#fm10-impl)"/>
+<polyline points="662,205 662,158 642,158 642,114" fill="none" stroke="#111111" stroke-width="1.4" stroke-dasharray="6,4"/>
+<polyline points="487,273 487,298 236,298 236,270" fill="none" stroke="#111111" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#fm10-arrow)"/>
+<polyline points="662,273 662,324 84,324 84,270" fill="none" stroke="#111111" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#fm10-arrow)"/>
+</svg></div>
+<div class="ep-ans-head">【标准答案（Java 完整实现）】</div>
 
 ```java title=Car.java
-/*
- * 项目名称 Pattern
- * 包名称   com.niufish.pattern.factoryMethod
- *
- * 文件名称 Car.java
- *
- */
 package com.niufish.pattern.factoryMethod;
 
-/**
- * 抽象产品角色：工厂方法模式所创建的汽车对象的共同接口
- * <p>
- * <a href="Car.java.html"><i>View Source</i></a>
- * </p>
- * @author  Kingfish
- * @version 1.0
- */
 public interface Car {
-
-    /**
-     * 展示汽车品牌信息或驾驶行为
-     */
     void drive();
 }
 ```
 
 ```java title=CarFactory.java
-/*
- * 项目名称 Pattern
- * 包名称   com.niufish.pattern.factoryMethod
- *
- * 文件名称 CarFactory.java
- *
- */
 package com.niufish.pattern.factoryMethod;
 
-/**
- * 抽象工厂角色：任何在模式中创建的汽车工厂类必须实现这个接口
- * <p>
- * <a href="CarFactory.java.html"><i>View Source</i></a>
- * </p>
- * @author  Kingfish
- * @version 1.0
- */
 public interface CarFactory {
-
-    /**
-     * 工厂方法
-     * @return 抽象的汽车产品
-     */
     Car factory();
 }
 ```
 
 ```java title=Ford.java
-/*
- * 项目名称 Pattern
- * 包名称   com.niufish.pattern.factoryMethod
- *
- * 文件名称 Ford.java
- *
- */
 package com.niufish.pattern.factoryMethod;
 
-/**
- * 具体产品角色：福特汽车
- * <p>
- * <a href="Ford.java.html"><i>View Source</i></a>
- * </p>
- * @author  Kingfish
- * @version 1.0
- */
 public class Ford implements Car {
 
     public Ford() {
         System.out.println("生产一辆 Ford 汽车");
     }
 
-    /**
-     * @see com.niufish.pattern.factoryMethod.Car#drive()
-     */
     public void drive() {
         System.out.println("驾驶 Ford 汽车行驶中...");
     }
@@ -233,32 +94,14 @@ public class Ford implements Car {
 ```
 
 ```java title=Benz.java
-/*
- * 项目名称 Pattern
- * 包名称   com.niufish.pattern.factoryMethod
- *
- * 文件名称 Benz.java
- *
- */
 package com.niufish.pattern.factoryMethod;
 
-/**
- * 具体产品角色：奔驰汽车
- * <p>
- * <a href="Benz.java.html"><i>View Source</i></a>
- * </p>
- * @author  Kingfish
- * @version 1.0
- */
 public class Benz implements Car {
 
     public Benz() {
         System.out.println("生产一辆 Benz 汽车");
     }
 
-    /**
-     * @see com.niufish.pattern.factoryMethod.Car#drive()
-     */
     public void drive() {
         System.out.println("驾驶 Benz 汽车行驶中...");
     }
@@ -266,28 +109,10 @@ public class Benz implements Car {
 ```
 
 ```java title=FordFactory.java
-/*
- * 项目名称 Pattern
- * 包名称   com.niufish.pattern.factoryMethod
- *
- * 文件名称 FordFactory.java
- *
- */
 package com.niufish.pattern.factoryMethod;
 
-/**
- * 具体工厂角色：福特汽车工厂
- * <p>
- * <a href="FordFactory.java.html"><i>View Source</i></a>
- * </p>
- * @author  Kingfish
- * @version 1.0
- */
 public class FordFactory implements CarFactory {
 
-    /**
-     * @see com.niufish.pattern.factoryMethod.CarFactory#factory()
-     */
     public Car factory() {
         return new Ford();
     }
@@ -295,28 +120,10 @@ public class FordFactory implements CarFactory {
 ```
 
 ```java title=BenzFactory.java
-/*
- * 项目名称 Pattern
- * 包名称   com.niufish.pattern.factoryMethod
- *
- * 文件名称 BenzFactory.java
- *
- */
 package com.niufish.pattern.factoryMethod;
 
-/**
- * 具体工厂角色：奔驰汽车工厂
- * <p>
- * <a href="BenzFactory.java.html"><i>View Source</i></a>
- * </p>
- * @author  Kingfish
- * @version 1.0
- */
 public class BenzFactory implements CarFactory {
 
-    /**
-     * @see com.niufish.pattern.factoryMethod.CarFactory#factory()
-     */
     public Car factory() {
         return new Benz();
     }
@@ -324,23 +131,8 @@ public class BenzFactory implements CarFactory {
 ```
 
 ```java title=Client.java
-/*
- * 项目名称 Pattern
- * 包名称   com.niufish.pattern.factoryMethod
- *
- * 文件名称 Client.java
- *
- */
 package com.niufish.pattern.factoryMethod;
 
-/**
- * 客户端测试类
- * <p>
- * <a href="Client.java.html"><i>View Source</i></a>
- * </p>
- * @author  Kingfish
- * @version 1.0
- */
 public class Client {
 
     public static void main(String[] args) {
@@ -355,7 +147,60 @@ public class Client {
 }
 ```
 
-### 运行输出
+</div>
+
+### 解析
+
+- **考情定位**：创建型模式 · **P0 头号压轴重点**（教材 P195–P197，图 8-9 / 图 8-10）。
+- **核心定义**：定义一个用于创建对象的接口或者抽象类，让实现该接口的类或者抽象类的子类具体决定实例化哪一个产品类。针对**一个产品等级结构**。
+- **原书细节提示**：教材图 8-10 中工厂方法写作大写 `+Factory() : Car`，P196 代码中写作小写 `factory()`，答题时只要接口与各具体工厂实现类保持大小写一致即可。
+
+#### 原书通用结构图对照（图 8-9，P195）
+
+<div class="arch-diagram-card">
+  <div class="arch-diagram-title">
+    <span>图 8-9 工厂方法设计模式（标准结构图，P195）</span>
+    <span class="arch-badge-super" style="padding:2px 8px;border-radius:999px;font-size:11px;border:1px solid;">必背结构</span>
+  </div>
+  <div class="arch-diagram-svg-wrap">
+    <svg viewBox="0 0 600 280" width="560" height="260" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, sans-serif">
+      <defs>
+        <marker id="fm9-impl" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto">
+          <polygon points="0,1 11,6 0,11" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+        </marker>
+        <marker id="fm9-dep" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+          <polyline points="1,1 9,5 1,9" fill="none" stroke="#111111" stroke-width="1.4"/>
+        </marker>
+      </defs>
+      <rect x="60" y="30" width="160" height="72" fill="#f5f5f5" stroke="#111111" stroke-width="1.5"/>
+      <line x1="60" y1="68" x2="220" y2="68" stroke="#111111" stroke-width="1.2"/>
+      <line x1="60" y1="84" x2="220" y2="84" stroke="#111111" stroke-width="1.2"/>
+      <text x="140" y="47" text-anchor="middle" font-size="11" fill="#111111">&laquo;接口&raquo;</text>
+      <text x="140" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#111111">Product</text>
+      <rect x="350" y="30" width="190" height="82" fill="#f5f5f5" stroke="#111111" stroke-width="1.5"/>
+      <line x1="350" y1="68" x2="540" y2="68" stroke="#111111" stroke-width="1.2"/>
+      <line x1="350" y1="82" x2="540" y2="82" stroke="#111111" stroke-width="1.2"/>
+      <text x="445" y="47" text-anchor="middle" font-size="11" fill="#111111">&laquo;接口&raquo;</text>
+      <text x="445" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#111111">Creator</text>
+      <text x="362" y="100" font-size="12" fill="#111111">+FactoryMethod()</text>
+      <rect x="60" y="185" width="160" height="62" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+      <line x1="60" y1="213" x2="220" y2="213" stroke="#111111" stroke-width="1.2"/>
+      <line x1="60" y1="229" x2="220" y2="229" stroke="#111111" stroke-width="1.2"/>
+      <text x="140" y="204" text-anchor="middle" font-size="13" font-weight="700" fill="#111111">ConcreteProduct</text>
+      <rect x="350" y="180" width="190" height="72" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+      <line x1="350" y1="208" x2="540" y2="208" stroke="#111111" stroke-width="1.2"/>
+      <line x1="350" y1="222" x2="540" y2="222" stroke="#111111" stroke-width="1.2"/>
+      <text x="445" y="199" text-anchor="middle" font-size="13" font-weight="700" fill="#111111">ConcreteCreator</text>
+      <text x="362" y="240" font-size="12" fill="#111111">+FactoryMethod()</text>
+      <line x1="140" y1="185" x2="140" y2="103" stroke="#111111" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#fm9-impl)"/>
+      <line x1="445" y1="180" x2="445" y2="113" stroke="#111111" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#fm9-impl)"/>
+      <line x1="350" y1="216" x2="222" y2="216" stroke="#111111" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#fm9-dep)"/>
+    </svg>
+  </div>
+  <div class="arch-diagram-note">2×2 网格布局：虚线空心三角表示<strong>实现</strong>接口，虚线开口箭头表示<strong>依赖（创建）</strong>具体产品；图 8-10 角色映射为 <code>Product</code>→<code>Car</code>、<code>Creator</code>→<code>CarFactory</code>。</div>
+</div>
+
+#### 预期控制台输出
 
 ```text
 生产一辆 Ford 汽车
@@ -364,188 +209,7 @@ public class Client {
 驾驶 Benz 汽车行驶中...
 ```
 
----
-
-## 四、加练：3–4 工厂变体实战（扩展 `BMW` 与 `Audi`，共 4 个具体工厂）
-
-考试变体常要求在原有 2 个品牌基础上扩展到 **3–4 个具体工厂**。注意观察：**`Car`、`CarFactory`、`Ford`、`Benz`、`FordFactory`、`BenzFactory` 一行不用改**，只需新增以下类并在 `Client.java` 中通过抽象接口调用即可：
-
-```java title=BMW.java
-/*
- * 项目名称 Pattern
- * 包名称   com.niufish.pattern.factoryMethod
- *
- * 文件名称 BMW.java
- *
- */
-package com.niufish.pattern.factoryMethod;
-
-/**
- * 具体产品角色（扩展）：宝马汽车
- * <p>
- * <a href="BMW.java.html"><i>View Source</i></a>
- * </p>
- * @author  Kingfish
- * @version 1.0
- */
-public class BMW implements Car {
-
-    public BMW() {
-        System.out.println("生产一辆 BMW 汽车");
-    }
-
-    /**
-     * @see com.niufish.pattern.factoryMethod.Car#drive()
-     */
-    public void drive() {
-        System.out.println("驾驶 BMW 汽车行驶中...");
-    }
-}
-```
-
-```java title=BMWFactory.java
-/*
- * 项目名称 Pattern
- * 包名称   com.niufish.pattern.factoryMethod
- *
- * 文件名称 BMWFactory.java
- *
- */
-package com.niufish.pattern.factoryMethod;
-
-/**
- * 具体工厂角色（扩展）：宝马汽车工厂
- * <p>
- * <a href="BMWFactory.java.html"><i>View Source</i></a>
- * </p>
- * @author  Kingfish
- * @version 1.0
- */
-public class BMWFactory implements CarFactory {
-
-    /**
-     * @see com.niufish.pattern.factoryMethod.CarFactory#factory()
-     */
-    public Car factory() {
-        return new BMW();
-    }
-}
-```
-
-```java title=Audi.java
-/*
- * 项目名称 Pattern
- * 包名称   com.niufish.pattern.factoryMethod
- *
- * 文件名称 Audi.java
- *
- */
-package com.niufish.pattern.factoryMethod;
-
-/**
- * 具体产品角色（扩展）：奥迪汽车
- * <p>
- * <a href="Audi.java.html"><i>View Source</i></a>
- * </p>
- * @author  Kingfish
- * @version 1.0
- */
-public class Audi implements Car {
-
-    public Audi() {
-        System.out.println("生产一辆 Audi 汽车");
-    }
-
-    /**
-     * @see com.niufish.pattern.factoryMethod.Car#drive()
-     */
-    public void drive() {
-        System.out.println("驾驶 Audi 汽车行驶中...");
-    }
-}
-```
-
-```java title=AudiFactory.java
-/*
- * 项目名称 Pattern
- * 包名称   com.niufish.pattern.factoryMethod
- *
- * 文件名称 AudiFactory.java
- *
- */
-package com.niufish.pattern.factoryMethod;
-
-/**
- * 具体工厂角色（扩展）：奥迪汽车工厂
- * <p>
- * <a href="AudiFactory.java.html"><i>View Source</i></a>
- * </p>
- * @author  Kingfish
- * @version 1.0
- */
-public class AudiFactory implements CarFactory {
-
-    /**
-     * @see com.niufish.pattern.factoryMethod.CarFactory#factory()
-     */
-    public Car factory() {
-        return new Audi();
-    }
-}
-```
-
-```java title=Client.java
-/*
- * 项目名称 Pattern
- * 包名称   com.niufish.pattern.factoryMethod
- *
- * 文件名称 Client.java
- *
- */
-package com.niufish.pattern.factoryMethod;
-
-/**
- * 客户端测试类（4 工厂变体实战）
- * <p>
- * <a href="Client.java.html"><i>View Source</i></a>
- * </p>
- * @author  Kingfish
- * @version 1.0
- */
-public class Client {
-
-    public static void main(String[] args) {
-        CarFactory[] factories = new CarFactory[] {
-            new FordFactory(),
-            new BenzFactory(),
-            new BMWFactory(),
-            new AudiFactory()
-        };
-
-        for (int i = 0; i < factories.length; i++) {
-            Car car = factories[i].factory();
-            car.drive();
-        }
-    }
-}
-```
-
-### 4 工厂变体运行输出
-
-```text
-生产一辆 Ford 汽车
-驾驶 Ford 汽车行驶中...
-生产一辆 Benz 汽车
-驾驶 Benz 汽车行驶中...
-生产一辆 BMW 汽车
-驾驶 BMW 汽车行驶中...
-生产一辆 Audi 汽车
-驾驶 Audi 汽车行驶中...
-```
-
----
-
-## 五、5 个考试采分点拆解
+#### 5 个考试采分点
 
 <div class="score-grid">
   <div class="score-item">
@@ -569,3 +233,180 @@ public class Client {
     <div class="score-item-desc"><code>Client.java</code> 含 <code>main</code>，用 <code>CarFactory</code> 和 <code>Car</code> 抽象引用接收实例并调用，禁止直接 <code>new Ford()</code>。</div>
   </div>
 </div>
+
+---
+
+## 例题 2：4 工厂变体实战（扩展 `BMW` 与 `Audi`）
+
+<div class="exam-paper">
+<div class="ep-title"><span class="ep-tag">例题 2</span>工厂方法变体实战 —— 4 工厂扩展（新增 BMW 与 Audi）</div>
+<p><strong>【题目】</strong>在例题 1 汽车工厂系统基础上，现需扩展支持宝马（<code>BMW</code>）与奥迪（<code>Audi</code>）两个新品牌，共形成 4 个具体工厂。要求严格遵守开闭原则（OCP），<strong>不修改</strong>原有 <code>Car</code>、<code>CarFactory</code>、<code>Ford</code>、<code>Benz</code>、<code>FordFactory</code>、<code>BenzFactory</code> 源码。请画出 4 工厂扩展 UML 类图，并给出新增具体产品类、具体工厂类以及支持 4 工厂统一调度的完整 <code>Client.java</code>。</p>
+<div class="ep-svg-box"><svg viewBox="0 0 820 382" width="780" height="363" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="工厂方法 4 工厂扩展 UML 类图（新增 BMW 与 Audi）">
+<defs>
+<marker id="fm4-impl" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto"><polygon points="0,1 11,6 0,11" fill="#ffffff" stroke="#111111" stroke-width="1.4"/></marker>
+<marker id="fm4-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><polyline points="1,1 9,5 1,9" fill="none" stroke="#111111" stroke-width="1.4"/></marker>
+</defs>
+<rect x="116" y="18" width="150" height="74" fill="#f5f5f5" stroke="#111111" stroke-width="1.5"/>
+<line x1="116" y1="54" x2="266" y2="54" stroke="#111111" stroke-width="1.2"/>
+<line x1="116" y1="68" x2="266" y2="68" stroke="#111111" stroke-width="1.2"/>
+<text x="191" y="34" text-anchor="middle" font-size="11" fill="#111111">&laquo;接口&raquo;</text>
+<text x="191" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#111111">Car</text>
+<text x="128" y="84" font-size="11.5" fill="#111111">+drive() : void</text>
+<rect x="318" y="18" width="150" height="74" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<line x1="318" y1="46" x2="468" y2="46" stroke="#111111" stroke-width="1.2"/>
+<line x1="318" y1="60" x2="468" y2="60" stroke="#111111" stroke-width="1.2"/>
+<text x="393" y="37" text-anchor="middle" font-size="13" font-weight="700" fill="#111111">Client</text>
+<text x="330" y="79" font-size="11.5" fill="#111111">+main() : void</text>
+<rect x="520" y="18" width="170" height="74" fill="#f5f5f5" stroke="#111111" stroke-width="1.5"/>
+<line x1="520" y1="54" x2="690" y2="54" stroke="#111111" stroke-width="1.2"/>
+<line x1="520" y1="68" x2="690" y2="68" stroke="#111111" stroke-width="1.2"/>
+<text x="605" y="34" text-anchor="middle" font-size="11" fill="#111111">&laquo;接口&raquo;</text>
+<text x="605" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#111111">CarFactory</text>
+<text x="532" y="84" font-size="11.5" fill="#111111">+factory() : Car</text>
+<line x1="318" y1="55" x2="268" y2="55" stroke="#111111" stroke-width="1.4" marker-end="url(#fm4-arrow)"/>
+<line x1="468" y1="55" x2="518" y2="55" stroke="#111111" stroke-width="1.4" marker-end="url(#fm4-arrow)"/>
+<rect x="16" y="170" width="80" height="62" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<line x1="16" y1="198" x2="96" y2="198" stroke="#111111" stroke-width="1.2"/>
+<text x="56" y="189" text-anchor="middle" font-size="12.5" font-weight="700" fill="#111111">Audi</text>
+<text x="24" y="220" font-size="11" fill="#111111">+drive()</text>
+<rect x="106" y="170" width="80" height="62" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<line x1="106" y1="198" x2="186" y2="198" stroke="#111111" stroke-width="1.2"/>
+<text x="146" y="189" text-anchor="middle" font-size="12.5" font-weight="700" fill="#111111">BMW</text>
+<text x="114" y="220" font-size="11" fill="#111111">+drive()</text>
+<rect x="196" y="170" width="80" height="62" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<line x1="196" y1="198" x2="276" y2="198" stroke="#111111" stroke-width="1.2"/>
+<text x="236" y="189" text-anchor="middle" font-size="12.5" font-weight="700" fill="#111111">Benz</text>
+<text x="204" y="220" font-size="11" fill="#111111">+drive()</text>
+<rect x="286" y="170" width="80" height="62" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<line x1="286" y1="198" x2="366" y2="198" stroke="#111111" stroke-width="1.2"/>
+<text x="326" y="189" text-anchor="middle" font-size="12.5" font-weight="700" fill="#111111">Ford</text>
+<text x="294" y="220" font-size="11" fill="#111111">+drive()</text>
+<rect x="406" y="170" width="92" height="62" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<line x1="406" y1="198" x2="498" y2="198" stroke="#111111" stroke-width="1.2"/>
+<text x="452" y="189" text-anchor="middle" font-size="11.5" font-weight="700" fill="#111111">FordFactory</text>
+<text x="415" y="220" font-size="11" fill="#111111">+factory()</text>
+<rect x="508" y="170" width="92" height="62" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<line x1="508" y1="198" x2="600" y2="198" stroke="#111111" stroke-width="1.2"/>
+<text x="554" y="189" text-anchor="middle" font-size="11.5" font-weight="700" fill="#111111">BenzFactory</text>
+<text x="517" y="220" font-size="11" fill="#111111">+factory()</text>
+<rect x="610" y="170" width="92" height="62" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<line x1="610" y1="198" x2="702" y2="198" stroke="#111111" stroke-width="1.2"/>
+<text x="656" y="189" text-anchor="middle" font-size="11.5" font-weight="700" fill="#111111">BMWFactory</text>
+<text x="619" y="220" font-size="11" fill="#111111">+factory()</text>
+<rect x="712" y="170" width="92" height="62" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<line x1="712" y1="198" x2="804" y2="198" stroke="#111111" stroke-width="1.2"/>
+<text x="758" y="189" text-anchor="middle" font-size="11.5" font-weight="700" fill="#111111">AudiFactory</text>
+<text x="721" y="220" font-size="11" fill="#111111">+factory()</text>
+<line x1="56" y1="170" x2="56" y2="132" stroke="#111111" stroke-width="1.3" stroke-dasharray="6,4"/>
+<line x1="146" y1="170" x2="146" y2="132" stroke="#111111" stroke-width="1.3" stroke-dasharray="6,4"/>
+<line x1="236" y1="170" x2="236" y2="132" stroke="#111111" stroke-width="1.3" stroke-dasharray="6,4"/>
+<line x1="326" y1="170" x2="326" y2="132" stroke="#111111" stroke-width="1.3" stroke-dasharray="6,4"/>
+<line x1="56" y1="132" x2="326" y2="132" stroke="#111111" stroke-width="1.3" stroke-dasharray="6,4"/>
+<line x1="191" y1="132" x2="191" y2="94" stroke="#111111" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#fm4-impl)"/>
+<line x1="452" y1="170" x2="452" y2="132" stroke="#111111" stroke-width="1.3" stroke-dasharray="6,4"/>
+<line x1="554" y1="170" x2="554" y2="132" stroke="#111111" stroke-width="1.3" stroke-dasharray="6,4"/>
+<line x1="656" y1="170" x2="656" y2="132" stroke="#111111" stroke-width="1.3" stroke-dasharray="6,4"/>
+<line x1="758" y1="170" x2="758" y2="132" stroke="#111111" stroke-width="1.3" stroke-dasharray="6,4"/>
+<line x1="452" y1="132" x2="758" y2="132" stroke="#111111" stroke-width="1.3" stroke-dasharray="6,4"/>
+<line x1="605" y1="132" x2="605" y2="94" stroke="#111111" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#fm4-impl)"/>
+<polyline points="452,232 452,264 326,264 326,234" fill="none" stroke="#111111" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#fm4-arrow)"/>
+<polyline points="554,232 554,290 236,290 236,234" fill="none" stroke="#111111" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#fm4-arrow)"/>
+<polyline points="656,232 656,316 146,316 146,234" fill="none" stroke="#111111" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#fm4-arrow)"/>
+<polyline points="758,232 758,342 56,342 56,234" fill="none" stroke="#111111" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#fm4-arrow)"/>
+<text x="410" y="370" text-anchor="middle" class="ep-sub">新增 BMW/BMWFactory 与 Audi/AudiFactory 成对扩展，原有 6 个类零修改</text>
+</svg></div>
+<div class="ep-ans-head">【标准答案（Java 完整实现）】</div>
+
+```java title=BMW.java
+package com.niufish.pattern.factoryMethod;
+
+public class BMW implements Car {
+
+    public BMW() {
+        System.out.println("生产一辆 BMW 汽车");
+    }
+
+    public void drive() {
+        System.out.println("驾驶 BMW 汽车行驶中...");
+    }
+}
+```
+
+```java title=BMWFactory.java
+package com.niufish.pattern.factoryMethod;
+
+public class BMWFactory implements CarFactory {
+
+    public Car factory() {
+        return new BMW();
+    }
+}
+```
+
+```java title=Audi.java
+package com.niufish.pattern.factoryMethod;
+
+public class Audi implements Car {
+
+    public Audi() {
+        System.out.println("生产一辆 Audi 汽车");
+    }
+
+    public void drive() {
+        System.out.println("驾驶 Audi 汽车行驶中...");
+    }
+}
+```
+
+```java title=AudiFactory.java
+package com.niufish.pattern.factoryMethod;
+
+public class AudiFactory implements CarFactory {
+
+    public Car factory() {
+        return new Audi();
+    }
+}
+```
+
+```java title=Client.java
+package com.niufish.pattern.factoryMethod;
+
+public class Client {
+
+    public static void main(String[] args) {
+        CarFactory[] factories = new CarFactory[] {
+            new FordFactory(),
+            new BenzFactory(),
+            new BMWFactory(),
+            new AudiFactory()
+        };
+
+        for (int i = 0; i < factories.length; i++) {
+            Car car = factories[i].factory();
+            car.drive();
+        }
+    }
+}
+```
+
+<p class="ep-foot">注：本变体直接复用例题 1 的 <code>Car.java</code>、<code>CarFactory.java</code>、<code>Ford.java</code>、<code>Benz.java</code>、<code>FordFactory.java</code>、<code>BenzFactory.java</code>，原有类一行无需修改。</p>
+</div>
+
+### 解析
+
+#### 4 工厂变体预期控制台输出
+
+```text
+生产一辆 Ford 汽车
+驾驶 Ford 汽车行驶中...
+生产一辆 Benz 汽车
+驾驶 Benz 汽车行驶中...
+生产一辆 BMW 汽车
+驾驶 BMW 汽车行驶中...
+生产一辆 Audi 汽车
+驾驶 Audi 汽车行驶中...
+```
+
+- **变体命题规律**：考试常将 2 个品牌扩展为 **3–4 个具体工厂**（如再增加 `BMW`、`Audi`）。每增加一个新产品，只需**成对新增**一个具体产品类（`implements Car`）和一个具体工厂类（`implements CarFactory`），原有工厂与产品类零修改，完美符合**开闭原则（OCP）**。
+- **多态数组写法**：在 `Client.java` 中使用 `CarFactory[] factories` 数组统一存放各具体工厂实例并循环调用 `factory()` 与 `drive()`，既简洁又能清晰展示「面向抽象编程」。

@@ -7,7 +7,7 @@ import {
   renderMermaid,
   useReviewSite,
 } from '@fuckyou/template'
-import { MarkdownContent, type Heading } from '@fuckyou/template/markdown'
+import { MarkdownContent, enhanceCodeBlocks, type Heading } from '@fuckyou/template/markdown'
 import {
   flatArticles,
   getArticle,
@@ -42,10 +42,12 @@ function onHeadings(headings: Heading[]) {
   toc.value = headings
 }
 
-async function drawMermaid() {
+async function afterRender() {
   await nextTick()
   await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()))
-  await renderMermaid(document.querySelector<HTMLElement>('.article'), isDark.value)
+  const root = document.querySelector<HTMLElement>('.article')
+  enhanceCodeBlocks(root)
+  await renderMermaid(root, isDark.value)
 }
 
 watch(isDark, () => {
@@ -55,7 +57,7 @@ watch(isDark, () => {
 watch(
   () => [article.value?.slug, renderKey.value, toc.value.length],
   () => {
-    void drawMermaid()
+    void afterRender()
   },
   { immediate: true, flush: 'post' },
 )
